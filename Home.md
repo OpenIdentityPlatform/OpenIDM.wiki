@@ -1,12 +1,12 @@
  ### [README](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md)
 * [OpenIDM License](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/LICENSE.md)
-* [OpenIDM Downloads](https://github.com/OpenIdentityPlatform/OpenIDM/releases) 
-* [OpenIDM Release stats](http://www.somsubhra.com/github-release-stats/?username=OpenIdentityPlatform&repository= OpenIDM)
+* [OpenIDM Downloads](https://github.com/OpenIdentityPlatform/OpenIDM/eleases) 
+* [OpenIDM Release stats](http://www.somsubhra.com/github-release-stats/?username=OpenIdentityPlatform&repository=OpenIDM)
 * [OpenIDM Support](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md#support-and-mailing-list-information)
 * [OpenIDM Bug tracking](https://github.com/OpenIdentityPlatform/OpenIDM/issues)
 * [OpenIDM Contributing](https://github.com/OpenIdentityPlatform/OpenIDM/pulls)
 ### [[Documentation]]
-* [[Configuration Reference]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenICF/old/OpenICF-1.5-Config-Reference.pdf))
+* [[Configuration Reference]] ([previous](https://cdn.rawgit.com/wiki/OpenIdentityPlatform/OpenICF/old/OpenICF-1.5-Config-Reference.pdf)
 ### [[How-To]]
 * [Build OpenIDM from source](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md#how-to-build)
 * [Run OpenIDM from Docker](https://hub.docker.com/r/openidentityplatform/openidm/)
