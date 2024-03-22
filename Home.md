@@ -6,7 +6,7 @@
 * [OpenIDM Bug tracking](https://github.com/OpenIdentityPlatform/OpenIDM/issues)
 * [OpenIDM Contributing](https://github.com/OpenIdentityPlatform/OpenIDM/pulls)
 
-### [[Documentation]](
+### [[Documentation]]
 * [[Getting Started]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Getting-Started.pdf))
 * [[Installation Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Install-Guide.pdf))
 * [[Samples Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Samples-Guide.pdf))
