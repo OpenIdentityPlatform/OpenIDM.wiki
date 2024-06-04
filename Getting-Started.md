@@ -159,3 +159,11 @@ For simplicity, this guide uses two static files as data stores:
 
 You can find these files in the OpenIDM binary package that you downloaded earlier, in the following subdirectory: [openidm/samples/getting-started/data](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/getting-started/data).
 
+# Reconciling Identity Data
+
+Now that you have installed OpenIDM with a [[Getting Started]] configuration, you will learn how OpenIDM reconciles information between two data stores.
+
+While the reconciliation demonstrated in this guide uses two simplified data files, you can set up the same operations at an enterprise level on a variety of resources.
+
+Return to the situation described earlier, where you have **Jane Sanchez** joining the engineering department. The following illustration depicts what OpenIDM has to do to reconcile the differences.
+
