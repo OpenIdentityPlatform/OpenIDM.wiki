@@ -161,7 +161,7 @@ You can find these files in the OpenIDM binary package that you downloaded earli
 
 # Reconciling Identity Data
 
-Now that you have installed OpenIDM with a [[Getting Started]] configuration, you will learn how OpenIDM reconciles information between two data stores.
+Now that you have installed OpenIDM with a [[Getting Started configuration]](#the-getting-started-data-files), you will learn how OpenIDM reconciles information between two data stores.
 
 While the reconciliation demonstrated in this guide uses two simplified data files, you can set up the same operations at an enterprise level on a variety of resources.
 
