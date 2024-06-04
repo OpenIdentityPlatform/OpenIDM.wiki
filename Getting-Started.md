@@ -143,5 +143,9 @@ OpenIDM version "6.0.1" (revision: 284a4) 2024-05-23T09:18:27Z master
 OpenIDM ready
 ```
 
+Once OpenIDM is ready, you can administer it from a web browser. To do so, navigate to http://localhost:8080/admin or https://localhost:8443/admin. If you have installed OpenIDM on a remote system, substitute that hostname or IP address for localhost.
 
+The default username and password for the OpenIDM Administrator is **openidm-admin** and **openidm-admin** (**change this password**). When you log into OpenIDM at a URL with the /admin endpoint, you are logging into the OpenIDM Administrative User Interface, also known as the Admin UI.
+
+All users, including **openidm-admin**, can change their password through the Self-Service UI, at http:// localhost:8080/ or https://localhost:8443/. Once logged in, click Profile > Password.
 
