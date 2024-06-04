@@ -147,5 +147,15 @@ Once OpenIDM is ready, you can administer it from a web browser. To do so, navig
 
 The default username and password for the OpenIDM Administrator is **openidm-admin** and **openidm-admin** (**change this password**). When you log into OpenIDM at a URL with the /admin endpoint, you are logging into the OpenIDM Administrative User Interface, also known as the Admin UI.
 
-All users, including **openidm-admin**, can change their password through the Self-Service UI, at http:// localhost:8080/ or https://localhost:8443/. Once logged in, click Profile > Password.
+All users, including **openidm-admin**, can change their password through the Self-Service UI, at http://localhost:8080/ or https://localhost:8443/. Once logged in, click Profile > Password.
+
+## The Getting Started Data Files
+
+In a production deployment, you are likely to see resources like Active Directory and OpenDJ. But the setup requirements for each are extensive, and beyond the scope of this document.
+
+For simplicity, this guide uses two static files as data stores:
+* [hr.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/hr.csv) represents the Human Resources data store. It is in CSV format, commonly used to share data between spreadsheet applications.
+* [engineering.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/engineering.csv) represents the Engineering data store. It is in CSV format, a generic means for storing complex data that is commonly used to share data between spreadsheet applications.
+
+You can find these files in the OpenIDM binary package that you downloaded earlier, in the following subdirectory: [openidm/samples/getting-started/data](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/getting-started/data).
 
