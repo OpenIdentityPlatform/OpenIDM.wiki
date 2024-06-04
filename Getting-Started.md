@@ -1,4 +1,5 @@
 # Getting Started With OpenIDM
+
 Whenever you need access to important information, administrators need to know who you are. They need to know your identity, which may be distributed in multiple accounts.
 As a user, you might have several accounts even within your own company, for functions such as: 
 * Email
@@ -30,6 +31,7 @@ Your Human Resources department has updated their data store with Jane Sanchez's
 ## What You Need Before Starting OpenIDM
 
 This section covers what you need to have on your system before running OpenIDM:
+
 * Operating System: [ubuntu-latest', 'macos-latest', 'windows-latest'](https://github.com/OpenIdentityPlatform/OpenIDM/blob/7228619b0ef5d6e4b5a8c7c58af6d155eceebcf7/.github/workflows/build.yml#L14)
 * Java: ['8', '11', '17', '21'](https://github.com/OpenIdentityPlatform/OpenIDM/blob/7228619b0ef5d6e4b5a8c7c58af6d155eceebcf7/.github/workflows/build.yml#L13).
 * At least 250 MB of free disk space.
@@ -43,7 +45,8 @@ With this document, we want to make it as easy as possible to set up a demonstra
 For a list of software that we support in production, see [OpenIDM on Docker](https://hub.docker.com/r/openidentityplatform/openidm).
 
 ### Java Environment
-Please check standalone java version before begin 
+
+Please check java version before standalone install 
 
 ```
 $ java -version
@@ -53,6 +56,7 @@ OpenJDK 64-Bit Server VM (Temurin)(build 25.402-b06, mixed mode)
 ``` 
 
 or use [OpenIDM on Docker](https://hub.docker.com/r/openidentityplatform/openidm) 
+
 ```
 $ docker version
 Client:
@@ -84,3 +88,60 @@ Server: Docker Desktop 4.30.0 (149282)
   Version:          0.19.0
   GitCommit:        de40ad0
 ```
+
+## Downloading and Starting OpenIDM
+
+Standalone ZIP
+
+```
+$ VERSION=$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatform/OpenIDM/releases/latest | grep -m1 "\"name\"" | cut -d\" -f4); curl -L https://github.com/OpenIdentityPlatform/OpenIDM/releases/download/$VERSION/openidm-$VERSION.zip --output openidm.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 92.1M  100 92.1M    0     0  9421k      0  0:00:10  0:00:10 --:--:-- 9926k
+
+$ unzip openidm.zip 
+Archive:  openidm.zip
+   creating: openidm/
+   creating: openidm/samples/
+....
+
+$ openidm/startup.sh 
+Executing openidm/startup.sh...
+Using OPENIDM_HOME:   /tmp/openidm
+Using PROJECT_HOME:   /tmp/openidm
+Using OPENIDM_OPTS:   -Dlogback.configurationFile=conf/logging-config.groovy
+Using LOGGING_CONFIG: -Djava.util.logging.config.file=/tmp/openidm/conf/logging.properties
+Using boot properties at /tmp/openidm/conf/boot/boot.properties
+-> OpenIDM version "6.0.1" (revision: 284a4) 2024-05-23T09:18:27Z master
+OpenIDM ready
+
+```
+
+[OpenIDM on Docker](https://hub.docker.com/r/openidentityplatform/openidm)
+
+```
+$ docker run -h idm-01.domain.com -p 8080:8080 -p 8443:8443 --name idm-01 openidentityplatform/openidm
+Unable to find image 'openidentityplatform/openidm:latest' locally
+latest: Pulling from openidentityplatform/openidm
+74ac377868f8: Already exists 
+a182a611d05b: Already exists 
+e58ce1bd2f23: Already exists 
+e1b7fbdee987: Already exists 
+4f4fb700ef54: Already exists 
+26716adeef7f: Pull complete 
+Digest: sha256:6a6df88ca40116de4bba7ddef126a214feee04e7161b0d6f39ff9c9f448cda94
+Status: Downloaded newer image for openidentityplatform/openidm:latest
+Executing /opt/openidm/startup.sh...
+Using OPENIDM_HOME:   /opt/openidm
+Using PROJECT_HOME:   /opt/openidm
+Using OPENIDM_OPTS:   -server -XX:+UseContainerSupport -Dlogback.configurationFile=conf/logging-config.groovy
+Using LOGGING_CONFIG: -Djava.util.logging.config.file=/opt/openidm/conf/logging.properties
+Using boot properties at /opt/openidm/conf/boot/boot.properties
+-> ShellTUI: No standard input...exiting.
+OpenIDM version "6.0.1" (revision: 284a4) 2024-05-23T09:18:27Z master
+OpenIDM ready
+```
+
+
+
