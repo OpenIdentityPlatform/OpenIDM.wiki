@@ -32,8 +32,15 @@ Your Human Resources department has updated their data store with Jane Sanchez's
 
 This section covers what you need to have on your system before running OpenIDM:
 
-* Operating System: [ubuntu-latest', 'macos-latest', 'windows-latest'](https://github.com/OpenIdentityPlatform/OpenIDM/blob/7228619b0ef5d6e4b5a8c7c58af6d155eceebcf7/.github/workflows/build.yml#L14)
-* Java: ['8', '11', '17', '21'](https://github.com/OpenIdentityPlatform/OpenIDM/blob/7228619b0ef5d6e4b5a8c7c58af6d155eceebcf7/.github/workflows/build.yml#L13).
+* [Operating System](https://github.com/OpenIdentityPlatform/OpenIDM/blob/7228619b0ef5d6e4b5a8c7c58af6d155eceebcf7/.github/workflows/build.yml#L14): 
+  * 'ubuntu-latest' (or other Linux-like OS)
+  * 'macos-latest'
+  * 'windows-latest'
+* [Java JRE](https://github.com/OpenIdentityPlatform/OpenIDM/blob/7228619b0ef5d6e4b5a8c7c58af6d155eceebcf7/.github/workflows/build.yml#L13): 
+  * '8'
+  * '11' 
+  * '17'
+  * '21'
 * At least 250 MB of free disk space.
 * At least 1 GB of free RAM.
 * If your operating system includes a firewall, make sure that it allows traffic through (default) ports 8080 and 8443.
@@ -91,10 +98,11 @@ Server: Docker Desktop 4.30.0 (149282)
 
 ## Downloading and Starting OpenIDM
 
-Standalone ZIP
+[OpenIDM Standalone ZIP](https://github.com/OpenIdentityPlatform/OpenIDM/releases)
 
 ```
-$ VERSION=$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatform/OpenIDM/releases/latest | grep -m1 "\"name\"" | cut -d\" -f4); curl -L https://github.com/OpenIdentityPlatform/OpenIDM/releases/download/$VERSION/openidm-$VERSION.zip --output openidm.zip
+$ export VERSION=$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatform/OpenIDM/releases/latest | grep -m1 "\"name\"" | cut -d\" -f4); echo "Last version: $VERSION"
+$ curl -L https://github.com/OpenIdentityPlatform/OpenIDM/releases/download/$VERSION/openidm-$VERSION.zip --output openidm.zip
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
@@ -103,7 +111,6 @@ $ VERSION=$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatf
 $ unzip openidm.zip 
 Archive:  openidm.zip
    creating: openidm/
-   creating: openidm/samples/
 ....
 
 $ openidm/startup.sh 
@@ -115,7 +122,6 @@ Using LOGGING_CONFIG: -Djava.util.logging.config.file=/tmp/openidm/conf/logging.
 Using boot properties at /tmp/openidm/conf/boot/boot.properties
 -> OpenIDM version "6.0.1" (revision: 284a4) 2024-05-23T09:18:27Z master
 OpenIDM ready
-
 ```
 
 [OpenIDM on Docker](https://hub.docker.com/r/openidentityplatform/openidm)
