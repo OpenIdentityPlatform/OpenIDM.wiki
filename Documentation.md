@@ -1,6 +1,0 @@
-* [[Getting Started]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Getting-Started.pdf))
-* [[Installation Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Install-Guide.pdf))
-* [[Samples Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Samples-Guide.pdf))
-* [[Integrator's Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Integrators-Guide.pdf))
-* [[Connectors Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Connectors-Guide.pdf))
-* [OpenICF Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Documentation)
