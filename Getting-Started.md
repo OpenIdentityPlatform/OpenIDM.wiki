@@ -102,6 +102,8 @@ Server: Docker Desktop 4.30.0 (149282)
 
 ```
 $ export VERSION=$(curl -i -o - --silent https://api.github.com/repos/OpenIdentityPlatform/OpenIDM/releases/latest | grep -m1 "\"name\"" | cut -d\" -f4); echo "Last version: $VERSION"
+Last version: 6.0.1
+
 $ curl -L https://github.com/OpenIdentityPlatform/OpenIDM/releases/download/$VERSION/openidm-$VERSION.zip --output openidm.zip
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -113,21 +115,22 @@ Archive:  openidm.zip
    creating: openidm/
 ....
 
-$ openidm/startup.sh 
+$ openidm/startup.sh -p samples/getting-started
 Executing openidm/startup.sh...
 Using OPENIDM_HOME:   /tmp/openidm
-Using PROJECT_HOME:   /tmp/openidm
+Using PROJECT_HOME:   /tmp/openidm/samples/getting-started
 Using OPENIDM_OPTS:   -Dlogback.configurationFile=conf/logging-config.groovy
-Using LOGGING_CONFIG: -Djava.util.logging.config.file=/tmp/openidm/conf/logging.properties
-Using boot properties at /tmp/openidm/conf/boot/boot.properties
+Using LOGGING_CONFIG: -Djava.util.logging.config.file=/tmp/openidm/samples/getting-started/conf/logging.properties
+Using boot properties at /tmp/openidm/samples/getting-started/conf/boot/boot.properties
 -> OpenIDM version "6.0.1" (revision: 284a4) 2024-05-23T09:18:27Z master
 OpenIDM ready
+
 ```
 
 [OpenIDM on Docker](https://hub.docker.com/r/openidentityplatform/openidm)
 
 ```
-$ docker run -h idm-01.domain.com -p 8080:8080 -p 8443:8443 --name idm-01 openidentityplatform/openidm
+$ docker run -h idm-01.domain.com -p 8080:8080 -p 8443:8443 --name idm-01 openidentityplatform/openidm -p samples/getting-started
 Unable to find image 'openidentityplatform/openidm:latest' locally
 latest: Pulling from openidentityplatform/openidm
 74ac377868f8: Already exists 
@@ -140,11 +143,11 @@ Digest: sha256:6a6df88ca40116de4bba7ddef126a214feee04e7161b0d6f39ff9c9f448cda94
 Status: Downloaded newer image for openidentityplatform/openidm:latest
 Executing /opt/openidm/startup.sh...
 Using OPENIDM_HOME:   /opt/openidm
-Using PROJECT_HOME:   /opt/openidm
+Using PROJECT_HOME:   /opt/openidm/samples/getting-started
 Using OPENIDM_OPTS:   -server -XX:+UseContainerSupport -Dlogback.configurationFile=conf/logging-config.groovy
-Using LOGGING_CONFIG: -Djava.util.logging.config.file=/opt/openidm/conf/logging.properties
-Using boot properties at /opt/openidm/conf/boot/boot.properties
--> ShellTUI: No standard input...exiting.
+Using LOGGING_CONFIG: -Djava.util.logging.config.file=/opt/openidm/samples/getting-started/conf/logging.properties
+Using boot properties at /opt/openidm/samples/getting-started/conf/boot/boot.properties
+ShellTUI: No standard input...exiting.
 OpenIDM version "6.0.1" (revision: 284a4) 2024-05-23T09:18:27Z master
 OpenIDM ready
 ```
@@ -160,10 +163,10 @@ All users, including **openidm-admin**, can change their password through the Se
 In a production deployment, you are likely to see resources like Active Directory and OpenDJ. But the setup requirements for each are extensive, and beyond the scope of this document.
 
 For simplicity, this guide uses two static files as data stores:
-* [hr.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/hr.csv) represents the Human Resources data store. It is in CSV format, commonly used to share data between spreadsheet applications.
-* [engineering.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/engineering.csv) represents the Engineering data store. It is in CSV format, a generic means for storing complex data that is commonly used to share data between spreadsheet applications.
+* [samples/getting-started/data/hr.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/hr.csv) represents the Human Resources data store. It is in CSV format, commonly used to share data between spreadsheet applications.
+* [samples/getting-started/data/engineering.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/engineering.csv) represents the Engineering data store. It is in CSV format, a generic means for storing complex data that is commonly used to share data between spreadsheet applications.
 
-You can find these files in the OpenIDM binary package that you downloaded earlier, in the following subdirectory: [openidm/samples/getting-started/data](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/getting-started/data).
+You can find these files in the OpenIDM binary package that you downloaded earlier, in the following subdirectory: [samples/getting-started](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/getting-started).
 
 # Reconciling Identity Data
 
