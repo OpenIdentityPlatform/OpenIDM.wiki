@@ -176,3 +176,4 @@ While the reconciliation demonstrated in this guide uses two simplified data fil
 
 Return to the situation described earlier, where you have **Jane Sanchez** joining the engineering department. The following illustration depicts what OpenIDM has to do to reconcile the differences.
 
+![OpenIDM can reconcile differences between data stores](images/OpenIDM-Reconciles.png)
