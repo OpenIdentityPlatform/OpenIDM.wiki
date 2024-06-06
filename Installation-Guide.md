@@ -1,0 +1,1 @@
+OpenIDM-4.5 Installation Guide https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Install-Guide.pdf
