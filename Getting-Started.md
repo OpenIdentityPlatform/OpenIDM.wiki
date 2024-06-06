@@ -177,3 +177,15 @@ While the reconciliation demonstrated in this guide uses two simplified data fil
 Return to the situation described earlier, where you have **Jane Sanchez** joining the engineering department. The following illustration depicts what OpenIDM has to do to reconcile the differences.
 
 ![OpenIDM can reconcile differences between data stores](images/OpenIDM-Reconciles.png)
+
+## Using OpenIDM to Reconcile Differences
+
+A central feature of OpenIDM is reconciliation. In other words, OpenIDM can compare the contents of two data stores, and make decisions on what to do, depending on the differences.
+
+This scenario is based on two data files:
+
+* [hr.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/hr.csv), which represents the Human Resources data store
+* [engineering.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/engineering.csv), which represents the Engineering data store
+
+OpenIDM will modify the Engineering data store by adding the newly hired Jane Sanchez. As suggested by the following illustration, it will also address detailed differences between Jane's Human Resources account and the Engineering data store.
+
