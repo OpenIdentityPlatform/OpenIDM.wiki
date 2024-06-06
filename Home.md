@@ -1,17 +1,16 @@
 ### [README](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md)
 * [OpenIDM License](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/LICENSE.md)
 * [OpenIDM Downloads](https://github.com/OpenIdentityPlatform/OpenIDM/releases) 
-* [OpenIDM Release stats](http://www.somsubhra.com/github-release-stats/?username=OpenIdentityPlatform&repository=OpenIDM)
 * [OpenIDM Support](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md#support-and-mailing-list-information)
 * [OpenIDM Bug tracking](https://github.com/OpenIdentityPlatform/OpenIDM/issues)
 * [OpenIDM Contributing](https://github.com/OpenIdentityPlatform/OpenIDM/pulls)
 
 ### [[Documentation]]
-* [[Getting Started]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Getting-Started.pdf))
-* [[Installation Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Install-Guide.pdf))
-* [[Samples Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Samples-Guide.pdf))
-* [[Integrator's Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Integrators-Guide.pdf))
-* [[Connectors Guide]] ([previous](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Connectors-Guide.pdf))
+* [[Getting Started]] 
+* [[Installation Guide]] 
+* [[Samples Guide]] 
+* [[Integrator's Guide]] 
+* [[Connectors Guide]] 
 * [OpenICF Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Documentation)
 
 ### [[How-To]]
