@@ -176,7 +176,7 @@ While the reconciliation demonstrated in this guide uses two simplified data fil
 
 Return to the situation described earlier, where you have **Jane Sanchez** joining the engineering department. The following illustration depicts what OpenIDM has to do to reconcile the differences.
 
-![OpenIDM can reconcile differences between data stores](images/OpenIDM-Reconciles.png)
+![](images/OpenIDM-Reconciles.png "OpenIDM can reconcile differences between data stores")
 
 ## Using OpenIDM to Reconcile Differences
 
@@ -188,4 +188,140 @@ This scenario is based on two data files:
 * [engineering.csv](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/data/engineering.csv), which represents the Engineering data store
 
 OpenIDM will modify the Engineering data store by adding the newly hired Jane Sanchez. As suggested by the following illustration, it will also address detailed differences between Jane's Human Resources account and the Engineering data store.
+
+![](images/Jane-Sanchez.png "OpenIDM can reconcile differences between data stores")
+
+OpenIDM includes configuration files that map detailed information from the Human Resources data store to the Engineering data store. For example, the OpenIDM configuration maps the **firstName** entry in Human Resources to the **firstname** entry in Engineering.
+
+**Note**
+> Mapping between data stores may require additional configuration. You should find two provisioner.openicf- *.json files in the [samples/getting-started/conf](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/conf) subdirectory. The provisioner files configure connections to external resources, such as Active Directory, OpenDJ or even the engineering.csv and hr.csv files used in this guide. For more information, see [Connecting to External Resources] in the [Integrator's Guide].
+
+In the Admin UI, you can see how OpenIDM reconciles the different categories for user Jane Sanchez. Log in to the Admin UI at https://localhost:8443/admin. The default username is **openidm-admin** and default password is **openidm-admin**.
+
+Select **Configure** > **Mappings** > **HumanResources_Engineering** > **Properties**.
+
+In the Sample Source text box, enter **Sanchez**. You should see a drop-down entry for **Jane Sanchez** that you can select. You should now see how OpenIDM would reconcile Jane Sanchez's entry in the Human Resources data store into the Engineering data store.
+
+![](images/Reconciling-Differences-for-an-Account.png "Reconciling Differences for an Account")
+
+Scroll back up the same page. Select **Reconcile Now**.
+
+When you reconcile the two data stores, OpenIDM will make the change to the Engineering data store.
+For those of you who prefer the command-line interface, you can see how the mapping works in the [samples/getting-started/conf/sync.json](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/conf/sync.json) file.
+
+## Reconciling Identity Data After One Update
+
+Now that you have used OpenIDM to reconcile two data stores, try something else. Assume the Engineering organization wants to overwrite all user telephone numbers in its employee data store with one central telephone number.
+
+For this purpose, you can set up a default telephone number for the next reconciliation.
+
+In the **HumanResources_Engineering** page, scroll down and select **telephoneNumber** > **Default Values**.
+
+![](images/Set-A-New-Default-Telephone-Number.png "Set A New Default Telephone Number")
+
+When you select Update, and Save Properties, OpenIDM changes the [samples/getting-started/conf/sync.json](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/getting-started/conf/sync.json) configuration file. The next time OpenIDM reconciles from Human Resources to Engineering, it will include that default telephone number for all employees in the Engineering group.
+
+# Where To Go From Here
+
+OpenIDM can do much more than reconcile data between two different sources. In this chapter, you will read about the key features of OpenIDM, with links to additional information about each feature.
+
+## Integrating Business Processes and Workflows
+
+A business process begins with an objective and includes a well-defined sequence of tasks to meet that objective. In OpenIDM, you can configure many of these tasks as self-service workflows, such as self-registration, new user onboarding, and account certification.
+With OpenIDM, you can automate many of these tasks as a workflow.
+
+Once you configure the right workflows, a newly hired engineer can log into OpenIDM and request access to manufacturing information.
+
+That request is sent to the appropriate manager for approval. Once approved, the OpenIDM provisions the new engineer with access to manufacturing.
+
+OpenIDM supports workflow-driven provisioning activities, based on the embedded Activiti Process Engine, which complies with the Business Process Model and Notation 2.0 (BPMN 2.0) standard.
+
+OpenIDM integrates additional workflows such as new user onboarding, orphan account detection, and password change reminders. For more information, see [Workflow Samples] in the [Samples Guide].
+
+## Managing Passwords
+
+You can manage passwords from the **Self-Service User Interface**, also known as the **Self-Service UI**. From the **Admin UI**, click on the icon in the upper-right corner. In the menu that appears, click Self-Service:
+
+![](images/Access-the-Self-Service-User-Interface.png "Access the Self-Service User Interface")
+
+You should now be in the Self-Service UI. Click **Profile** > **Password**. You can now change your password, subject to the policy limits shown.
+
+![](images/Changing-Your-Password.png "Changing Your Password")
+
+As you can see, OpenIDM supports a robust password policy. You can modify the rules shown, or add more rules such as the following:
+
+* Elements that should not be a part of a password, such as a family name
+* Password expiration dates
+* Password histories, to prevent password reuse
+
+For more information, see [Managing Passwords] in the [Integrator's Guide].
+
+## Connecting to Remote Data Stores
+
+You can use OpenIDM to connect to a substantial variety of user and device data stores, on premise and in the cloud. While OpenIDM can connect to some connectors dedicated to a few data stores, OpenIDM can also connect to many more data stores using a scripted connector framework.
+
+OpenIDM includes support for connectors to the following external resources:
+* Google Web Applications (see [Google Apps Connector] in the [Connectors Guide]).
+* Salesforce (see [Salesforce Connector] in the [Connectors Guide]).
+* Any LDAPv3-compliant directory, including OpenDJ and Active Directory (see [Generic LDAP Connector] in the [Connectors Guide]).
+* CSV Files (see [CSV File Connector] in the [Connectors Guide]).
+* Database Tables (see [Database Table Connector] in the [Connectors Guide]).
+
+If the resource that you need is not on the list, you should be able to use one of the OpenIDM scripted connector frameworks to connect to that resource:
+* For connectors associated with Microsoft Windows, OpenIDM includes a **PowerShell Connector Toolkit** that you can use to provision a variety of Microsoft services, including but not limited to Active Directory, SQL Server, Microsoft Exchange, SharePoint, Azure Active Directory, and Office 365. For more information, see [PowerShell Connector Toolkit] in the [Connectors Guide]. OpenIDM includes a sa]mple PowerShell Connector Toolkit configuration, described in [Samples That Use the PowerShell Connector Toolkit to Create Scripted Connectors] in the [Samples Guide].
+* For other external resources, OpenIDM includes a **Groovy Connector Toolkit** that allows you to run Groovy scripts to interact with any external resource. For more information, see [Groovy Connector Toolkit] in the [Connectors Guide]. [Samples That Use the Groovy Connector Toolkit to Create Scripted Connectors] in the [Samples Guide] includes samples of how you might implement the scripted Groovy connector.
+
+## Reconciliation
+
+OpenIDM supports reconciliation between two data stores, as a source and a target.
+
+In identity management, reconciliation compares the contents of objects in different data stores, and makes decisions based on configurable policies.
+
+For example, if you have an application that maintains its own user store, OpenIDM can ensure your canonical directory attributes are kept up to date by reconciling their values as they are changed.
+
+For more information, see [Synchronizing Data Between Resources] in the [Integrator's Guide].
+
+## Authentication Modules Available for OpenIDM
+
+OpenIDM has access to several different authentication modules that can help you protect your systems. For more information, see [Supported Authentication and Session Modules] in the [Integrator's Guide].
+
+## Finding Additional Use Cases
+
+OpenIDM is a lightweight and highly customizable identity management product.
+
+The OpenIDM documentation includes additional use cases. Most of them are known as Samples, and are described in [Overview of the OpenIDM Samples] in the [Samples Guide].
+
+These samples include step-by-step instructions on how you can connect to different data stores, customize product behavior using JavaScript and Groovy, and administer OpenIDM with commons RESTful API commands.
+
+## How OpenIDM Can Help Your Organization
+
+Now that you have seen how OpenIDM can help you manage users, review the features that OpenIDM can bring to your organization:
+
+* Web-Based Administrative User Interface
+
+Configure OpenIDM with the Web-Based Administrative User Interface. You can configure many major components of OpenIDM without ever touching a text configuration file.
+
+* Self-Service Functionality
+
+User self-service features can streamline onboarding, account certification, new user registration, username recovery, and password reset. OpenIDM self-service features are built upon a BPMN 2.0- compliant workflow engine.
+
+* Role-Based Provisioning
+
+Create and manage users based on attributes such as organizational need, job function, and geographic location.
+
+* Backend Flexibility
+
+Choose the desired backend database for your deployment. OpenIDM supports MySQL, Microsoft SQL Server, Oracle Database, IBM DB2, and PostgreSQL. For the supported versions of each database, see Chapter 2, "Before You Install OpenIDM Software" in the Release Notes.
+
+* Password Management
+
+Set up fine-grained control of passwords to ensure consistent password policies across all applications and data stores. Supports separate passwords per external resource.
+
+* Logging, Auditing, and Reporting
+
+OpenIDM logs all activity, internally and within connected systems. With such logs, you can track information for access, activity, authentication, configuration, reconciliation, and synchronization.
+
+* Access to External Resources
+
+OpenIDM can access a generic scripted connector that allows you to set up communications with many external data stores.
 
