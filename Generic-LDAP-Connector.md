@@ -411,3 +411,123 @@ The following list describes the common values for the **userAccountControl**:
 
 328226
 >Disabled account, smartcard required, password does not expire and is not required.
+
+## Managing Active Directory Groups With the LDAP Connector
+
+The following command creates a basic Active Directory group with the LDAP connector:
+
+```
+$ curl \
+--header "Content-Type: application/json" \
+--header "X-OpenIDM-Username: openidm-admin" \
+--header "X-OpenIDM-Password: openidm-admin" \
+--request POST \
+--data '{
+"dn": "CN=Employees,DC=example,DC=com"
+}' \ http://localhost:8080/openidm/system/ad/group?_action=create
+{
+"_id": "<GUID=240da4e959d81547ad8629f5b2b5114d>"
+}
+```
+
+The LDAP connector exposes two special attributes to handle Active Directory group scope and type: **GROUP_SCOPE** and **GROUP_TYPE**.
+
+The **GROUP_SCOPE** attribute is defined in the provisioner configuration as follows:
+
+```
+...
+"__GROUP_SCOPE__" : {
+"type" : "string",
+"nativeName" : "__GROUP_SCOPE__", "nativeType" : "string"
+},
+```
+
+The value of the **GROUP_SCOPE** attribute can be **global**, **domain**, or **universal**. If no group scope is set when the group is created, the scope is **global** by default. For more information about the different group scopes, see the corresponding Microsoft documentation.
+
+The **GROUP_TYPE** attribute is defined in the provisioner configuration as follows:
+
+```editorconfig
+...
+"__GROUP_TYPE__" : {
+"type" : "string",
+"nativeName" : "__GROUP_TYPE__", "nativeType" : "string"
+},
+```
+
+The value of the **GROUP_TYPE** attribute can be **security** or **distribution**. If no group type is set when the group is created, the type is **security** by default. For more information about the different group types, see the corresponding Microsoft documentation.
+
+The following example creates a new distribution group, with universal scope:
+
+```
+$ curl \
+--header "Content-Type: application/json" \
+--header "X-OpenIDM-Username: openidm-admin" \
+--header "X-OpenIDM-Password: openidm-admin" \
+--request POST \
+--data '{
+"dn": "CN=NewGroup,DC=example,DC=com",
+"__GROUP_SCOPE__": "universal",
+"__GROUP_TYPE__": "distribution"
+}' \ http://localhost:8080/openidm/system/ad/group?_action=create
+{
+  "_id": "<GUID=f189df8a276f91478ad5055b1580cbcb>"
+}
+```
+
+## Handling Active Directory Dates
+
+Most dates in Active Directory are represented as the number of 100-nanosecond intervals since January 1, 1601 (UTC). For example:
+```
+pwdLastSet: 130698687542272930
+```
+
+OpenIDM generally represents dates as an ISO 8601-compliant string with yyyy-MM-dd'T'HH:mm:ssZ format. For example:
+```
+2015-03-02T20:17:48Z
+```
+
+The generic LDAP connector therefore converts any dates from Active Directory to ISO 8601 format, for fields such as **pwdLastSet**, **accountExpires**, **lockoutTime**, and **lastLogon**.
+
+# OpenICF Interfaces Implemented by the LDAP Connector
+
+The LDAP Connector implements the following OpenICF interfaces.
+
+Authenticate
+>Provides simple authentication with two parameters, presumed to be a user name and password.
+
+Create
+>Creates an object and its uid. 
+ 
+Delete
+>Deletes an object, referenced by its uid. 
+
+Resolve Username
+>Resolves an object by its username and returns the uid of the object.
+
+Schema
+>Describes the object types, operations, and options that the connector supports.
+
+Script on Connector
+>Enables an application to run a script in the context of the connector. Any script that runs on the connector has the following characteristics:
+>* The script runs in the same execution environment as the connector and has access to all the classes to which the connector has access.
+>* The script has access to a connector variable that is equivalent to an initialized instance of the connector. At a minimum, the script can access the connector configuration.
+>* The script has access to any script-arguments passed in by the application.
+
+Search
+>Searches the target resource for all objects that match the specified object class and filter.
+
+Sync
+>Polls the target resource for synchronization events, that is, native changes to objects on the target resource.
+
+Test
+>Tests the connector configuration. Testing a configuration checks all elements of the environment that are referred to by the configuration are available. For example, the connector might make a physical connection to a host that is specified in the configuration to verify that it exists and that the credentials that are specified in the configuration are valid.
+>
+>This operation might need to connect to a resource, and, as such, might take some time. Do not invoke this operation too often, such as before every provisioning operation. The test operation is not intended to check that the connector is alive (that is, that its physical connection to the resource has not timed out).
+>
+>You can invoke the test operation before a connector configuration has been validated.
+
+Update
+>Updates (modifies or replaces) objects on a target resource.
+
+# LDAP Connector Configuration
+
