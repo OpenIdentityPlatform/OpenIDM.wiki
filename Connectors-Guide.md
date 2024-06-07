@@ -1,10 +1,10 @@
 OpenIDM-4.5 Connectors Guide
 > https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Connectors-Guide.pdf
 
+# Overview of the Connectors Supported With OpenIDM
+
 Warning
 > This guide is still a work in progress and does not yet list all the connectors that are supported with OpenIDM.
-
-# Overview of the Connectors Supported With OpenIDM
 
 | Connector                       | Description                                                                                                                                                                                                                                                                                                     |
 |---------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
