@@ -1,4 +1,5 @@
-OpenIDM-4.5 Getting Started https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Getting-Started.pdf
+OpenIDM-4.5 Getting Started
+> https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Getting-Started.pdf
 
 # Getting Started With OpenIDM
 
