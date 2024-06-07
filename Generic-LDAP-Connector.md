@@ -224,7 +224,35 @@ vlvSortAttribute
 
 # Controlling What the LDAP Connector Synchronizes
 
+To control the set of LDAP entries that are affected by reconciliation and automatic synchronization operations, set the following properties in the provisioner configuration. Automatic synchronization operations includes LiveSync (synchronization of changes from the LDAP server to OpenIDM) and implicit sync (synchronization from the OpenIDM repository to the LDAP server).
 
+baseContexts
+>The starting points in the LDAP tree that are used when searching the directory tree, for example, **dc=example,dc=com**. These base contexts must include the set of users and the set of groups that must be searched during reconciliation operations.
+
+baseContextsToSynchronize
+>The starting points in the LDAP tree that are used to determine if a change should be synchronized. This property is used only for automatic synchronization operations. Only entries that fall under these base contexts are considered during synchronization operations.
+
+accountSearchFilter
+>Only user accounts that match this filter are searched, and therefore affected by reconciliation and synchronization operations. If you do not set this property, all accounts within the base contexts specified previously are searched.
+
+accountSynchronizationFilter
+>This property is used during reconciliation and automatic synchronization operations, and filters out any LDAP accounts that you specifically want to exclude from these operations.
+
+objectClassesToSynchronize
+>During automatic synchronization operations, only the object classes listed here are considered for changes. OpenIDM ignores change log updates (or changes to managed objects) which do not have any of the object classes listed here. If this property is not set, OpenIDM considers changes to all attributes specified in the mapping.
+
+attributesToSynchronize
+>During automatic synchronization operations, only the attributes listed here are considered for changes. Objects that include these attributes are synchronized. Objects that do not include these attributes are ignored. If this property is not set, OpenIDM considers changes to all attributes specified in the mapping. Automatic synchronization includes LiveSync and implicit synchronization operations. For more information, see [[Types of Synchronization]] in the [[Integrator's Guide]]
+>This attribute works only with LDAP servers that log changes in a change log, not with servers (such as Active Directory) that use other mechanisms to track changes.
+
+modifiersNamesToFilterOut
+>This property enables you to define a list of DNs. During synchronization operations, the connector ignores changes made by these DNs.
+> 
+>When a managed user object is updated, and that change is synchronized to the LDAP server, the change made on the LDAP server is recorded in the change log. A LiveSync operation picks up the change, and attempts to replay the change on the managed user object, effectively resulting in a loop of updates.
+> 
+>To avoid this situation, you can specify a unique user in your LDAP directory, that will be used only for the LDAP connector. The unique user must be something other than **cn=directory manager**, for example **cn=openidmuser**. You can then include that user DN as the value of **modifiersNamesToFilterOut**. When a change is made through the LDAP connector, and that change is recorded in the change log, the modifier's name (**cn=openidmuser**) is flagged and OpenIDM does not attempt to replay the change back to the managed user repository. So you are effectively indicating that OpenIDM should not synchronized changes back to managed user that originated from managed user, thus preventing the update loop.
+> 
+>This attribute works only with LDAP servers that log changes in a change log, not with servers (such as Active Directory) that use other mechanisms to track changes.
 
 # Using the Generic LDAP Connector With Active Directory
 
