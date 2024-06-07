@@ -151,7 +151,7 @@ groupSearchFilter
 
 maintainLdapGroupMembership
 >If **true**, OpenIDM modifies group membership when entries are renamed or deleted.
->In the sample LDAP connector configuration file provided with OpenIDM, this property is set to false. This means that LDAP group membership is not modified when entries are renamed or deleted in OpenIDM. To ensure that entries are removed from LDAP groups when the entries are deleted, set this property to true or enable referential integrity on the LDAP server. For information about configuring referential integrity in OpenDJ, see [Configuring Referential Integrity in the OpenDJ Administration Guide]].
+>In the sample LDAP connector configuration file provided with OpenIDM, this property is set to false. This means that LDAP group membership is not modified when entries are renamed or deleted in OpenIDM. To ensure that entries are removed from LDAP groups when the entries are deleted, set this property to true or enable referential integrity on the LDAP server. For information about configuring referential integrity in OpenDJ, see [[Configuring Referential Integrity in the OpenDJ Administration Guide]].
 
 maintainPosixGroupMembership
 >If **true**, OpenIDM modifies POSIX group membership when entries are renamed or deleted. 
@@ -256,11 +256,158 @@ modifiersNamesToFilterOut
 
 # Using the Generic LDAP Connector With Active Directory
 
+The LDAP connector provides new functionality for managing Active Directory users and groups. Among other changes, the new connector can handle the following operational attributes to manage Active Directory accounts:
 
+* **ENABLE** - uses the **userAccountControl** attribute to get or set the account status of an object.
 
-# OpenICF Interfaces Implemented by the LDAP Connector
+  The LDAP connector reads the userAccountControl to determine if an account is enabled or disabled. The connector modifies the value of the userAccountControl attribute if OpenIDM changes the value of __ENABLE__.
 
+* **__ACCOUNT_EXPIRES__** - gets or sets the accountExpires attribute of an Active Directory object.
 
+* **__LOCK_OUT__** - uses the **msDS-User-Account-Control-Computed** system attribute to check if a user account
+has been locked.
+ If OpenIDM sets the **__LOCK_OUT__** to **FALSE**, the LDAP connector sets the Active Directory **lockoutTime** to **0** to unlock the account.
+ If OpenIDM sets the **__LOCK_OUT__** to **TRUE**, the LDAP connector ignores the change and logs a message.
 
-# LDAP Connector Configuration
+* __PASSWORD_EXPIRED__ - uses the **msDS-User-Account-Control-Computed** system attribute to check if a user password has expired.
+ To force password expiration (to force a user to change their password when they next log in), **pwdLastSet** must be set to **0**. The LDAP connector sets **pwdLastSet** to **0**, if OpenIDM sets **__PASSWORD_EXPIRED__** to **TRUE**.
+ To remove password expiration, **pwdLastSet** must be set to **0** and then **-1**. This sets the value of **pwdLastSet** to the current time. The LDAP connector sets **pwdLastSet** to **-1** if OpenIDM sets **__PASSWORD_EXPIRED__** to **FALSE**.
 
+Note
+>You must update your provisioner configuration to be able to use these new operational attributes. You can use this sample provisioner configuration as a guide.
+
+## Managing Active Directory Users With the LDAP Connector 
+
+If you create or update users in Active Directory, and those user entries include passwords, you must use the LDAP connector over SSL. You cannot create or update an Active Directory user password in clear text. To use the connector over SSL, set **"ssl" : true** in the provisioner configuration and set the path to your truststore in your project's **conf/system.properties** file. For example, add the following line to that file:
+
+```editorconfig
+#Set the truststore
+javax.net.ssl.trustStore=/path/to/openidm/security/truststore
+```
+
+The following command adds an Active Directory user. The output shows the operational attributes described in the previous section:
+
+```
+$ curl \
+--header "Content-Type: application/json" \
+--header "X-OpenIDM-Username: openidm-admin" \
+--header "X-OpenIDM-Password: openidm-admin" \
+--request POST \
+--data '{
+"dn": "CN=Brian Smith,CN=Users,DC=example,DC=com",
+"cn": "Brian Smith",
+"sAMAccountName": "bsmith",
+"userPrincipalName": "bsmith@example.com", "userAccountControl": "512",
+"givenName": "Brian",
+"mail": "bsmith@example.com",
+"__PASSWORD__": "Passw0rd"
+}' \ http://localhost:8080/openidm/system/ad/account?_action=create
+{
+  "_id": "<GUID=cb2f8cbc032f474c94c896e69db2feb3>",
+  "mobile": null,
+  "postalCode": null,
+  "st": null,
+  "employeeType": null,
+  "objectGUID": "<GUID=cb2f8cbc032f474c94c896e69db2feb3>",
+  "cn": "Brian Smith",
+  "department": null,
+  "l": null,
+  "description": null,
+  "info": null,
+  "manager": null,
+  "sAMAccountName": "bsmith",
+  "sn": null,
+  "whenChanged": "20151217131254.0Z",
+  "userPrincipalName": "bsmith@example.com",
+  "userAccountControl": "512",
+  "__ENABLE__": true,
+  "displayName": null,
+  "givenName": "Brian",
+  "middleName": null,
+  "facsimileTelephoneNumber": null,
+  "lastLogon": "0",
+  "countryCode": "0",
+  "employeeID": null,
+  "co": null,
+  "physicalDeliveryOfficeName": null,
+  "pwdLastSet": "2015-12-17T13:12:54Z",
+  "streetAddress": null,
+  "homePhone": null,
+  "__PASSWORD_NOTREQD__": false,
+  "telephoneNumber": null,
+  "dn": "CN=Brian Smith,CN=Users,DC=example,DC=com",
+  "title": null,
+  "mail": "bsmith@example.com",
+  "postOfficeBox": null,
+  "__SMARTCARD_REQUIRED__": false,
+  "uSNChanged": "86144",
+  "__PASSWORD_EXPIRED__": false,
+  "initials": null,
+  "__LOCK_OUT__": false,
+  "company": null,
+  "employeeNumber": null,
+  "accountExpires": "0",
+  "c": null,
+  "whenCreated": "20151217131254.0Z",
+  "uSNCreated": "86142",
+  "division": null,
+  "groups": [],
+  "__DONT_EXPIRE_PASSWORD__": false,
+  "otherHomePhone": []
+}
+```
+
+Note that the command sets the **userAccountControl** to **512**, which is an enabled account. The value of the **userAccountControl** determines the account policy. 
+
+The following list describes the common values for the **userAccountControl**:
+
+512
+>Enabled account.
+
+514
+>Disabled account.
+
+544
+>Enabled account, password not required.
+
+546
+>Disabled account, password not required.
+
+66048
+>Enabled account, password does not expire.
+
+66050
+>Disabled account, password does not expire.
+
+66080
+>Enabled account, password does not expire and is not required.
+
+66082
+>Disabled account, password does not expire and is not required.
+
+262656
+>Enabled account, smartcard required.
+
+262658
+>Disabled account, smartcard required.
+
+262688
+>Enabled account, smartcard required, password not required.
+
+262690
+>Disabled account, smartcard required, password not required.
+
+328192
+>Enabled account, smartcard required, password does not expire.
+
+328192
+>Enabled account, smartcard required, password does not expire.
+
+328194
+>Disabled account, smartcard required, password does not expire.
+
+328224
+>Enabled account, smartcard required, password does not expire and is not required.
+
+328226
+>Disabled account, smartcard required, password does not expire and is not required.
