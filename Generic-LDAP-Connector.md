@@ -1,5 +1,238 @@
+The generic LDAP connector is based on JNDI, and can be used to connect to any LDAPv3-compliant directory server, such as OpenDJ, Active Directory, SunDS, Oracle Directory Server Enterprise Edition, IBM Security Directory Server, and OpenLDAP.
+
+OpenICF provides a legacy Active Directory (AD) .NET connector. Note, however, that the AD Connector will be deprecated in a future OpenICF release, and, ultimately, support for its use with OpenIDM will be discontinued. For simple Active Directory (and Active Directory LDS) deployments, the generic LDAP Connector works better than the Active Directory connector, in most circumstances. Using the generic LDAP connector avoids the need to install a remote connector server in the overall deployment. In addition, the generic LDAP connector has significant performance advantages over the Active Directory connector. For more complex Active Directory deployments, use the [[PowerShell Connector]]  Toolkit
+
 # Setting Up the Generic LDAP Connector
+
+Three sample LDAP connector configurations are provided in the [samples/provisioners](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/provisioners) directory:
+
+* [provisioner.openicf-opendjldap.json](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/provisioners/provisioner.openicf-opendjldap.json) provides a sample LDAP connector configuration for an OpenDJ directory server.
+* [provisioner.openicf-adldap.json](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/provisioners/provisioner.openicf-adldap.json) provides a sample LDAP connector configuration for an Active Directory server.
+* [provisioner.openicf-adldsldap.json](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/openidm-zip/src/main/resources/samples/provisioners/provisioner.openicf-adldsldap.json) provides a sample LDAP connector configuration for an Active Directory Lightweight Directory Services (AD LDS) server.
+
+You should be able to adapt one of these sample configurations for any LDAPv3-compliant server.
+The connectorRef configuration property provides information about the LDAP connector bundle, and is the same in all three sample LDAP connector configurations:
+
+```json
+"connectorRef": {
+        "connectorHostRef": "#LOCAL",
+        "bundleName" : "org.openidentityplatform.openicf.connectors.ldap-connector",
+        "bundleVersion" : "[1.4.0.0,2)",
+        "connectorName" : "org.identityconnectors.ldap.LdapConnector"
+    }
+```
+
+The **connectorHostRef** property is optional, if you use the connector .jar provided in openidm/connectors, and you use a local connector server.
+
+The following excerpt shows the configuration properties in the sample LDAP connector for OpenDJ. These properties are described in detail later in this section
+```json
+  "configurationProperties": {
+    "host": "localhost",
+    "port": 1389,
+    "ssl": false,
+    "startTLS": false,
+    "principal": "cn=Directory Manager",
+    "credentials": "password",
+    "baseContexts": [
+      "dc=example,dc=com"
+    ],
+    "baseContextsToSynchronize": [
+      "dc=example,dc=com"
+    ],
+    "accountSearchFilter": null,
+    "accountSynchronizationFilter": null,
+    "groupSearchFilter": null,
+    "groupSynchronizationFilter": null,
+    "passwordAttributeToSynchronize": null,
+    "synchronizePasswords": false,
+    "removeLogEntryObjectClassFromFilter": true,
+    "modifiersNamesToFilterOut": [
+    ],
+    "passwordDecryptionKey": null,
+    "changeLogBlockSize": 100,
+    "attributesToSynchronize": [
+    ],
+    "changeNumberAttribute": "changeNumber",
+    "passwordDecryptionInitializationVector": null,
+    "filterWithOrInsteadOfAnd": false,
+    "objectClassesToSynchronize": [
+      "inetOrgPerson"
+    ],
+    "vlvSortAttribute": "uid",
+    "passwordAttribute": "userPassword",
+    "useBlocks": false,
+    "maintainPosixGroupMembership": false,
+    "failover": [
+    ],
+    "readSchema": true,
+    "accountObjectClasses": [
+      "top",
+      "person",
+      "organizationalPerson",
+      "inetOrgPerson"
+    ],
+    "accountUserNameAttributes": [
+      "uid"
+    ],
+    "groupMemberAttribute": "uniqueMember",
+    "passwordHashAlgorithm": null,
+    "usePagedResultControl": true,
+    "blockSize": 100,
+    "uidAttribute": "dn",
+    "maintainLdapGroupMembership": false,
+    "respectResourcePasswordPolicyChangeAfterReset": false
+  }
+```
+host
+> The host name or IP address of the server on which the LDAP instance is running.
+
+port
+> The port on which the LDAP server listens for LDAP requests. The sample configuration specifies a default port of 1389.
+
+ssl
+> If **true**, the specified port listens for LDAPS connections.
+> If you use the LDAP connector over SSL, set the ssl property to **true**, and the port to 636 in the connector configuration file. You must also specify the path to a truststore in your project's **conf/system.properties** file. A truststore is provided by default at **security/truststore**. Add the following line to the **system.properties** file, substituting the path to your own truststore if you do not want to use the default:
+>```editorconfig
+>#Set the truststore
+>javax.net.ssl.trustStore=/path/to/openidm/security/truststore
+>```
+
+startTLS
+> Specifies whether to use the startTLS operation to initiate a TLS/SSL session. To use **startTLS**, set **"startTLS":true**, and **"ssl":false**. Your connection should use the insecure LDAP port (typically 389 or 1389 for an OpenDJ server).
+
+principal
+>The bind DN that is used to connect to the LDAP server.
+
+credentials
+>The password of the **principal** that is used to connect to the LDAP server. 
+ 
+baseContexts
+>One or more starting points in the LDAP tree that will be used when searching the tree. Searches are performed when discovering users from the LDAP server or when looking for the groups of which a user is a member. During reconciliation operations, OpenIDM searches through the base contexts listed in this property for changes.
+
+baseContextsToSynchronize
+>One or more starting points in the LDAP tree that will be used to determine if a change should be synchronized. During LiveSync operations, OpenIDM searches through the base contexts listed in this property for changes. If no value is specified here, the values in listed in the baseContexts property are used.
+
+accountSynchronizationFilter
+>Used during synchronization actions to filter out LDAP accounts. 
+
+accountObjectClasses
+>This property lists all the object classes that represent an account. If this property has multiple values, an OR filter is used to determine the affected entries. For example, if the value
+of this property is ["organizationalPerson", "inetOrgPerson"], any entry with the object class organizationalPerson OR the object class inetOrgPerson is considered as an account entry. The value of this property must not include the top object class.
+ 
+accountSearchFilter
+>Search filter that user accounts must match.
+
+accountUserNameAttributes
+>Attributes holding the account's user name. Used during authentication to find the LDAP entry matching the user name.
+
+attributesToSynchronize
+>List of attributes used during object synchronization. OpenIDM ignores change log updates that do not include any of the specified attributes. If empty, OpenIDM considers all changes. 
+
+blockSize
+>Block size for simple paged results and VLV index searches, reflecting the maximum number of entries retrieved at any one time.
+
+changeLogBlockSize
+>Block size used when fetching change log entries.
+
+changeNumberAttribute
+>Change log attribute containing the last change number.
+
+failover
+>LDAP URLs specifying alternative LDAP servers to connect to if OpenIDM cannot connect to the primary LDAP server specified in the host and port properties.
+
+filterWithOrInsteadOfAnd
+>In most cases, the filter to fetch change log entries is AND-based. If this property is set, the filter ORs the required change numbers instead.
+
+groupMemberAttribute
+>LDAP attribute holding members for non-POSIX static groups.
+
+groupSearchFilter
+>Search filter that group entries must match.
+
+maintainLdapGroupMembership
+>If **true**, OpenIDM modifies group membership when entries are renamed or deleted.
+>In the sample LDAP connector configuration file provided with OpenIDM, this property is set to false. This means that LDAP group membership is not modified when entries are renamed or deleted in OpenIDM. To ensure that entries are removed from LDAP groups when the entries are deleted, set this property to true or enable referential integrity on the LDAP server. For information about configuring referential integrity in OpenDJ, see [Configuring Referential Integrity in the OpenDJ Administration Guide]].
+
+maintainPosixGroupMembership
+>If **true**, OpenIDM modifies POSIX group membership when entries are renamed or deleted. 
+
+modifiersNamesToFilterOut
+>Use this property to avoid loops caused by changes made to managed user objects being synchronized. 
+
+objectClassesToSynchronize
+>OpenIDM synchronizes only entries that have these object classes. 
+
+passwordAttribute
+>Attribute to which OpenIDM writes the predefined PASSWORD attribute. 
+
+passwordAttributeToSynchronize
+>OpenIDM synchronizes password values on this attribute.
+
+passwordDecryptionInitializationVector
+>This is a legacy attribute, and its value should remain set to null. To configure password synchronization between an LDAP server and OpenIDM, use one of the password synchronization plugins, described in  [[Synchronizing Passwords Between OpenIDM and an LDAP Server]] in the [[Integrator's Guide]].
+
+passwordDecryptionKey
+>This is a legacy attribute, and its value should remain set to null. To configure password synchronization between an LDAP server and OpenIDM, use one of the password synchronization plugins, described in [[Synchronizing Passwords Between OpenIDM and an LDAP Server]] in the [[Integrator's Guide]].
+
+passwordHashAlgorithm
+>Hash password values with the specified algorithm, if the LDAP server stores them in clear text. The hash algorithm can be one of the following:
+>* NONE - Clear text
+>* WIN-AD - Used for password changes to Active Directory
+>* SHA - Secure Hash Algorithm
+>* SHA-1 - A 160-bit hash algorithm that resembles the MD5 algorithm 
+>* SSHA - Salted SHA
+>* MD5 - A 128-bit message-digest algorithm
+>* SMD5 - Salted MD5
+
+readSchema
+>If **true**, read the schema from the LDAP server. 
+> This property is used only during the connector setup, to generate the object types. 
+> If this property is **false**, the LDAP connector provides a basic default schema that can manage LDAP users and groups. The default schema maps **inetOrgPerson** to the OpenICF **__ACCOUNT__** property, and **groupOfUniqueNames** to the OpenICF **__GROUP__** property. The following LDAP object classes are also included in the default schema:
+> ``` 
+> organization
+> organizationalUnit
+> person
+> organizationalPerson
+> account
+> groupOfNames
+> ```
+
+removeLogEntryObjectClassFromFilter
+> If **true**, the filter to fetch change log entries does not contain the **changeLogEntry** object class, and OpenIDM expects no entries with other object types in the change log. The default setting is **true**.
+
+respectResourcePasswordPolicyChangeAfterReset
+> If true, bind with the Password Expired and Password Policy controls, and throw PasswordExpiredException and other exceptions appropriately.
+
+synchronizePasswords
+>This is a legacy attribute, and its value should remain set to false. To configure password synchronization between an LDAP server and OpenIDM, use one of the password synchronization plugins, described in [[Synchronizing Passwords Between OpenIDM and an LDAP Server]] in the [[Integrator's Guide]].
+
+uidAttribute
+>Specifies the LDAP attribute that should be used as the immutable ID (**_UID_**) for the entry. For an OpenDJ resource, you should use the **entryUUID**. You can use the **DN** as the UID attribute but note that this is not immutable.
+
+useBlocks
+>If **useBlocks** is **false**, no pagination is used. If **useBlocks** is **true**, the connector uses block-based LDAP controls, either the simple paged results control, or the virtual list view control, depending on the setting of the **usePagedResultControl** property.
+
+usePagedResultControl
+>Taken into account only if **useBlocks** is **true**. If usePagedResultControl is false, the connector uses the virtual list view (VLV) control, if it is available. If **usePagedResultControl** is **true**, the connector uses the simple paged results control for search operations.
+
+useTimestampsForSync
+>If **true**, use timestamps for LiveSync operations, instead of the change log.
+By default, the LDAP connector has a change log strategy for LDAP servers that support a change log (such as OpenDJ and Oracle Directory Server Enterprise Edition). If the LDAP server does not support a change log, or if the change log is disabled, LiveSync for create and modify operations can still occur, based on the timestamps of modifications.
+
+vlvSortAttribute
+>Attribute used as the sort key for virtual list view.
+
 # Controlling What the LDAP Connector Synchronizes
+
+
+
 # Using the Generic LDAP Connector With Active Directory
+
+
+
 # OpenICF Interfaces Implemented by the LDAP Connector
+
+
+
 # LDAP Connector Configuration
+
