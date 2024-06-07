@@ -20,7 +20,7 @@ The following excerpt shows the required configuration properties:
 ``` json
 "configurationProperties" : {
     "csvFile" : "&{launcher.project.location}/data/hr.csv",
-    " headerUid" : "uid" 
+    "headerUid" : "uid" 
 }
 ```
 
