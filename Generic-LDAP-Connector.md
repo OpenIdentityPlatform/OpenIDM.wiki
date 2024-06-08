@@ -13,7 +13,7 @@ Three sample LDAP connector configurations are provided in the [samples/provisio
 You should be able to adapt one of these sample configurations for any LDAPv3-compliant server.
 The connectorRef configuration property provides information about the LDAP connector bundle, and is the same in all three sample LDAP connector configurations:
 
-```
+``` json
 "connectorRef": {
         "connectorHostRef": "#LOCAL",
         "bundleName" : "org.openidentityplatform.openicf.connectors.ldap-connector",
@@ -25,7 +25,7 @@ The connectorRef configuration property provides information about the LDAP conn
 The **connectorHostRef** property is optional, if you use the connector .jar provided in openidm/connectors, and you use a local connector server.
 
 The following excerpt shows the configuration properties in the sample LDAP connector for OpenDJ. These properties are described in detail later in this section
-```
+``` json
   "configurationProperties": {
     "host": "localhost",
     "port": 1389,
