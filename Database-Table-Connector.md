@@ -17,7 +17,7 @@ The corresponding data definition language file is provided in [samples/provisio
 
 The following excerpt shows the settings for the connector configuration properties in the sample Database Table connector:
 
-```
+``` json
 "configurationProperties":
 {
     "quoting" : "",
