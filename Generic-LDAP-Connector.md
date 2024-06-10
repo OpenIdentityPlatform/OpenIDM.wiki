@@ -416,7 +416,7 @@ The following list describes the common values for the **userAccountControl**:
 
 The following command creates a basic Active Directory group with the LDAP connector:
 
-```
+``` shell
 $ curl \
 --header "Content-Type: application/json" \
 --header "X-OpenIDM-Username: openidm-admin" \
@@ -434,7 +434,7 @@ The LDAP connector exposes two special attributes to handle Active Directory gro
 
 The **GROUP_SCOPE** attribute is defined in the provisioner configuration as follows:
 
-```
+``` json
 ...
 "__GROUP_SCOPE__" : {
 "type" : "string",
@@ -446,7 +446,7 @@ The value of the **GROUP_SCOPE** attribute can be **global**, **domain**, or **u
 
 The **GROUP_TYPE** attribute is defined in the provisioner configuration as follows:
 
-```
+``` json
 ...
 "__GROUP_TYPE__" : {
 "type" : "string",
@@ -458,7 +458,7 @@ The value of the **GROUP_TYPE** attribute can be **security** or **distribution*
 
 The following example creates a new distribution group, with universal scope:
 
-```
+``` shell
 $ curl \
 --header "Content-Type: application/json" \
 --header "X-OpenIDM-Username: openidm-admin" \
