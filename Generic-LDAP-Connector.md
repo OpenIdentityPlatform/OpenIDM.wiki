@@ -287,7 +287,7 @@ javax.net.ssl.trustStore=/path/to/openidm/security/truststore
 
 The following command adds an Active Directory user. The output shows the operational attributes described in the previous section:
 
-```
+``` shell
 $ curl \
 --header "Content-Type: application/json" \
 --header "X-OpenIDM-Username: openidm-admin" \
