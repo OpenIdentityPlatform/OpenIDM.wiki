@@ -6,11 +6,11 @@ OpenIDM-4.5 Connectors Guide
 Warning
 > This guide is still a work in progress and does not yet list all the connectors that are supported with OpenIDM.
 
-# [[Generic LDAP Connector]]
+# OpenICF Connectors
+
+## [[Generic LDAP Connector]]
 
 The generic LDAP connector is based on JNDI, and can be used to connect to any LDAPv3- compliant directory server, such as OpenDJ, Active Directory, SunDS, Oracle Directory Server Enterprise Edition, IBM Security Directory Server, and OpenLDAP.                                                            
-
-# OpenICF Connectors
 
 ## [[Database Table Connector]]
 
