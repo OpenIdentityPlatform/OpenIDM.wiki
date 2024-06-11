@@ -1,4 +1,4 @@
-The Kerberos connector enables you to manage Kerberos user principals from OpenIDM. The connector is provided a number of Groovy scripts to interact with a Kerberos admin server. Users of the Kerberos connector are not expected to edit the bundled Groovy scripts. The bundled scripts use the kadmin utility to communicate with the Kerberos server.
+The Kerberos connector enables you to manage Kerberos user principals from OpenIDM. The connector is provided a number of Groovy scripts to interact with a Kerberos admin server. Users of the Kerberos connector are not expected to edit the bundled Groovy scripts. The bundled scripts use the [kadmin](https://www.google.com/search?&rls=en&q=kadmin) utility to communicate with the Kerberos server.
 
 The Kerberos connector enables you to perform the following operations on Kerberos user principals. 
 
