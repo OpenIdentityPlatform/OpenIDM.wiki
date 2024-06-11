@@ -54,7 +54,7 @@ The scripted PowerShell Connector toolkit allows you to create a connector custo
 
 ## [[Active Directory Connector]]  
 
-The Active Directory connector is a legacy connector, written in C# for the .NET platform.                                                                                                                                                                                                                      |
+The Active Directory connector is a legacy connector, written in C# for the .NET platform.                          
 
 * [[OpenICF Interfaces]]
 * [[OpenICF Operation Options]]
