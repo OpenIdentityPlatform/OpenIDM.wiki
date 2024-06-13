@@ -1,6 +1,8 @@
 OpenIDM 4.5 Samples Guide
 > https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Samples-Guide.pdf
 
+OpenIDM [samples](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples)
+
 # [audit-jms-sample](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/audit-jms-sample)                 
 
 JMS Audit Sample - Show Audit Events Published on a JMS Topic.                                                                                                                                                                                                                                                                                                                                                 
