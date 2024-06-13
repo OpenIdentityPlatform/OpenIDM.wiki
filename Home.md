@@ -10,7 +10,7 @@
 * [[Installation Guide]] 
 * [[Samples Guide]] 
 * [[Integrator's Guide]] 
-* [[Connectors Guide]] 
+* [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide) 
 * [OpenICF Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Documentation)
 
 ### How-To
