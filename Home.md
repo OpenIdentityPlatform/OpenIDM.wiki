@@ -11,7 +11,7 @@
 * [[Samples Guide]] 
 * [[Integrator's Guide]] 
 * [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide) 
-* [OpenICF Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Documentation)
+* [OpenICF Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/)
 
 ### How-To
 * [Build OpenIDM from source](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md#how-to-build)
