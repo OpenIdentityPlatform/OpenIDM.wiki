@@ -264,15 +264,15 @@ For more information, see **Managing Passwords** in the [[Integrator's Guide].
 You can use OpenIDM to connect to a substantial variety of user and device data stores, on premise and in the cloud. While OpenIDM can connect to some connectors dedicated to a few data stores, OpenIDM can also connect to many more data stores using a scripted connector framework.
 
 OpenIDM includes support for connectors to the following external resources:
-* Google Web Applications (see **Google Apps Connector** in the [[Connectors Guide]]).
-* Salesforce (see **Salesforce Connector** in the [[Connectors Guide]]).
-* Any LDAPv3-compliant directory, including OpenDJ and Active Directory (see **Generic LDAP Connector** in the [[Connectors Guide]]).
-* CSV Files (see **CSV File Connector** in the [[Connectors Guide]]).
-* Database Tables (see **Database Table Connector** in the [[Connectors Guide]]).
+* Google Web Applications (see **Google Apps Connector** in the [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide)).
+* Salesforce (see **Salesforce Connector** in the [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide)).
+* Any LDAPv3-compliant directory, including OpenDJ and Active Directory (see **Generic LDAP Connector** in the [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide)).
+* CSV Files (see **CSV File Connector** in the [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide)).
+* Database Tables (see **Database Table Connector** in the [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide)).
 
 If the resource that you need is not on the list, you should be able to use one of the OpenIDM scripted connector frameworks to connect to that resource:
-* For connectors associated with Microsoft Windows, OpenIDM includes a **PowerShell Connector Toolkit** that you can use to provision a variety of Microsoft services, including but not limited to Active Directory, SQL Server, Microsoft Exchange, SharePoint, Azure Active Directory, and Office 365. For more information, see **PowerShell Connector Toolkit** in the [[Connectors Guide]]. OpenIDM includes a sa]mple PowerShell Connector Toolkit configuration, described in **Samples That Use the PowerShell Connector Toolkit to Create Scripted Connectors** in the [[Samples Guide]].
-* For other external resources, OpenIDM includes a **Groovy Connector Toolkit** that allows you to run Groovy scripts to interact with any external resource. For more information, see **Groovy Connector Toolkit** in the [[Connectors Guide]]. **Samples That Use the Groovy Connector Toolkit to Create Scripted Connectors** in the [[Samples Guide]] includes samples of how you might implement the scripted Groovy connector.
+* For connectors associated with Microsoft Windows, OpenIDM includes a **PowerShell Connector Toolkit** that you can use to provision a variety of Microsoft services, including but not limited to Active Directory, SQL Server, Microsoft Exchange, SharePoint, Azure Active Directory, and Office 365. For more information, see **PowerShell Connector Toolkit** in the [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide). OpenIDM includes a sa]mple PowerShell Connector Toolkit configuration, described in **Samples That Use the PowerShell Connector Toolkit to Create Scripted Connectors** in the [[Samples Guide]].
+* For other external resources, OpenIDM includes a **Groovy Connector Toolkit** that allows you to run Groovy scripts to interact with any external resource. For more information, see **Groovy Connector Toolkit** in the [Connectors Guide](https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide). **Samples That Use the Groovy Connector Toolkit to Create Scripted Connectors** in the [[Samples Guide]] includes samples of how you might implement the scripted Groovy connector.
 
 ## Reconciliation
 
