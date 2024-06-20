@@ -1,0 +1,1 @@
+see https://github.com/OpenIdentityPlatform/OpenICF/wiki/Connectors-Guide
