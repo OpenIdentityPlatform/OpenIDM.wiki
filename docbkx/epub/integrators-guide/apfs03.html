@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>F.3. Function Reference</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="function-ref"/>F.3. Function Reference</h1></div></div></div><a id="d0e15311" class="indexterm"/><a id="d0e15316" class="indexterm"/><p>Functions (access to managed objects, system objects, and
+            configuration objects) within OpenIDM are accessible to scripts
+            via the <code class="literal">openidm</code> object, which is included in
+            the top-level scope provided to each script.
+        </p><p>OpenIDM also provides a <code class="literal">logger</code> object to
+            access SLF4J facilities. The following code shows an example:
+        </p><pre class="programlisting">
+logger.info("Parameters passed in: {} {} {}", param1, param2, param3);
+        </pre><p>To set the log level, use
+            <code class="literal">org.forgerock.openidm.script.javascript.JavaScript.level</code>
+            in <code class="filename">openidm/conf/logging.properties</code>.
+        </p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-create"/>F.3.1. openidm.create(id, value)</h2></div></div></div><p>This function creates a new resource object.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">id</span></dt><dd><p>string</p><p>The identifier of the object to be created.</p></dd><dt><span class="term">value</span></dt><dd><p>object</p><p>The value of the object to be created.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>The created OpenIDM resource object.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the object could not be created.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-patch"/>F.3.2. openidm.patch(id, rev, value)</h2></div></div></div><p>This function performs a partial modification of a managed
+            object. Unlike the <code class="literal">update</code> function, only the
+            modified attributes are provided, not the entire object.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">id</span></dt><dd><p>string</p><p>The identifier of the object to be updated.</p></dd><dt><span class="term">rev</span></dt><dd><p>string</p><p>The revision of the object to be updated, or
+                        <code class="literal">null</code> if the object is not subject
+                        to revision control.
+                        </p></dd><dt><span class="term">value</span></dt><dd><p>object</p><p>The value of the modifications to be applied to
+                        the object.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>The modified OpenIDM resource object.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the object could not be updated.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-read"/>F.3.3. openidm.read(id)</h2></div></div></div><p>This function reads and returns an OpenIDM resource object.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">id</span></dt><dd><p>string</p><p>The identifier of the object to be read.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>The read OpenIDM resource object, or <code class="literal">null</code>
+                        if not found.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-update"/>F.3.4. openidm.update(id, rev, value)</h2></div></div></div><p>This function updates a resource object.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">id</span></dt><dd><p>string</p><p>The identifier of the resource object to be updated.</p></dd><dt><span class="term">rev</span></dt><dd><p>string</p><p>The revision of the object to be updated, or
+                            <code class="literal">null</code> if the object is not subject to revision control.
+                        </p></dd><dt><span class="term">value</span></dt><dd><p>object</p><p>The value of the object to be updated.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>The modified OpenIDM resource object.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the object could not be updated.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-delete"/>F.3.5. openidm.delete(id, rev)</h2></div></div></div><p>This function deletes a resource object.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">id</span></dt><dd><p>string</p><p>The identifier of the object to be deleted.</p></dd><dt><span class="term">rev</span></dt><dd><p>string</p><p>The revision of the object to be deleted, or
+                            <code class="literal">null</code> if the object is not subject to revision control.
+                        </p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>A <code class="literal">null</code> value if successful.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the object could not be deleted.
+                    </p></li></ul></div><p>Note that <code class="literal">delete</code> is a reserved word in JavaScript
+                and this function can therefore not be called in the usual manner. To call
+                delete from a JavaScript, you must specify the call as shown in the
+                following example:
+            </p><pre class="programlisting">
+openidm['delete']('managed/user/'+ user._id, user._rev)
+            </pre><p>Calling <code class="literal">openidm.delete()</code> directly from a JavaScript
+                results in an error similar to the following:
+            </p><pre class="screen">
+                org.forgerock.openidm.script.ScriptException: missing name after . operator
+            </pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-query"/>F.3.6. openidm.query(id, params)</h2></div></div></div><p>This function performs a query on the specified OpenIDM resource object.
+            </p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">id</span></dt><dd><p>string</p><p>The identifier of the object to perform the query on.</p></dd><dt><span class="term">params</span></dt><dd><p>object</p><p>An object containing the query ID and its parameters.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>The result of the query. A query result includes the following
+                        parameters:
+                    </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">"query-time-ms"</span></dt><dd><p>The time, in milliseconds, that OpenIDM took to process
+                                    the query.
+                                </p></dd><dt><span class="term">"conversion-time-ms"</span></dt><dd><p>(For an OrientDB repository only) the time, in
+                                    milliseconds, taken to convert the data to a JSON object.
+                                </p></dd><dt><span class="term">"result"</span></dt><dd><p>The list of entries retrieved by the query. The result
+                                    includes the revision (<code class="literal">"_rev"</code>) of the
+                                    entry and any other properties that were requested in the
+                                    query.
+                                </p></dd></dl></div><p>The following example shows the result of a custom query that
+                        requests the ID, user name, and email address of managed users in the
+                        repository. For an OrientDB repository, the query would be something like
+                        <code class="literal">select _openidm_id, userName, email from managed_user,</code>.
+                    </p><pre class="programlisting">
+{
+  "conversion-time-ms": 0,
+  "result": [
+    {
+      "email": "bjensen@example.com",
+      "userName": "bjensen",
+      "_rev": "0",
+      "_id": "36bbb745-517f-4695-93d0-998e1e7065cf"
+    },
+    {
+      "email": "scarter@example.com",
+      "userName": "scarter",
+      "_rev": "0",
+      "_id": "cc3bf6f0-949e-4699-9b8e-8c78ce04a287"
+    }
+  ],
+  "query-time-ms": 1
+}
+                    </pre></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the given query could not be processed.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-action"/>F.3.7. openidm.action(id, params, value)</h2></div></div></div><p>This function performs an action on the specified OpenIDM resource
+                object.
+            </p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">id</span></dt><dd><p>string</p><p>The identifier of the object on which the action should be
+                            performed.</p></dd><dt><span class="term">params</span></dt><dd><p>object</p><p>An object containing the parameters to pass to the action.</p></dd><dt><span class="term">value</span></dt><dd><p>object</p><p>A value that can be provided to the action for processing.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>The result of the action. May be <code class="literal">null</code> if
+                        no result is provided.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the given action could not be executed
+                        for any reason.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-encrypt"/>F.3.8. openidm.encrypt(value, cipher, alias)</h2></div></div></div><p>This function encrypts a value.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">value</span></dt><dd><p>any</p><p>The value to be encrypted.</p></dd><dt><span class="term">cipher</span></dt><dd><p>string</p><p>The cipher with which to encrypt the value, using the form
+                            "algorithm/mode/padding" or just "algorithm". Example:
+                            <code class="literal">AES/ECB/PKCS5Padding</code>.
+                        </p></dd><dt><span class="term">alias</span></dt><dd><p>string</p><p>The key alias in the key store with which to encrypt the node.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>The value, encrypted with the specified cipher and key.</p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the object could not be encrypted for any
+                        reason.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-decrypt"/>F.3.9. openidm.decrypt(value)</h2></div></div></div><p>This function decrypts a value.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">value</span></dt><dd><p>any</p><p>The value to be decrypted.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>A deep copy of the value, with any encrypted value decrypted.</p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the object could not be decrypted for any
+                        reason.
+                    </p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-logger-debug"/>F.3.10. logger.debug(string message, object... params)</h2></div></div></div><p>Logs a message at DEBUG level.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">message</span></dt><dd><p>string</p><p>The message format to log. Params replace <code class="literal">{}</code>
+                            in your message.
+                        </p></dd><dt><span class="term">params</span></dt><dd><p>object</p><p>Arguments to include in the message.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>A <code class="literal">null</code> value if successful.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the message could not be logged.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-logger-error"/>F.3.11. logger.error(string message, object... params)</h2></div></div></div><p>Logs a message at ERROR level.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">message</span></dt><dd><p>string</p><p>The message format to log. Params replace <code class="literal">{}</code>
+                            in your message.
+                        </p></dd><dt><span class="term">params</span></dt><dd><p>object</p><p>Arguments to include in the message.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>A <code class="literal">null</code> value if successful.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the message could not be logged.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-logger-info"/>F.3.12. logger.info(string message, object... params)</h2></div></div></div><p>Logs a message at INFO level.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">message</span></dt><dd><p>string</p><p>The message format to log. Params replace
+                            <code class="literal">{}</code>
+                            in your message.
+                        </p></dd><dt><span class="term">params</span></dt><dd><p>object</p><p>Arguments to include in the message.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>A
+                        <code class="literal">null</code>
+                        value if successful.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the message could not be logged.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-logger-trace"/>F.3.13. logger.trace(string message, object... params)</h2></div></div></div><p>Logs a message at TRACE level.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">message</span></dt><dd><p>string</p><p>The message format to log. Params replace
+                            <code class="literal">{}</code>
+                            in your message.
+                        </p></dd><dt><span class="term">params</span></dt><dd><p>object</p><p>Arguments to include in the message.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>A
+                        <code class="literal">null</code>
+                        value if successful.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the message could not be logged.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="function-logger-warn"/>F.3.14. logger.warn(string message, object... params)</h2></div></div></div><p>Logs a message at WARN level.</p><div class="variablelist"><p class="title"><strong>Parameters</strong></p><dl class="variablelist"><dt><span class="term">message</span></dt><dd><p>string</p><p>The message format to log. Params replace
+                            <code class="literal">{}</code>
+                            in your message.
+                        </p></dd><dt><span class="term">params</span></dt><dd><p>object</p><p>Arguments to include in the message.</p></dd></dl></div><div class="itemizedlist"><p class="title"><strong>Returns</strong></p><ul class="itemizedlist"><li class="listitem"><p>A <code class="literal">null</code> value if successful.
+                    </p></li></ul></div><div class="itemizedlist"><p class="title"><strong>Throws</strong></p><ul class="itemizedlist"><li class="listitem"><p>An exception is thrown if the message could not be logged.</p></li></ul></div></div></div></body></html>

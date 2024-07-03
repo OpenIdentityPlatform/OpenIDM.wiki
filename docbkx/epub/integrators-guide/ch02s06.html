@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.6. Starting OpenIDM in Debug Mode</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="starting-in-debug-mode"/>2.6. Starting OpenIDM in Debug Mode</h1></div></div></div><p>To debug custom libraries, you can start OpenIDM with the option to
+     use the Java Platform Debugger Architecture (JPDA).</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Start OpenIDM with the <code class="literal">jpda</code> option:</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh jpda
+./startup.sh
+Using OPENIDM_HOME:   /Users/lana/openidm
+Using OPENIDM_OPTS:   -Xmx1024m -Djava.compiler=NONE -Xnoagent -Xdebug -Xrunjdwp:transport=dt_socket,address=5005,server=y,suspend=n
+Using LOGGING_CONFIG: -Djava.util.logging.config.file=/Users/lana/openidm/conf/logging.properties
+Listening for transport dt_socket at address: 5005
+Using boot properties at /Users/lana/openidm/conf/boot/boot.properties
+OpenIDM version "2.1.0-SNAPSHOT" (revision: 2144)
+-&gt; OpenIDM ready</pre><p>The relevant JPDA options are outlined in the startup script
+             (<code class="literal">startup.sh</code>).</p></li><li class="listitem"><p>In your IDE, attach a Java debugger to the JVM via socket,
+             on port 5005.</p></li></ul></div><div class="caution" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Caution</h3><p>This interface is internal and subject to change. If you depend
+         on this interface, contact ForgeRock support.</p></div></div></body></html>

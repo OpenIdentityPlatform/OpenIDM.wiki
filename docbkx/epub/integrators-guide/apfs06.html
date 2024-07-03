@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>F.6. Debugging OpenIDM Scripts</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="debugging-scripts"/>F.6. Debugging OpenIDM Scripts</h1></div></div></div><p>OpenIDM includes Eclipse JSDT libraries so you can use Eclipse to debug
+            your OpenIDM scripts during development.
+        </p><div class="procedure"><a id="enable-debugging"/><p class="title"><strong>Procedure F.1. To Enable Debugging</strong></p><p>Follow these steps to enable debugging using Eclipse.</p><ol class="procedure"><li class="step"><p>Install the environment to support JavaScript development in either
+                    of the following ways.
+                </p><ul class="stepalternatives">
+                    <li class="step"><p>Download and install Eclipse IDE for JavaScript Web Developers
+                            from the <a class="link" href="http://www.eclipse.org/downloads/" target="_blank">Eclipse download page</a>.
+                        </p></li>
+                    <li class="step"><p>Add
+                            <a class="link" href="http://wiki.eclipse.org/JSDT" target="_blank">JavaScript Development Tools
+                            </a>
+                            to your existing
+                            Eclipse installation.
+                        </p></li>
+                </ul></li><li class="step"><p>Create an empty JavaScript project called <code class="literal">External JavaScript Source</code>
+                    in Eclipse.
+                </p><p>Eclipse then uses the <code class="filename">External JavaScript Source</code>
+                    directory in the default workspace location to store sources that it
+                    downloads from OpenIDM.
+                </p></li><li class="step"><p>Stop OpenIDM.</p></li><li class="step"><p>Edit
+                    <code class="filename">openidm/conf/boot/boot.properties</code>
+                    to
+                    enable debugging.
+                </p><ol style="list-style-type: lower-alpha"><li class="step"><p>Uncomment and edit the following line.</p><pre class="programlisting">
+#openidm.script.javascript.debug=transport=socket,suspend=y,address=9888,trace=true
+                        </pre><p>Here <code class="literal">suspend=y</code> prevents OpenIDM from starting
+                            until the remote JavaScript debugger has connected. You might therefore
+                            choose to set this to <code class="literal">suspend=n</code>.
+                        </p></li><li class="step"><p>Uncomment and edit the following line.</p><pre class="programlisting">
+#openidm.script.javascript.sources=/Eclipse/workspace/External JavaScript Source/
+                        </pre><p>Adjust <code class="literal">/Eclipse/workspace/External JavaScript Source/</code>
+                            to match the absolute path to this folder including the
+                            trailing <code class="literal">/</code> character. On Windows, also use forward
+                            slashes, such as<code class="literal">C:/Eclipse/workspace/External JavaScript Source/</code>.
+                        </p><p>Each time OpenIDM loads a new script, it then creates or overwrites
+                            the file in the <code class="filename">External JavaScript Source</code>
+                            directory. Before toggling breakpoints, be sure to refresh the source manually in
+                            Eclipse so you have the latest version.
+                        </p></li></ol></li><li class="step"><p>Prepare the Eclipse debugger to allow you to set breakpoints.</p><p>In the Eclipse Debug perspective, select the Breakpoints tab, and
+                    then click the Add Script Load Breakpoint icon to open the list of
+                    scripts.
+                </p><p>In the Add Script Load Breakpoint window, select your scripts, and
+                    then click OK.
+                </p></li><li class="step"><p>Start OpenIDM, and connect the debugger.</p><p>To create a new debug, configuration click Run &gt; Debug
+                    Configurations... &gt; Remote JavaScript &gt; New button, and then set
+                    the port to 9888 as shown above.
+                </p></li></ol></div></div></body></html>

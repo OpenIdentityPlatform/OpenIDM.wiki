@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Appendix&nbsp;E.&nbsp;REST API Reference</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenIDM Integrator's Guide"><link rel="up" href="index.html" title="OpenIDM Integrator's Guide"><link rel="prev" href="appendix-synchronization.html" title="Appendix&nbsp;D.&nbsp;Synchronization Reference"><link rel="next" href="appendix-scripting.html" title="Appendix&nbsp;F.&nbsp;Scripting Reference"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Appendix&nbsp;E.&nbsp;REST API Reference</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="appendix-synchronization.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="appendix-scripting.html">Next</a></td></tr></table><hr></div><div lang="en" class="appendix"><div class="titlepage"><div><div><h1 class="title"><a name="appendix-rest"></a>Appendix&nbsp;E.&nbsp;REST API Reference</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="appendix-rest.html#rest-uri-scheme">E.1. URI Scheme</a></span></dt><dt><span class="section"><a href="appendix-rest.html#rest-object-identifier">E.2. Object Identifiers</a></span></dt><dt><span class="section"><a href="appendix-rest.html#rest-content-negotiation">E.3. Content Negotiation</a></span></dt><dt><span class="section"><a href="appendix-rest.html#rest-conditional-operations">E.4. Conditional Operations</a></span></dt><dt><span class="section"><a href="appendix-rest.html#rest-supported-methods">E.5. Supported Methods</a></span></dt></dl></div><a class="indexterm" name="d0e14901"></a><a class="indexterm" name="d0e14906"></a><p>OpenIDM provides a RESTful API for accessing managed objects.</p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="rest-uri-scheme"></a>E.1.&nbsp;URI Scheme</h2></div></div></div><p>The URI scheme for accessing a managed object follows this
+  convention, assuming the OpenIDM web application was deployed at
+  <code class="literal">/openidm</code>.</p><pre class="literallayout">/openidm/managed/<em class="replaceable"><code>type</code></em>/<em class="replaceable"><code>id</code></em></pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="rest-object-identifier"></a>E.2.&nbsp;Object Identifiers</h2></div></div></div><a class="indexterm" name="d0e14929"></a><p>Each managed object has an identifier (expressed as
+  <em class="replaceable"><code>id</code></em> in the URI scheme) which is used to
+  address the object through the REST API. The REST API allows for the
+  client-generated and server-generated identifiers, through PUT and POST
+  methods. The default server-generated identifier type is a UUID. Object
+  identifiers that begin with underscore ( <code class="literal">_</code> ) are reserved
+  for future use.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="rest-content-negotiation"></a>E.3.&nbsp;Content Negotiation</h2></div></div></div><p>The REST API fully supports negotiation of content representation
+  through the <code class="literal">Accept</code> HTTP header. Currently, the supported
+  content type is JSON; omitting content-negotiation is equivalent to including
+  the following header:</p><pre class="literallayout">Accept: application/json</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="rest-conditional-operations"></a>E.4.&nbsp;Conditional Operations</h2></div></div></div><p>The REST API fully supports conditional operations through the use of
+  the <code class="literal">ETag</code>, <code class="literal">If-Match</code> and
+  <code class="literal">If-None-Match</code> HTTP headers. The use of HTTP conditional
+  operations is the basis of OpenIDM's optimistic concurrency control system.
+  Clients should make requests conditional in order to prevent inadvertent
+  modification of the wrong version of an object.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="rest-supported-methods"></a>E.5.&nbsp;Supported Methods</h2></div></div></div><p>The managed object API uses standard HTTP methods to access managed
+  objects.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">GET</span></dt><dd><p>Retrieves a managed object in OpenIDM.</p><p>Example Request</p><pre class="brush: plain;">
+GET /openidm/managed/user/bdd793f8 HTTP/1.1
+...</pre><p>Example Response</p><pre class="brush: plain;">
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 123
+ETag: "0"
+...
+
+[JSON representation of the managed object]</pre></dd><dt><span class="term">HEAD</span></dt><dd><p>Returns metainformation about a managed object in OpenIDM.</p><p>Example Request</p><pre class="brush: plain;">
+HEAD /openidm/managed/user/bdd793f8 HTTP/1.1
+...</pre><p>Example Response</p><pre class="brush: plain;">
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 123
+ETag: "0"</pre></dd><dt><span class="term">PUT</span></dt><dd><p>Creates or updates a managed object. PUT is the preferred method of
+     creating managed objects.</p><p>Example Request: Creating a new object</p><pre class="brush: plain;">
+PUT /openidm/managed/user/5752c0fd9509 HTTP/1.1
+Content-Type: application/json
+Content-Length: 123
+If-None-Match: *
+...
+
+[JSON representation of the managed object to create]</pre><p>Example Response: Creating a new object</p><pre class="brush: plain;">
+HTTP/1.1 201 Created
+Content-Type: application/json
+Content-Length: 45
+ETag: "0"
+...
+
+[JSON representation containing metadata (underscore-prefixed) properties]</pre><p>Example Request: Updating an existing object</p><pre class="brush: plain;">
+PUT /openidm/managed/user/5752c0fd9509 HTTP/1.1
+Content-Type: application/json
+Content-Length: 123
+If-Match: "0"
+...
+
+[JSON representation of managed object to update]</pre><p>Example Response: Updating an existing object (success)</p><pre class="brush: plain;">
+HTTP/1.1 201 Created
+Content-Type: application/json
+Content-Length: 45
+ETag: "0"
+....</pre><p>This return code may change in a future release.</p><p>Example Response: Updating an existing object when no version is
+     supplied (version conflict)</p><pre class="brush: plain;">
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+Content-Length: 89
+...
+
+[JSON representation of error]</pre><p>Example Response: Updating an existing object when an invalid
+      version is supplied (version conflict)</p><pre class="brush: plain;">
+HTTP/1.1 412 Precondition Required
+Content-Type: application/json
+Content-Length: 89
+...
+
+[JSON representation of error]</pre></dd><dt><span class="term">POST</span></dt><dd><p>The POST method allows arbitrary actions to be performed on managed
+     objects. The <code class="literal">_action</code> query parameter defines the action
+     to be performed.</p><p>The <code class="literal">create</code> action is used to create a managed
+     object. Because POST is neither safe nor idempotent, PUT is the preferred
+     method of creating managed objects, and should be used if the client knows
+     what identifier it wants to assign the object. The response contains
+     the server-generated <code class="literal">_id</code> of the newly created managed
+     object.</p><p>The POST method create optionally accepts an <code class="literal">_id</code>
+     query parameter to specify the identifier to give the newly created
+     object. If an <code class="literal">_id</code> is not provided, the server selects
+     its own identifier.</p><p>The <code class="literal">patch</code> action is used to update one or more
+     attributes of a managed object, without replacing the entire object.</p><p>Example Create Request</p><pre class="brush: plain;">
+POST /openidm/managed/user?_action=create HTTP/1.1
+Content-Type: application/json
+Content-Length: 123
+...
+
+[JSON representation of the managed object to create]</pre><p>Example Response</p><pre class="brush: plain;">
+HTTP/1.1 201 Created
+Content-Type: application/json
+Content-Length: 45
+ETag: "0"
+...
+
+[JSON representation containing metadata (underscore-prefixed) properties]</pre><p>Example Patch Request</p><pre class="brush: plain;">
+POST /openidm/managed/user?_action=patch HTTP/1.1
+Content-Type: application/json
+Content-Length: 123
+...
+
+[JSON representation of the managed object to create]</pre><p>Example Response (success)</p><pre class="brush: plain;">
+HTTP/1.1 204 No Content
+ETag: "1"
+...</pre></dd><dt><span class="term">DELETE</span></dt><dd><p>Deletes a managed object.</p><p>Example Request</p><pre class="brush: plain;">
+DELETE /openidm/managed/user/c3471805b60f
+If-Match: "0"
+...</pre><p>Example Response (success)</p><pre class="brush: plain;">
+HTTP/1.1 204 No Content
+...</pre><p>Deleting an existing object when no version is supplied (version
+     conflict)</p><pre class="brush: plain;">
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+Content-Length: 89
+...
+
+[JSON representation of error]</pre><p>Example Response: Deleting an existing object when an invalid
+            version is supplied (version conflict)</p><pre class="brush: plain;">
+HTTP/1.1 412 Precondition Required
+Content-Type: application/json
+Content-Length: 89
+...
+
+[JSON representation of error]</pre></dd><dt><span class="term">PATCH</span></dt><dd><p>Performs a partial modification of a managed object.</p><p>See the <a class="link" href="http://tools.ietf.org/html/draft-pbryan-json-patch-04" target="_blank">JSON
+     Patch Internet-Draft</a> for details.</p><p>Example Request</p><pre class="brush: plain;">
+PATCH /openidm/managed/user/5752c0fd9509 HTTP/1.1
+Content-Type: application/patch+json
+Content-Length: 456
+If-Match: "0"
+...
+
+[JSON representation of patch document to apply]</pre><p>Example Response (success)</p><pre class="brush: plain;">
+HTTP/1.1 200 OK
+Set-Cookie: JSESSIONID=1kke440cyv1vivbrid6ljso7b;Path=/
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Content-Type: application/json; charset=UTF-8
+ETag: "1"
+...
+{"_id":"5752c0fd9509","_rev":"2"}
+     </pre><p>Updating an existing object when no version is supplied (version
+     conflict)</p><pre class="brush: plain;">
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+Content-Length: 89
+...
+
+[JSON representation of error]</pre><p>Example Response: Updating an existing object when an invalid
+     version is supplied (version conflict)</p><pre class="brush: plain;">
+HTTP/1.1 412 Precondition Required
+Content-Type: application/json
+Content-Length: 89
+...
+
+[JSON representation of error]</pre></dd></dl></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="appendix-synchronization.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="appendix-scripting.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Appendix&nbsp;D.&nbsp;Synchronization Reference&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Appendix&nbsp;F.&nbsp;Scripting Reference</td></tr></table></div>
+</html>

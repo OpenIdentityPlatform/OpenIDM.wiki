@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.6. Adding Users Through REST</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sample-adding-users-rest"/>2.6. Adding Users Through REST</h1></div></div></div><p>You can also add users directly to the local repository through the
+  REST interface. The following example adds a user named James Berg.</p><p>Create <code class="literal">james</code> (UNIX).</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request PUT
+ --data '{
+  "userName":"jberg",
+  "familyName":"Berg",
+  "givenName":"James",
+  "email":"jberg@example.com",
+  "phoneNumber":"5556787",
+  "description":"Created by OpenIDM REST.",
+  "password":"MyPassw0rd"
+ }'
+ "http://localhost:8080/openidm/managed/user/jberg"
+
+{"_id":"jberg","_rev":"0"}</pre><p>Create <code class="literal">james</code> (Windows).</p><pre class="screen">C:\&gt;curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request PUT
+ --data "{
+ \"userName\":\"jberg\",
+ \"familyName\":\"Berg\",
+ \"givenName\":\"James\",
+ \"email\":\"jberg@example.com\",
+ \"phoneNumber\":\"5556787\", 
+ \"description\":\"Created by OpenIDM REST.\",
+ \"password\":\"MyPassw0rd\"
+ }"
+ "http://localhost:8080/openidm/managed/user/jberg"
+
+{"_id":"jberg","_rev":"0"}</pre><p>OpenIDM creates the new user in the repository. If you configure a
+  mapping to apply changes from the local repository to the XML file connector
+  as a target, OpenIDM then updates the XML file to add the new user.</p></div></body></html>

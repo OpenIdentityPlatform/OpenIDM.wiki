@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.5. Sample 2c - Synchronizing LDAP Group Membership</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample2c"/>3.5. Sample 2c - Synchronizing LDAP Group Membership</h1></div></div></div><a id="d0e1367" class="indexterm"/><p>Like sample 2b, sample 2c also connects to an external LDAP
+  server. The only difference is that in sample 2c, LDAP Group Memberships 
+  are synchronized.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="external-ldap-config-2c"/>3.5.1. External LDAP Configuration</h2></div></div></div><p>Configure the LDAP server as for sample 2,
+   <a class="xref" href="ch03s03.html#external-ldap-config-2" title="3.3.1. LDAP Server Configuration">Section 3.3.1, “LDAP Server Configuration”</a>. The LDAP user must have write
+   access to create users from OpenIDM on the LDAP server.</p><p>In addition, two LDAP Groups should be created, which can be found in 
+   the LDIF file: <code class="filename">openidm/samples/sample2c/data/Example.ldif</code>:</p><pre class="programlisting">
+dn: ou=Groups,dc=example,dc=com
+ou: Groups
+objectClass: organizationalUnit
+objectClass: top
+
+dn: cn=openidm,ou=Groups,dc=example,dc=com
+uniqueMember: uid=jdoe,ou=People,dc=example,dc=com
+cn: openidm
+objectClass: groupOfUniqueNames
+objectClass: top
+
+dn: cn=openidm2,ou=Groups,dc=example,dc=com
+cn: openidm2
+objectClass: groupOfUniqueNames
+objectClass: top</pre><p>The user with dn <code class="literal">uid=jdoe,ou=People,dc=example,dc=com</code> 
+   is also imported with the <code class="filename">Example.ldif</code> file.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample2c"/>3.5.2. Install the Sample</h2></div></div></div><p>Prepare OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>, 
+   then start OpenIDM with the configuration for sample 2c.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample2c</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample2c"/>3.5.3. Running the Sample</h2></div></div></div><p>Run reconciliation over the REST interface.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+  "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemLdapAccounts_managedUser"</pre><p>Successful reconciliation returns an "_id" object.</p><p>With the configuration of sample 2c, OpenIDM creates user objects from
+   LDAP in OpenIDM, assigning the new objects random unique IDs. To list user
+   objects by ID, run a query over the REST interface.</p><pre class="screen">
+$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+   </pre><p>The resulting JSON object should look something like this, but all on
+   one line.</p><pre class="programlisting">
+{
+    "query-time-ms": 1,
+    "result": [
+        {
+            "_id": "56f0fb7e-3837-464d-b9ec-9d3b6af665c3",
+            "_rev": "0"
+        }
+    ],
+    "conversion-time-ms": 0
+ }</pre><p>To retrieve the user, get the object by ID.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/56f0fb7e-3837-464d-b9ec-9d3b6af665c3"</pre><p>Your user's object should contain a property like: </p><pre class="screen">"ldapGroups":["cn=openidm,ou=Groups,dc=example,dc=com"]</pre><p>Now change the user on the OpdenIDM side with the following REST
+   call (on UNIX):</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST   
+ -d '[{"replace":"ldapGroups","value": ["cn=openidm2,ou=Groups,dc=example,dc=com"]}]' 
+ "http://localhost:8080/openidm/managed/user?_action=patch&amp;_queryId=for-userName&amp;uid=jdoe"
+   </pre><p>On Windows, you might need to escape certain characters, so your REST 
+   call will look like this:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ -d "[{\"replace\":\"ldapGroups\",\"value\": [\"cn=openidm2,ou=Groups,dc=example,dc=com\"]}]"
+ "http://localhost:8080/openidm/managed/user?_action=patch&amp;_queryId=for-userName&amp;uid=jdoe"
+  </pre><p>This will change the user's <code class="literal">ldapGroups</code> property 
+   in OpenIDM from <code class="filename">"cn=openidm,ou=Groups,dc=example,dc=com"</code> 
+   to <code class="filename">"cn=openidm2,ou=Groups,dc=example,dc=com"</code> and, as a 
+   result, the user will be removed from the one LDAP group and added to 
+   the other LDAP group on OpenDJ.</p><p>By default, automatic synchronization is enabled. This means that 
+   when you update a managed object, any mappings defined in the 
+   <code class="filename">sync.json</code> file are automatically executed to update 
+   the target system. For more information, see <span class="olink">
+   <em class="citetitle">Synchronization Mappings File</em></span> in the 
+   <em class="citetitle">Integrator's Guide</em>.</p></div></div></body></html>

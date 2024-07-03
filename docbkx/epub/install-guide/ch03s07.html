@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.7. Sample 3 - Scripted SQL</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample3"/>3.7. Sample 3 - Scripted SQL</h1></div></div></div><a id="d0e1556" class="indexterm"/><p>Sample 3 shows an example configuration for the Scripted SQL connector.
+  The Scripted SQL connector communicates with the database through
+  configurable SQL scripts. Each operation, like create or delete, is
+  represented by its own script.</p><p>Prepare a fresh installation of OpenIDM before trying this
+  sample.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="external-mysql-config-sample3"/>3.7.1. External Configuration</h2></div></div></div><p>In this example OpenIDM communicates with an external MySQL database 
+   server.</p><div class="itemizedlist"><p>The sample expects the following configuration for MySQL:</p><ul class="itemizedlist"><li class="listitem"><p>The database is available on the local host.</p></li><li class="listitem"><p>The database listens on port 3306.</p></li><li class="listitem"><p>You can connect over the network to the database with user
+    <code class="literal">root</code> and password <code class="literal">password</code>.</p></li><li class="listitem"><p>MySQL serves a database called <code class="literal">HRDB</code> with
+    a table called <code class="literal">Users</code>.</p></li><li class="listitem"><p>The database schema is as described in the data definition
+    language file,
+    <code class="filename">openidm/samples/sample3/data/sample_HR_DB.mysql</code>.
+    Import the file into MySQL before running the sample.</p><pre class="screen">
+$ ./bin/mysql -u root -p &lt; /path/to/openidm/samples/sample3/data/sample_HR_DB.mysql
+Enter password:
+$ </pre></li></ul></div><p>Make sure MySQL is running.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample3"/>3.7.2. Install the Sample</h2></div></div></div><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Prepare OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>.</p></li><li class="listitem"><p>OpenIDM requires a MySQL driver, the MySQL Connector/J. Download
+         MySQL Connector/J, version 5.1 or later. Unpack the delivery and
+         copy the .jar into the <code class="filename">openidm/bundle</code> directory.</p><pre class="screen">$ cp mysql-connector-java-<em class="replaceable"><code>version</code></em>-bin.jar /path/to/openidm/bundle/</pre></li><li class="listitem"><p>In <code class="filename">openidm/samples/sample3/conf/provisioner.openicf-scriptedsql.json</code>, 
+     edit the paths to the scripts (starting with 
+     <code class="literal">/opt/openidm/</code>) to match your installation.</p></li><li class="listitem"><p>Start OpenIDM with the configuration for sample 3.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample3</pre></li></ul></div><p>If the configuration of the external database is correct, then
+   OpenIDM should show five users during startup, for example:</p><pre class="screen">./startup.sh -p samples/sample3
+Using OPENIDM_HOME:   /path/to/openidm
+Using OPENIDM_OPTS:   -Xmx1024m
+Using LOGGING_CONFIG: -Djava.util.logging.config.file=/path/to/openidm/conf/logging.properties
+Using boot properties at /path/to/openidm/conf/boot/boot.properties
+OpenIDM version "" (revision: XXXX)
+bob
+rowley
+louis
+john
+jdoe</pre><p>The check method, executed for each connected resource, executes a 
+   <code class="literal">select * from Users</code> statement.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample3"/>3.7.3. Run the Sample</h2></div></div></div><p>The sample 3 <code class="filename">sync.json</code> configuration file
+   contains a mapping to reconcile OpenIDM and the external database.
+   Run the reconciliation with the following command.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemHrdb_managedUser"</pre><p>Reconciliation creates the five users from the database in the
+   OpenIDM repository. Check the result with the following command.</p><pre class="screen">
+$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"</pre><p>The result should resemble the following JSON object.</p><pre class="programlisting">
+{
+  "conversion-time-ms": 0,
+  "result": [
+    {
+      "_rev": "0",
+      "_id": "8366a23d-f6cf-46df-9746-469bf45aafcd"
+    },
+    {
+      "_rev": "0",
+      "_id": "3f90933b-9397-4897-84d0-03ed8d99f61e"
+    },
+    {
+      "_rev": "0",
+      "_id": "8fbf759d-bebc-42ed-b321-b69487b4470f"
+    },
+    {
+      "_rev": "0",
+      "_id": "9592de42-a8ef-4db3-9c6c-7d191e39b084"
+    },
+    {
+      "_rev": "0",
+      "_id": "fd962b71-752a-444b-8492-35bff57bec69"
+    }
+  ],
+  "query-time-ms": 1
+}
+</pre><p>To view the JSON for one of the users, get the user by
+   the value of the <code class="literal">_id</code>.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/8366a23d-f6cf-46df-9746-469bf45aafcd"</pre></div></div></body></html>

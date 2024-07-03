@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.4. Authorization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-authorization"/>13.4. Authorization</h1></div></div></div><a id="d0e9650" class="indexterm"/><p>OpenIDM provides role-based authorization that restricts direct 
+  HTTP access to REST interface URLs. The default authorization configuration 
+  grants different access rights to users that are assigned the roles 
+  <code class="literal">"openidm-admin"</code>, <code class="literal">"openidm-cert"</code>, 
+  <code class="literal">"openidm-authorized"</code>, and <code class="literal">"openidm-reg"</code>.
+  </p><p>Note that this access control applies to direct HTTP calls only. Access 
+  for internal calls (for example, calls from scripts) is not affected by this 
+  mechanism.</p><div class="itemizedlist"><p>Authorization is configured in two script files:</p><ul class="itemizedlist"><li class="listitem"><p><code class="filename">openidm/bin/defaults/script/router-authz.js</code></p></li><li class="listitem"><p><code class="filename">openidm/script/access.js</code></p></li></ul></div><p>OpenIDM calls these scripts for each request, via the 
+  <code class="literal">onRequest</code> hook that is defined in the default 
+  <code class="filename">router.json</code> file. The scripts either throw the string 
+  <code class="literal">Access denied</code>, or nothing. If 
+  <code class="literal">Access denied</code> is thrown, OpenIDM denies the request.
+  </p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="router-authz-js"/>13.4.1. <code class="literal">router-authz.js</code></h2></div></div></div><p>This file provides the functions that enforce access rules. For 
+    example, the following function controls whether users with a certain role 
+    can start a specified process.</p><pre class="programlisting">
+...
+function isAllowedToStartProcess() {
+var processDefinitionId = request.value._processDefinitionId;
+return isProcessOnUsersList(processDefinitionId);
+}
+...
+    </pre><p>There are certain functions in <code class="filename">router-authz.js</code> 
+    that should <span class="emphasis"><em>not</em></span> be altered. These are indicated in the 
+    file itself.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="access-js"/>13.4.2. <code class="literal">access.js</code></h2></div></div></div><p>This file defines the access configuration for HTTP requests and 
+    references the methods defined in <code class="filename">router-authz.js</code>. Each 
+    entry in the configuration contains a pattern to match against the incoming 
+    request ID, and the associated roles, methods, and actions that are allowed 
+    for requests on that pattern.</p><p>The following sample configuration entry indicates the configurable 
+    parameters and their purpose.</p><pre class="programlisting">
+        {  
+            "pattern"   : "*",
+            "roles"     : "openidm-admin",
+            "methods"   : "*", // default to all methods allowed
+            "actions"   : "*", // default to all actions allowed
+            "customAuthz" : "disallowQueryExpression()",
+            "excludePatterns": "system/*"
+        },    
+    </pre><p>The overall intention of this entry is to allow users with the role 
+    <code class="literal">openidm-admin</code> HTTP access to everything except the 
+    <code class="literal">system</code> endpoints. The parameters are as follows:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">"pattern"</code> - the REST endpoint to which access 
+          is being controlled. <code class="literal">"*"</code> indicates access to all 
+          endpoints. <code class="literal">"managed/user/*"</code> would indicate access 
+          to all managed user objects.</p></li><li class="listitem"><p><code class="literal">"roles"</code> - a comma-separated list of the roles 
+          to which this access configuration applies.</p></li><li class="listitem"><p><code class="literal">"methods"</code> - a comma separated list of the 
+          methods to which access is being granted. The method can be one or 
+          more of <code class="literal">create, read, update, delete, patch, action, query</code>. 
+          A value of <code class="literal">"*"</code> indicates that all methods are 
+          allowed. A value of <code class="literal">""</code> indicates that no methods 
+          are allowed.</p></li><li class="listitem"><p><code class="literal">"actions"</code> - a comma separated list of the 
+          allowed actions. The possible values depend on the service (URL) that 
+          is being exposed. The following list indicates the possible actions 
+          for each service.</p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">openidm/managed</code> - 
+              <code class="literal">patch</code></td></tr><tr><td><code class="literal">openidm/recon</code> - 
+              <code class="literal">recon, cancel</code></td></tr><tr><td><code class="literal">openidm/sync</code> - 
+              <code class="literal">onCreate, onUpdate, onDelete, recon, performAction</code>
+            </td></tr><tr><td><code class="literal">openidm/external/email</code> - 
+              <code class="literal">(no action parameter applies)</code></td></tr><tr><td><code class="literal">openidm/external/rest</code> - 
+              <code class="literal">(no action parameter applies)</code></td></tr><tr><td><code class="literal">openidm/authentication</code> - 
+              <code class="literal">reauthenticate</code></td></tr><tr><td><code class="literal">openidm/system</code> - 
+              <code class="literal">createconfiguration</code></td></tr><tr><td><code class="literal">openidm/system/*</code> - 
+              <code class="literal">script</code></td></tr><tr><td><code class="literal">openidm/taskscanner</code> - 
+              <code class="literal">execute, cancel</code></td></tr><tr><td><code class="literal">openidm/workflow/processinstance</code> - 
+              <code class="literal">(no action parameter applies)</code></td></tr><tr><td><code class="literal">openidm/workflow/taskinstance</code> - 
+              <code class="literal">claim,complete</code></td></tr></table><p>A value of <code class="literal">"*"</code> indicates that all actions 
+         exposed for that service are allowed. A value of <code class="literal">""</code> 
+         indicates that no actions are allowed.</p></li><li class="listitem"><p><code class="literal">"customAuthz"</code> - an optional parameter that 
+          enables you to specify a custom function for additional authorization 
+          checks. These functions are defined in <code class="filename">router-authz.js</code>
+          .</p><p>The <code class="literal">allowedPropertiesForManagedUser</code> variable,
+          declared at the beginning of the file, enables you to create a white
+          list of attributes that users may modify on their own accounts.</p></li><li class="listitem"><p><code class="literal">"excludePatterns"</code> - an optional parameter 
+          that enables you to specify particular endpoints to which access 
+          should not be given.</p></li></ul></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="authorization-extending"/>13.4.3. Extending the Authorization Mechanism</h2></div></div></div><p>You can extend the default authorization mechanism by defining 
+    additional functions in <code class="filename">router-authz.js</code> and by 
+    creating new access control configuration definitions in 
+    <code class="filename">access.js</code>.</p></div></div></body></html>

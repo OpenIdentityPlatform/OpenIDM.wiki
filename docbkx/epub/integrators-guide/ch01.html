@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 1. Architectural Overview</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-overview"/>Chapter 1. Architectural Overview</h1></div></div></div><a id="d0e255" class="indexterm"/><p>The following figure provides an overview of the OpenIDM architecture,
+  which is covered in more detail in subsequent sections of this chapter.</p><div class="mediaobject" style="text-align: center"><a id="figure-openidm2-architecture"/><img src="images/openidm2-architecture.png" style="text-align: middle" height="360" alt="OpenIDM architecture"/></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-modular-framework"/>1.1. OpenIDM Modular Framework</h1></div></div></div><div class="variablelist"><p>The OpenIDM framework is based on OSGi.</p><dl class="variablelist"><dt><span class="term">OSGi</span></dt><dd><p>OSGi is a module system and service platform for the Java
+       programming language that implements a complete and dynamic component
+       model. For a good introduction, see the <a class="link" href="http://www.osgi.org/About/WhyOSGi" target="_blank">OSGi</a> site.
+       While OpenIDM services are designed to run in any OSGi container,
+       OpenIDM currently runs in <a class="link" href="http://felix.apache.org/site/index.html" target="_blank">Apache
+       Felix</a>.</p></dd><dt><span class="term">Servlet</span></dt><dd><p>The optional Servlet layer provides RESTful HTTP access to the
+       managed objects and services. While the Servlet layer can be provided by
+       many different engines, OpenIDM embeds Jetty by default.</p></dd></dl></div></div></div></body></html>

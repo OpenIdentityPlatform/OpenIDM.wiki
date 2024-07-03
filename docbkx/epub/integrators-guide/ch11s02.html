@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.2. Configuring Persistent Schedules</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="persistent-schedules"/>11.2. Configuring Persistent Schedules</h1></div></div></div><p>By default, scheduling information, such as schedule state and details 
+  of the schedule execution, is stored in RAM. This means that such 
+  information is lost when OpenIDM is rebooted. The schedule configuration 
+  itself (defined in the <code class="filename">openidm/conf/schedule-
+  <em class="replaceable"><code>schedule-name</code></em>.json</code> file) is not lost 
+  when OpenIDM is shut down, and normal scheduling continues when the server is 
+  restarted. However, there are no details of missed schedule executions that 
+  should have occurred during the period the server was unavailable.</p><p>You can configure schedules to be persistent, which means that the 
+  scheduling information is stored in the internal repository rather than in 
+  RAM. With persistent schedules, scheduling information is retained when OpenIDM 
+  is shut down. Any previously scheduled jobs can be rescheduled automatically 
+  when OpenIDM is restarted.</p><p>Persistent schedules also enable you to manage scheduling across a 
+  cluster (multiple OpenIDM instances). When scheduling is persistent, a 
+  particular schedule will be executed only once across the cluster, rather than 
+  once on every OpenIDM instance. For example, if your deployment includes a 
+  cluster of OpenIDM nodes for high availability, you can use persistent 
+  scheduling to start a reconciliation action on only one node in the cluster, 
+  instead of starting several competing reconciliation actions on each node.</p><p>You can use persistent schedules with the default OrientDB repository, 
+  or with the MySQL repository (see <span class="olink"><em class="citetitle">Installing a 
+    Repository For Production</em></span>).
+  </p><p>To configure persistent schedules, set the <code class="literal">"persisted"</code> 
+  property to <code class="literal">true</code> in the schedule configuration file 
+  (<code class="filename">schedule-<em class="replaceable"><code>schedule-name</code></em>.json)</code>.
+  </p><p>If OpenIDM is down when a scheduled task was set to occur, one or more 
+  executions of that schedule might be missed. To specify what action should be 
+  taken if schedules are missed, set the <code class="literal">misfirePolicy</code> in the 
+  schedule configuration file. The <code class="literal">misfirePolicy</code> determines 
+  what OpenIDM should do if scheduled tasks are missed. Possible values are as 
+  follows:
+    </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">fireAndProceed</code>. The first execution of 
+     a missed schedule is immediately executed when the server is back online. 
+     Subsequent executions are discarded. After this, the normal schedule is 
+     resumed.</p></li><li class="listitem"><p><code class="literal">doNothing</code>. All missed schedules are 
+     discarded and the normal schedule is resumed when the server is back 
+     online.</p></li></ul></div></div></body></html>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 3. More OpenIDM Samples</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-samples"/>Chapter 3. More OpenIDM Samples</h1></div></div></div><p>The current distribution of OpenIDM comes with a variety of samples
+ in <code class="filename">openidm/samples/</code>. Sample 1 is described in 
+ <span class="olink"><em class="citetitle">First OpenIDM
+ Sample</em></span>. This chapter describes the remaining OpenIDM 
+ samples.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="before-you-begin-samples"/>3.1. Before You Begin</h1></div></div></div><p>Install OpenIDM, as described in <span class="olink"><em class="citetitle">Installing
+  OpenIDM Services</em></span>.</p><p>OpenIDM comes with an internal noSQL database, OrientDB, for use as
+  the internal repository out of the box. This makes it easy to get started
+  with OpenIDM. OrientDB is not yet supported for production use, however, 
+  so use a supported JDBC database when moving to production.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-samples"/>3.1.1. Installing the Samples</h2></div></div></div><a id="d0e1096" class="indexterm"/><p>Each sample folder in <code class="filename">openidm/samples/</code> contains
+   a list of sub folders, such as <code class="filename">conf/</code> and
+   <code class="filename">script/</code>, depending on which files you need to run the
+   sample. The easiest way to configure a new installation for one of the
+   samples is to use the <code class="literal">-p</code> option of the 
+   <code class="literal">startup</code> command to point to the directory whose 
+   configuration you want to use. Some, but not all samples require additional 
+   software, such as an external LDAP server or database.</p><p>When you move from one sample to the next, bear in mind that you are
+   changing the OpenIDM configuration. For information on how configuration 
+   changes work, see <span class="olink">
+   <em class="citetitle">Changing the Configuration</em></span> in the 
+   <em class="citetitle">Integrator's Guide</em>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="preparing-openidm"/>3.1.2. Preparing OpenIDM</h2></div></div></div><p>Install an instance of OpenIDM specifically to try the samples. That
+   way you can experiment as much as you like, and discard the result if you
+   are not satisfied.</p><p>Shut down OpenIDM, and delete the <code class="literal">openidm/felix-cache</code> 
+   directory before you try a new sample.</p><pre class="screen">$ rm -rf /path/to/openidm/felix-cache</pre></div></div></div></body></html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>D.4. Reconciliation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sync-reconciliation"/>D.4. Reconciliation</h1></div></div></div><div class="orderedlist"><p>OpenIDM performs reconciliation on a per-mapping basis. The process of
+  reconciliation for a given mapping includes these stages.</p><ol class="orderedlist"><li class="listitem"><p>Iterate through all objects for the object set specified as
+    <code class="literal">"source"</code>. For each source object, carry out the
+    following steps.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Look for a link to a target object in the link object set, and
+      perform a correlation query (if defined).</p></li><li class="listitem"><p>Determine the link condition, as well as whether a target object 
+      can be found.</p></li><li class="listitem"><p>Determine the action to perform based on the policy defined for the
+      condition.</p></li><li class="listitem"><p>Perform the action.</p></li><li class="listitem"><p>Keep track of the target objects for which a condition and action 
+      has already been determined.</p></li><li class="listitem"><p>Write the results.</p></li></ol></div></li><li class="listitem"><p>Iterate through all object identifiers for the object set specified
+    as <code class="literal">"target"</code>. For each identifier, carry out the
+    following steps.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Find the target in the link object set.</p><p>Determine if the target object was handled in the first phase.</p></li><li class="listitem"><p>Determine the action to perform based on the policy defined for the
+      condition.</p></li><li class="listitem"><p>Perform the action.</p></li><li class="listitem"><p>Write the results.</p></li></ol></div></li><li class="listitem"><p>Iterate through all link objects, carrying out the following
+    steps.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>If the <code class="literal">reconId</code> is <code class="literal">"my"</code>, then
+      skip the object.</p><p>If the <code class="literal">reconId</code> is not recognized, then the
+      source or the target is missing.</p></li><li class="listitem"><p>Determine the action to perform based on the policy.</p></li><li class="listitem"><p>Perform the action.</p></li><li class="listitem"><p>Store the <code class="literal">reconId</code> identifer in the mapping to
+      indicate that it was processed in this run.</p></li></ol></div></li></ol></div><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>To optimize a reconciliation operation, the reconciliation process 
+   does not attempt to correlate source objects to target objects if the set 
+   of target objects is empty when the correlation is started. For information 
+   on changing this default behaviour, see 
+   <span class="olink"><em class="citetitle">Reconciliation 
+   Optimization</em></span>.</p></div></div></body></html>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>11.3. Schedule Examples</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="scheduler-examples"/>11.3. Schedule Examples</h1></div></div></div><a id="d0e8545" class="indexterm"/><p>The following example shows a schedule for reconciliation that
+  is not enabled. When enabled (<code class="literal">"enabled" : true,</code>),
+  reconciliation runs every 30 minutes, starting on the hour.</p><pre class="programlisting">
+{
+    "enabled": false,
+    "persisted": false,
+    "type": "cron",
+    "schedule": "0 0/30 * * * ?",
+    "invokeService": "sync",
+    "invokeContext": {
+        "action": "reconcile",
+        "mapping": "systemLdapAccounts_managedUser"
+    }
+}</pre><p>The following example shows a schedule for LiveSync enabled to run 
+  every 15 seconds, starting at the beginning of the minute. The schedule is 
+  persisted, that is, stored in the internal repository rather than in memory. 
+  If one or more LiveSync executions are missed, as a result of OpenIDM being 
+  unavailable, the first execution of the LiveSync action is executed when the 
+  server is back online. Subsequent executions are discarded. After this, the 
+  normal schedule is resumed.</p><pre class="programlisting">
+{
+    "enabled": false,
+    "persisted": true,
+    "misfirePolicy" : "fireAndProceed",
+    "type": "cron",
+    "schedule": "0/15 * * * * ?",
+    "invokeService": "provisioner",
+    "invokeContext": {
+        "action": "liveSync",
+        "source": "system/ldap/account"
+    }
+}</pre></div></body></html>

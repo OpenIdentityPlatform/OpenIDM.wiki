@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.7. Asynchronous Reconciliation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="asynchronous-reconciliation"/>10.7. Asynchronous Reconciliation</h1></div></div></div><p>Reconciliation can work in tandem with workflows to provide
+   additional business logic to the reconciliation process. You can define
+   scripts to determine the action that should be taken for a particular
+   reconciliation situation. A reconciliation process can launch a workflow
+   after it has assessed a situation, and then perform the reconciliation, or
+   some other action.</p><p>For example, you might want a reconciliation process to assess new user
+   accounts that need to be created on a target resource. However, new user
+   account creation might require some kind of approval from a manager before
+   the accounts are actually created. The initial reconciliation process can
+   assess the accounts that need to be created, launch a workflow to request
+   management approval for those accounts, and then relaunch the reconciliation
+   process to create the accounts, once the management approval has been
+   received.</p><p>In this scenario, the defined script returns <code class="literal">IGNORE</code>
+   for new accounts and the reconciliation engine does not continue processing
+   the given object. The script then initiates an asynchronous process which
+   calls back and completes the reconciliation process at a later stage.</p><p>A sample configuration for this scenario is available in
+   <code class="filename">openidm/samples/sample9</code>, and described in <span class="olink"><em class="citetitle">Sample 9 -
+   Asynchronous Reconciliation Using Workflows</em></span> in the
+   <em class="citetitle">Installation Guide</em>.</p><div class="orderedlist"><p>Configuring asynchronous reconciliation involves the following
+     steps:</p><ol class="orderedlist"><li class="listitem"><p>Create the workflow definition file (<code class="literal">.bar</code> file)
+       and place it in the <code class="filename">openidm/workflow</code> directory.
+       For more information about creating workflows, see <span class="olink">
+       <em class="citetitle">Integrating Business Processes and Workflows</em></span>.
+       </p></li><li class="listitem"><p>Modify the <code class="filename">conf/sync.json</code> file for the
+       situation or situations that should call the workflow. Reference the
+       workflow name in the configuration for that situation.</p><p>For example, the following <code class="filename">sync.json</code> extract
+       calls the <code class="literal">managedUserApproval</code> workflow if the
+       situation is assessed as <code class="literal">ABSENT</code>:</p><pre class="programlisting">
+                {
+                    "situation" : "ABSENT",
+                    "action" : {
+                        "workflowName" : "managedUserApproval",
+                        "type" : "text/javascript",
+                        "file" : "bin/defaults/script/workflow/workflow.js"
+                    }
+                },
+       </pre></li><li class="listitem"><p>In the sample configuration, the workflow calls a second,
+     asynchronous reconciliation process as a final step.</p></li></ol></div></div></body></html>

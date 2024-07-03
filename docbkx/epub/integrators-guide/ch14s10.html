@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.10. Remove or Protect Development &amp; Debug Tools</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="security-remove-dev-tools"/>14.10. Remove or Protect Development &amp; Debug Tools</h1></div></div></div><p>Before deploying OpenIDM in production, remove or protect development
+  and debug tools, including the OSGi console exposed under
+  <code class="literal">/system/console</code>. Authentication for this console is not
+  integrated with authentication for OpenIDM.</p><p>To remove the OSGi console, remove the web console bundle,
+  <code class="filename">org.apache.felix.webconsole-<em class="replaceable"><code>version</code></em>.jar</code>.</p><p>If you cannot remove the OSGi console, then protect it by overriding
+  the default <code class="literal">admin:admin</code> credentials. Create a file called
+  <code class="filename">openidm/conf/org.apache.felix.webconsole.internal.servlet.OsgiManager.cfg</code>
+  containing the user name and password to access the console in Java
+  properties file format.</p><pre class="programlisting">
+username=<em class="replaceable"><code>user-name</code></em>
+password=<em class="replaceable"><code>password</code></em></pre></div></body></html>

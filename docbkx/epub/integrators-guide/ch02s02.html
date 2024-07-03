@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.2. Specifying the OpenIDM Startup Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="startup-configuration"/>2.2. Specifying the OpenIDM Startup Configuration</h1></div></div></div><p>By default, OpenIDM starts up with the configuration and script files 
+  that are located in the <code class="filename">openidm/conf</code> and 
+  <code class="filename">openidm/script</code> directories, and with the binaries that 
+  are in the default install location. You can launch OpenIDM with a different 
+  configuration and set of script files, and even with a different set of 
+  binaries, in order to test a new configuration, managed multiple different 
+  OpenIDM projects, or to run one of the included samples.</p><p>The <code class="literal">startup.sh</code> script enables you to specify the 
+  following elements of a running OpenIDM instance.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>project location (<code class="literal">-p</code>)</p><p>The project location specifies the configuration and default 
+       scripts with which OpenIDM will run.
+       </p><p>If you specify the project location, OpenIDM does not try to 
+       locate configuration objects in the default location. All configuration 
+       objects and any artifacts that are not in the bundled defaults (such as 
+       custom scripts) <span class="emphasis"><em>must</em></span> be provided in the project 
+       location. This includes everything that is in the default 
+       <code class="literal">openidm/conf</code> and <code class="literal">openidm/script</code> 
+       directories.</p><p>The following command starts OpenIDM with the configuration of 
+       sample 1:</p><pre class="screen">$ ./startup.sh -p /path/to/openidm/samples/sample1</pre><p>If an absolute path is not provided, the path is relative to the 
+       system property, <code class="literal">user.dir</code>. If no project location is 
+       specified, OpenIDM is launched with the default configuration in 
+       <code class="literal">/path/to/openidm/conf</code>.</p></li><li class="listitem"><p>working location (<code class="literal">-w</code>)</p><p>The working location specifies the directory to which OpenIDM 
+       writes its cache. Specifying a working location separates the project 
+       from the cached data that the system needs to store. The working 
+       location includes everything that is in the default 
+       <code class="literal">openidm/db</code> and <code class="literal">openidm/audit</code>, 
+       <code class="literal">openidm/felix-cache</code>, and <code class="literal">openidm/logs</code>
+       directories.</p><p>The following command specifies that OpenIDM writes its cached 
+       data to <code class="filename">/Users/admin/openidm/storage</code>:</p><pre class="screen">$ ./startup.sh -w /Users/admin/openidm/storage</pre><p>If an absolute path is not provided, the path is relative to the 
+       system property, <code class="literal">user.dir</code>. If no working location is 
+       specified, OpenIDM writes its cached data to 
+       <code class="literal">openidm/db</code> and <code class="literal">openidm/logs</code>.</p></li><li class="listitem"><p>startup configuration file (<code class="literal">-c</code>)</p><p>A customizable startup configuration file (named 
+       <code class="filename">launcher.json</code>) enables you to specify how the OSGi 
+       Framework is started.</p><p>If no configuration file is specified, the default configuration 
+       (defined in <code class="filename">/path/to/openidm/bin/launcher.json</code>) is 
+       used. The following command starts OpenIDM with an alternative startup 
+       configuration file:</p><pre class="screen">$ ./startup.sh -c /Users/admin/openidm/bin/launcher.json</pre><p>You can modify the default startup configuration file to specify 
+       a different startup configuration.</p><p>The customizable properties of the default startup configuration 
+       file are as follows:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">"location" : "bundle"</code> - resolves to the 
+           install location. You can also load OpenIDM from a specified zip 
+           file (<code class="literal">"location" : "openidm.zip"</code>) or you can 
+           install a single jar file 
+           (<code class="literal">"location" : "openidm-system-2.1.jar"</code>).</p></li><li class="listitem"><p><code class="literal">"includes" : "**/openidm-system-*.jar"</code> - 
+           the specified folder is scanned for jar files relating to the system 
+           startup. If the value of <code class="literal">"includes"</code> is 
+           <code class="literal">*.jar</code>, you must specifically exclude any jars in 
+           the bundle that you do not want to install, by setting the 
+           <code class="literal">"excludes"</code> property.</p></li><li class="listitem"><p><code class="literal">"start-level" : 1</code> - specifies a start level 
+           for the jar files identified previously.</p></li><li class="listitem"><p><code class="literal">"action" : "install.start"</code> - a 
+           period-separated list of actions to be taken on the jar files. 
+           Values can be one or more of 
+           <code class="literal">"install.start.update.uninstall"</code>.</p></li><li class="listitem"><p><code class="literal">"config.properties"</code> - takes either a path to 
+           a configuration file (relative to the project location) or a list 
+           of configuration properties and their values. The list must be in 
+           the format
+           <code class="literal"><em class="replaceable"><code>"string"</code></em>:<em class="replaceable"><code>"string"</code></em></code>,
+           for example:</p><pre class="programlisting">
+           "config.properties" :
+ 	           {
+ 	               "property" : "value"
+ 	           },
+           </pre></li><li class="listitem"><p><code class="literal">"system.properties"</code> - takes either a path to 
+           a <code class="filename">system.properties</code> file (relative to the project 
+           location) or a list of system properties and their values. The list 
+           must be in the format
+           <code class="literal"><em class="replaceable"><code>"string"</code></em>:<em class="replaceable"><code>"string"</code></em></code>,
+           for example:</p><pre class="programlisting">
+           "system.properties" :
+ 	           {
+ 	               "property" : "value"
+ 	           },
+           </pre></li><li class="listitem"><p><code class="literal">"boot.properties"</code> - takes either a path to 
+           a <code class="filename">boot.properties</code> file (relative to the project 
+           location) or a list of boot properties and their values.The list 
+           must be in the format
+           <code class="literal"><em class="replaceable"><code>"string"</code></em>:<em class="replaceable"><code>object</code></em></code>,
+           for example:</p><pre class="programlisting">
+           "boot.properties" :
+ 	           {
+ 	               "property" : true
+ 	           },
+           </pre></li></ul></div></li></ul></div><p>By default, properties files are loaded in the following order,
+     and property values are resolved in the reverse order:</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p><code class="literal">system.properties</code></p></li><li class="listitem"><p><code class="literal">config.properties</code></p></li><li class="listitem"><p><code class="literal">boot.properties</code></p></li></ol></div><p>If both system and boot properties define the same attribute, the
+     property substitution process locates the attribute in
+     <code class="literal">boot.properties</code> and does not attempt to locate the
+     property in <code class="literal">system.properties</code>.</p><p>You can use variable substitution in any <code class="literal">.json</code>
+     configuration file with the install, working and project locations
+     described previously. The following properties can be substituted:</p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">install.location</code></td></tr><tr><td><code class="literal">install.url</code></td></tr><tr><td><code class="literal">working.location</code></td></tr><tr><td><code class="literal">working.url</code></td></tr><tr><td><code class="literal">project.location</code></td></tr><tr><td><code class="literal">project.url</code></td></tr></table><p>Property substitution takes the following syntax:</p><pre class="screen">&amp;{launcher.<em class="replaceable"><code>property</code></em>}</pre><p>For example, to specify the location of the OrientDB database, you
+     can set the <code class="literal">dbUrl</code> property in <code class="filename">repo.orientdb.json</code>
+     as follows:</p><pre class="programlisting">
+"dbUrl" : "local:&amp;{launcher.working.location}/db/openidm",
+     </pre><p>The database location is then relative to a working location
+     defined in the startup configuration.</p></div></body></html>

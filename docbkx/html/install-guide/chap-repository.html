@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;4.&nbsp;Installing a Repository For Production</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenIDM Installation Guide"><link rel="up" href="index.html" title="OpenIDM Installation Guide"><link rel="prev" href="chap-samples.html" title="Chapter&nbsp;3.&nbsp;More OpenIDM Samples"><link rel="next" href="chap-uninstall.html" title="Chapter&nbsp;5.&nbsp;Removing and Moving OpenIDM Software"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;4.&nbsp;Installing a Repository For Production</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-samples.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-uninstall.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-repository"></a>Chapter&nbsp;4.&nbsp;Installing a Repository For Production</h1></div></div></div><a class="indexterm" name="d0e2237"></a><p>By default, OpenIDM uses OrientDB for its internal repository so that you
+ do not have to install a database in order to evaluate OpenIDM. Before using
+ OpenIDM in production, however, you must replace OrientDB with a supported
+ repository.</p><p>OpenIDM  supports the use of <a class="link" href="http://dev.mysql.com/downloads/mysql/" target="_blank">MySQL</a> 
+ and MS SQL as an internal repository. For details of the supported versions, 
+ see <a href="../../release-notes/index/chap-before-you-install.html" class="link"><em class="citetitle">Before You Install 
+ OpenIDM Software</em></a> in the <em class="citetitle">Release Notes</em>. 
+ </p><div class="procedure"><a name="repository-mysql"></a><div class="procedure-title">Procedure&nbsp;4.1.&nbsp;To Set Up OpenIDM With MySQL</div><p>After you have installed MySQL on the local host and <span class="emphasis"><em>before
+      starting OpenIDM for the first time</em></span>, set up OpenIDM to use the
+      new repository, as described in the following sections.</p><ol class="procedure" type="1"><li class="step"><p>Download MySQL Connector/J, version 5.1 or later from the MySQL website.
+   Unpack the delivery, and copy the .jar into the
+   <code class="filename">openidm/bundle</code> directory.</p><div class="screen"><pre>$ cp mysql-connector-java-<em><strong>version</strong></em>-bin.jar /path/to/openidm/bundle/</pre></div></li><li class="step"><p>Make sure that OpenIDM is stopped.</p><div class="screen"><pre>$ cd /path/to/openidm/
+$ ./shutdown.sh
+OpenIDM is not running, not stopping.</pre></div></li><li class="step"><p>Remove <code class="filename">openidm/conf/repo.orientdb.json</code>.</p><div class="screen"><pre>$ cd /path/to/openidm/conf/
+$ rm repo.orientdb.json</pre></div></li><li class="step"><p>Copy <code class="filename">openidm/samples/misc/repo.jdbc.json</code> to the
+   <code class="filename">openidm/conf</code> directory.</p><div class="screen"><pre>$ cd /path/to/openidm/conf
+$ cp ../samples/misc/repo.jdbc.json .</pre></div></li><li class="step"><a class="indexterm" name="d0e2304"></a><p>Import the data definition language script for OpenIDM into
+   MySQL.</p><div class="screen"><pre>$ ./bin/mysql -u root -p &lt; /path/to/openidm/db/scripts/mysql/openidm.sql
+Enter password:
+$ </pre></div><p>This step creates an <code class="literal">openidm</code> database for use
+   as the internal repository, and a user <code class="literal">openidm</code> with 
+   password <code class="literal">openidm</code> who has all the required privileges to 
+   update the database.</p><div class="screen"><pre>$ cd /path/to/mysql
+$ ./bin/mysql -u root -p 
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 18
+Server version: 5.5.19 MySQL Community Server (GPL)
+...
+mysql&gt; use openidm;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql&gt; show tables;
++---------------------------+
+| Tables_in_openidm         |
++---------------------------+
+| auditaccess               |
+| auditactivity             |
+| auditrecon                |
+| configobjectproperties    |
+| configobjects             |
+| genericobjectproperties   |
+| genericobjects            |
+| internaluser              |
+| links                     |
+| managedobjectproperties   |
+| managedobjects            |
+| objecttypes               |
+| schedulerobjectproperties |
+| schedulerobjects          |
+| uinotification            |
++---------------------------+
+17 rows in set (0.00 sec)</pre></div><p>The table names are similar to those used with OrientDB.</p></li><li class="step"><p>Update <code class="filename">openidm/conf/repo.jdbc.json</code> as necessary,
+   to reflect your MySQL deployment.</p><pre class="brush: plain;">
+"connection" : {
+    "dbType" : "MYSQL",
+    "jndiName" : "",
+    "driverClass" : "com.mysql.jdbc.Driver",
+    "jdbcUrl" : "jdbc:mysql://localhost:3306/openidm",
+    "username" : "openidm",
+    "password" : "openidm",
+    "defaultCatalog" : "openidm",
+    "maxBatchSize" : 100,
+    "maxTxRetry" : 5,
+    "enableConnectionPool" : true 
+},</pre></li></ol></div><p>When you have set up MySQL for use as the OpenIDM internal repository,
+    start OpenIDM to check that the setup has been successful. After startup,
+    you should see that <code class="literal">repo.jdbc</code> is <code class="literal">active</code>,
+    whereas <code class="literal">repo.orientdb</code> is <code class="literal">unsatisfied</code>.
+    </p><div class="screen"><pre>$ cd /path/to/openidm
+        $ ./startup.sh
+        Using OPENIDM_HOME:   /path/to/openidm
+        Using OPENIDM_OPTS:   -Xmx1024m
+        Using LOGGING_CONFIG:
+        -Djava.util.logging.config.file=/path/to/openidm/conf/logging.properties
+        Using boot properties at /path/to/openidm/conf/boot/boot.properties
+        -&gt; scr list
+        Id   State          Name
+        [  19] [active       ] org.forgerock.openidm.config.starter
+        [  23] [active       ] org.forgerock.openidm.taskscanner
+        [   8] [active       ] org.forgerock.openidm.external.rest
+        [  12] [active       ] org.forgerock.openidm.provisioner.openicf.connectorinfoprovider
+        [  15] [active       ] org.forgerock.openidm.ui.simple
+        [   1] [active       ] org.forgerock.openidm.router
+        [  22] [active       ] org.forgerock.openidm.scheduler
+        [  14] [active       ] org.forgerock.openidm.restlet
+        [   7] [unsatisfied  ] org.forgerock.openidm.external.email
+        [  18] [unsatisfied  ] org.forgerock.openidm.repo.orientdb
+        [   6] [active       ] org.forgerock.openidm.sync
+        [   3] [active       ] org.forgerock.openidm.script
+        [   5] [active       ] org.forgerock.openidm.recon
+        [   2] [active       ] org.forgerock.openidm.scope
+        [  10] [active       ] org.forgerock.openidm.http.contextregistrator
+        [  20] [active       ] org.forgerock.openidm.config
+        [   0] [active       ] org.forgerock.openidm.audit
+        [  21] [active       ] org.forgerock.openidm.schedule
+        [  17] [active       ] org.forgerock.openidm.repo.jdbc
+        [  16] [active       ] org.forgerock.openidm.workflow
+        [  13] [active       ] org.forgerock.openidm.provisioner.openicf
+        [   4] [active       ] org.forgerock.openidm.managed
+        [   9] [active       ] org.forgerock.openidm.authentication
+        [  11] [active       ] org.forgerock.openidm.provisioner</pre></div><div class="procedure"><a name="repository-mssql"></a><div class="procedure-title">Procedure&nbsp;4.2.&nbsp;To Set Up OpenIDM With MS SQL</div><p>These instructions are specific to MS SQL Server 2008 R2 Express
+     running on a local Windows XP system. Adapt the instructions for your
+     environment.</p><div class="itemizedlist"><p>When you install MS SQL Server, note that OpenIDM has the
+             following specific configuration requirements:</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>OpenIDM requires SQL Server authentication. During the
+                 MS SQL Server installation, make sure that you select SQL
+                 Server authentication and not just Windows authentication.
+             </p></li><li class="listitem"><p>During the Feature Selection installation step, make sure
+                 that at least SQL Server Replication, Full Text Search, and
+                 Management Tools - Basic are selected.</p><p>These instructions require SQL Management Studio so make sure that
+                 you include Management Tools in the installation.</p></li><li class="listitem"><p>TCP/IP must be enabled and configured for the correct IP 
+             address and port. To configure TCP/IP, follow these steps:</p><div class="orderedlist"><ol class="orderedlist" type="1"><li class="listitem"><p>Click Start &gt; All Programs &gt; MS SQL Server 2008 R2 &gt;
+                         Configuration Tools &gt; SQL Server Configuration Manager</p></li><li class="listitem"><p>Expand the SQL Server Network Configuration item and select
+                     "Protocols for SQLEXPRESS"</p></li><li class="listitem"><p>Double click TCP/IP and select Enabled &gt; Yes</p></li><li class="listitem"><p>Select the IP Adresses tab and set the addresses and
+                     ports on which the server will listen.</p><p>For this sample procedure, scroll down to IPAll and set
+                     TCP Dynamic Ports to 1433 (the default port for MS SQL). </p></li><li class="listitem"><p>Click Apply, then OK.</p></li><li class="listitem"><p>Restart MS SQL Server for the configuration changes to
+                     take effect. To restart the server, select SQL Server Services
+                     in the left pane, double click SQL Server (SQLEXPRESS) and click
+                     Restart.</p></li><li class="listitem"><p>If you have a firewall enabled, ensure that the port
+                     you configured in the previous step is open for OpenIDM to
+                     access MS SQL.</p></li></ol></div></li></ul></div><p>After you have installed MS SQL on the local host, install OpenIDM,
+     if you have not already done so, but <span class="emphasis"><em>do not start</em></span>
+     the OpenIDM instance. Import the data definition and set up OpenIDM to
+     use the new repository, as described in the following steps.</p><ol class="procedure" type="1"><li class="step"><p>Use SQL Management Studio to import the data definition language
+             script for OpenIDM into MS SQL.</p><ol type="a" class="substeps"><li class="step"><p>Click Start &gt; All Programs &gt; MS SQL Server 2008 R2 &gt;
+                     SQL Server Management Studio</p></li><li class="step"><p>On the Connect to Server panel, select SQL Server
+                 Authentication from the Authentication drop down list and log
+                 in as the current user (for example, Administrator).</p></li><li class="step"><p>Select File &gt; Open &gt; File and navigate to the OpenIDM
+                 data definition language script (
+                 <code class="filename">path\to\openidm\db\scripts\mssql\openidm.sql</code>).
+                 Click Open to open the file.</p></li><li class="step"><p>Click Execute to run the script.</p></li></ol></li><li class="step"><p>This step creates an <code class="literal">openidm</code> database for use
+         as the internal repository, and a user <code class="literal">openidm</code> with
+         password <code class="literal">Passw0rd</code> who has all the required privileges
+         to update the database. You might need to refresh the view in SQL Server
+         Management Studio to see the <code class="literal">openidm</code> database in the
+         Object Explorer.</p><p>Expand Databases &gt; openidm &gt; Tables. You should see the following
+         tables in the openidm database:</p><div class="mediaobject" align="center"><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/sql-tables.png" align="middle" height="360" alt="Default tables in the openidm MS SQL database"></td></tr></table></div><p>The table names are similar to those used with OrientDB.</p></li><li class="step"><p>OpenIDM requires an MS SQL driver that must be created from two
+         separate jar files. Create the driver as follows.</p><ol type="a" class="substeps"><li class="step"><p>Download the JDBC Driver 4.0 for SQL Server
+                 (<code class="filename">sqljdbc_4.0.2206.100_enu.tar.gz</code>) from
+                 <a class="link" href="http://www.microsoft.com/en-us/download/details.aspx?id=11774" target="_top">Microsoft's download site</a>.
+                 The precise URL may vary, depending on your location.</p><p>Extract the executable Java archive file
+                 (<code class="filename">sqljdbc4.jar</code>) from the zip file, using
+                 7-zip or an equivalent file management application.</p><p>Copy the file to <code class="filename">openidm\db\scripts\mssql</code>.</p></li><li class="step"><p>Download the <code class="literal">bnd</code> Java archive file
+                 (<code class="filename">biz.aQute.bnd.jar</code>) that enables you
+                 to create OSGi bundles. The file can be downloaded from
+                 <a class="link" href="http://dl.dropbox.com/u/2590603/bnd/biz.aQute.bnd.jar" target="_top">http://dl.dropbox.com/u/2590603/bnd/biz.aQute.bnd.jar</a>. For
+                 more information about <code class="literal">bnd</code>, see
+                 <a class="link" href="http://www.aqute.biz/Bnd/Bnd" target="_top">http://www.aqute.biz/Bnd/Bnd</a>.
+                 </p><p>Copy the file to <code class="filename">openidm\db\scripts\mssql</code>.</p></li><li class="step"><p>Your <code class="filename">openidm\db\scripts\mssql</code> directory
+                 should now contain the following files:</p><div class="screen"><pre>.\&gt; ls \path\to\openidm\db\scripts\mssql
+ biz.aQute.bnd.jar  openidm.sql  sqljdbc4.bnd  sqljdbc4.jar
+                 </pre></div></li><li class="step"><p>Bundle the two jar files together with the following
+                 command:</p><div class="screen"><pre>C:\&gt; cd \path\to\openidm\db\scripts\mssql
+./&gt; java -jar biz.aQute.bnd.jar wrap -properties sqljdbc4.bnd sqljdbc4.jar</pre></div><p>This step creates a single <code class="literal">.bar</code> file,
+                 named <code class="filename">sqljdbc4.bar</code>.</p></li><li class="step"><p>Rename the <code class="filename">sqljdbc4.bar</code> file to
+                 <code class="filename">sqljdbc4-osgi.jar</code> and copy it to the
+                 <code class="filename">openidm\bundle</code> directory.</p><div class="screen"><pre>./&gt; mv sqljdbc4.bar sqljdbc4-osgi.jar
+./&gt; cp sqljdbc4-osgi.jar \path\to\openidm\bundle</pre></div></li></ol></li><li class="step"><p>Remove the default OrientDB repository configuration file
+         (<code class="filename">openidm\conf\repo.orientdb.json</code>) from the
+         configuration directory.</p><div class="screen"><pre>C:\&gt; cd \path\to\openidm\conf\
+.\&gt; del repo.orientdb.json</pre></div></li><li class="step"><p>Copy the repository configuration file for MS SQL
+         (<code class="filename">openidm\samples\misc\repo.jdbc.json</code>) to the
+         configuration directory.</p><div class="screen"><pre>C:\&gt; cd \path\to\openidm\conf\
+.\&gt; cp ..\samples\misc\repo.jdbc-mssql.json .</pre></div></li><li class="step"><p>Rename the MS SQL repository configuration file to
+         <code class="filename">repo.jdbc.json</code>.</p><div class="screen"><pre>.\&gt; mv repo.jdbc-mssql.json repo.jdbc.json</pre></div></li><li class="step"><p>Update <code class="filename">openidm\conf\repo.jdbc.json</code> as necessary,
+             to reflect your MS SQL deployment.</p><pre class="brush: plain;">
+{
+    "connection" : {
+        "dbType" : "SQLSERVER",
+        "jndiName" : "",
+        "driverClass" : "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+        "jdbcUrl" : "jdbc:sqlserver://localhost:1433;instanceName=default;databaseName=openidm;applicationName=OpenIDM",
+        "username" : "openidm",
+        "password" : "Passw0rd",
+        "defaultCatalog" : "openidm",
+        "maxBatchSize" : 100,
+        "maxTxRetry" : 5,
+        "enableConnectionPool" : true
+    },
+...
+         </pre><p>Specifically, check that the port matches what you have configured
+         in MS SQL.
+         </p></li></ol></div><p>When you have completed the preceding steps, start OpenIDM to check that
+        the setup has been successful. After startup, you should see that
+        <code class="literal">repo.jdbc</code> is <code class="literal">active</code>,
+        whereas <code class="literal">repo.orientdb</code> is <code class="literal">unsatisfied</code>.
+    </p><div class="screen"><pre>C:&gt; cd \path\to\openidm
+        ./&gt; startup.bat
+        "Using OPENIDM_HOME:   \path\to\openidm"
+        "Using OPENIDM_OPTS:   -Xmx1024m"
+        "Using LOGGING_CONFIG:
+        -Djava.util.logging.config.file=\path\to\openidm\conf\logging.properties"
+        Using boot properties at \path\to\openidm\conf\boot\boot.properties
+        -&gt; scr list
+        Id   State          Name
+        [  19] [active       ] org.forgerock.openidm.config.starter
+        [  23] [active       ] org.forgerock.openidm.taskscanner
+        [   8] [active       ] org.forgerock.openidm.external.rest
+        [  12] [active       ] org.forgerock.openidm.provisioner.openicf.connectorinfoprovider
+        [  15] [active       ] org.forgerock.openidm.ui.simple
+        [   1] [active       ] org.forgerock.openidm.router
+        [  22] [active       ] org.forgerock.openidm.scheduler
+        [  14] [active       ] org.forgerock.openidm.restlet
+        [   7] [unsatisfied  ] org.forgerock.openidm.external.email
+        [  18] [unsatisfied  ] org.forgerock.openidm.repo.orientdb
+        [   6] [active       ] org.forgerock.openidm.sync
+        [   3] [active       ] org.forgerock.openidm.script
+        [   5] [active       ] org.forgerock.openidm.recon
+        [   2] [active       ] org.forgerock.openidm.scope
+        [  10] [active       ] org.forgerock.openidm.http.contextregistrator
+        [  20] [active       ] org.forgerock.openidm.config
+        [   0] [active       ] org.forgerock.openidm.audit
+        [  21] [active       ] org.forgerock.openidm.schedule
+        [  17] [active       ] org.forgerock.openidm.repo.jdbc
+        [  16] [active       ] org.forgerock.openidm.workflow
+        [  13] [active       ] org.forgerock.openidm.provisioner.openicf
+        [   4] [active       ] org.forgerock.openidm.managed
+        [   9] [active       ] org.forgerock.openidm.authentication
+        [  11] [active       ] org.forgerock.openidm.provisioner</pre></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-samples.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-uninstall.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;3.&nbsp;More OpenIDM Samples&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;5.&nbsp;Removing and Moving OpenIDM Software</td></tr></table></div>
+</html>

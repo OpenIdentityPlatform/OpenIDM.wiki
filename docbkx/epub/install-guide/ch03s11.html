@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.11. Sample 7 - Scripting a SCIM-like Schema</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample7"/>3.11. Sample 7 - Scripting a SCIM-like Schema</h1></div></div></div><a id="d0e2026" class="indexterm"/><p>Sample 7 demonstrates how you can use OpenIDM to expose user data with a
+  SCIM-like schema. The sample uses the XML file connector to read in attributes
+  from external accounts and construct a JSON object for users stored in the
+  OpenIDM repository. For more information about SCIM schema, see <a class="link" href="http://www.simplecloud.info/specs/draft-scim-core-schema-01.html" target="_blank">System for Cross-Domain Identity Management: Core Schema 1.1</a>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample7"/>3.11.1. Install the Sample</h2></div></div></div><p>Prepare OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>, 
+   then start OpenIDM with the configuration for sample 7.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample7</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample7"/>3.11.2. Running the Sample</h2></div></div></div><p>Run a reconciliation to pull the user from
+   <code class="filename">samples/sample7/data/xmlConnectorData.xml</code> into the 
+   OpenIDM internal repository.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemXmlfileAccounts_managedUser"</pre><p>Reconciliation creates a user object in the repository. Retrieve the
+   user from the repository.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/DDOE1"</pre><p>The user object has the following JSON representation.</p><pre class="programlisting">{
+  "groups": [
+    {
+      "display": "US Employees",
+      "value": "usemploys"
+    },
+    {
+      "display": "EU Employees",
+      "value": "euemploys"
+    }
+  ],
+  "addresses": [
+    {
+      "country": "USA",
+      "type": "work",
+      "locality": "Hollywood",
+      "primary": "true",
+      "postalCode": "91608",
+      "formatted": "100 Universal City Plaza\nHollywood, CA 91608 USA",
+      "region": "CA",
+      "streetAddress": "100 Universal City Plaza"
+    },
+    {
+      "country": "USA",
+      "type": "home",
+      "locality": "Hollywood",
+      "primary": "false",
+      "postalCode": "91622",
+      "formatted": "222 Universal City Plaza\nHollywood, CA 91622 USA",
+      "region": "CA",
+      "streetAddress": "222 Universal City Plaza"
+    }
+  ],
+  "displayName": "John Doe",
+  "userName": "DDOE1",
+  "name": {
+    "honorificPrefix": "Dr.",
+    "honorificSuffix": "III",
+    "givenName": "John",
+    "formatted": "Dr. John H Doe III",
+    "middleName": "Hias",
+    "familyName": "Doe"
+  },
+  "externalId": "DDOE1",
+  "emails": [
+    {
+      "primary": true,
+      "value": "hallo@example.com",
+      "type": "work"
+    },
+    {
+      "type": "home",
+      "value": "jdoe@forgerock.com"
+    }
+  ],
+  "phoneNumbers": [
+    {
+      "type": "work",
+      "value": "1234567"
+    },
+    {
+      "type": "home",
+      "value": "1234568"
+    }
+  ],
+  "locale": null,
+  "ims": [
+    {
+      "type": "aim",
+      "value": "jonyOnAim"
+    },
+    {
+      "type": "skype",
+      "value": "skyperHiasl"
+    }
+  ],
+  "schemas": "['urn:scim:schemas:core:1.0']",
+  "_rev": "0",
+  "_id": "DDOE1",
+  "preferredLanguage": "en_US",
+  "meta": {
+    "lastModified": "Tue Dec 04 2012 17:22:56 GMT+0200 (SAST)"
+  },
+  "userType": "permanent",
+  "photos": [
+    {
+      "type": "photo",
+      "value": "https://photos.example.com/profilephoto/72930000000Ccne/F"
+    },
+    {
+      "type": "thumbnail",
+      "value": "https://photos.example.com/profilephoto/72930000000Ccne/T"
+    }
+  ],
+  "title": "Mr.Univers",
+  "timezone": "America/Denver",
+  "profileUrl": "https://login.example.com/DDOE1",
+  "nickName": "Jonny"
+}</pre><p>The sample scripts (<code class="filename">samples/sample7/script/setScim*.js</code>) 
+   transform the user data from the resource into the JSON object layout 
+   required by SCIM schema.</p></div></div></body></html>

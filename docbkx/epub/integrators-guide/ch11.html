@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 11. Scheduling Tasks and Events</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-scheduler-conf"/>Chapter 11. Scheduling Tasks and Events</h1></div></div></div><a id="d0e8045" class="indexterm"/><a id="d0e8048" class="indexterm"/><p>OpenIDM enables you to schedule reconciliation and synchronization 
+  tasks. You can also use scheduling to trigger scripts, collect and run 
+  reports, trigger workflows, perform custom logging, and so forth.</p><p>OpenIDM supports <span class="command"><strong>cron</strong></span>-like syntax to schedule events
+ and tasks, based on expressions supported by the Quartz Scheduler (bundled 
+ with OpenIDM).</p><p>If you use configuration files to schedule tasks and events, you must 
+ place the schedule files in the <code class="filename">openidm/conf</code> directory.
+ By convention, OpenIDM uses file names of the form
+ <code class="filename">schedule-<em class="replaceable"><code>schedule-name</code></em>.json</code>, 
+ where <em class="replaceable"><code>schedule-name</code></em> is a logical name for the 
+ scheduled operation, for example, 
+ <code class="filename">schedule-reconcile_systemXmlAccounts_managedUser.json</code>. 
+ There are several example schedule configuration files in the 
+ <code class="filename">openidm/samples/schedules</code> directory.</p><p>You can configure OpenIDM to pick up changes to scheduled tasks and 
+ events dynamically, during initialization and also at runtime. For more 
+ information, see <span class="olink"><em class="citetitle">Changing the 
+ Configuration</em></span>.</p><p>In addition to the fine-grained scheduling facility, you can perform a 
+ scheduled batch scan for a specified date in OpenIDM data, and then 
+ automatically execute a task when this date is reached. For more information, 
+ see <a class="xref" href="ch11s05.html" title="11.5. Scanning Data to Trigger Tasks">Section 11.5, “Scanning Data to Trigger Tasks”</a>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="scheduler-configuration-file"/>11.1. Scheduler Configuration</h1></div></div></div><a id="d0e8091" class="indexterm"/><div class="itemizedlist"><p>Schedules are configured through JSON objects. The schedule 
+  configuration involves two types of files:</p><ul class="itemizedlist"><li class="listitem"><p>The <code class="filename">openidm/conf/scheduler.json</code> file, that 
+    configures the overall scheduler service</p></li><li class="listitem"><p>One <code class="filename">openidm/conf/schedule-<em class="replaceable"><code>schedule-name</code></em>.json</code> 
+    file for each configured schedule</p></li></ul></div><p>The scheduler service configuration file 
+  (<code class="filename">openidm/conf/scheduler.json</code>) governs the configuration
+  for a specific scheduler instance, and has the following format:
+  </p><pre class="programlisting">
+{
+ "threadPool" : {
+     "threadCount" : "10"
+ },
+ "scheduler" : {
+     "instanceId" : "scheduler-example",
+     "executePersistentSchedules" : "true",
+     "instanceTimeout" : "60000",
+     "instanceRecoveryTimeout" : "60000",
+     "instanceCheckInInterval" : "10000",
+     "instanceCheckInOffset" : "0"
+ },
+ "advancedProperties" : {
+     "org.quartz.scheduler.instanceName" : "OpenIDMScheduler"
+ }
+}
+  </pre><p>Some of the optional properties are not in the default configuration
+  file and are used specifically in the context of clustered OpenIDM instances.
+  </p><div class="itemizedlist"><p>The properties in the <code class="filename">scheduler.json</code> file relate 
+   to the configuration of the Quartz Scheduler.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">threadCount</code> specifies the maximum number of 
+     threads that are available for the concurrent execution of scheduled 
+     tasks.</p></li><li class="listitem"><p><code class="literal">instanceID</code> can be any string, but must be unique 
+     for all schedulers working as if they are the same 'logical' Scheduler 
+     within a cluster.</p></li><li class="listitem"><p><code class="literal">instanceTimeout</code> specifies the number of
+     milliseconds that must elapse with no check-ins from a scheduler instance
+     before it is considered to have timed out or failed. Default: 60000 (60
+     seconds). When this timeout is reached, the instance is considered to be
+     in a "recovery" state.</p></li><li class="listitem"><p><code class="literal">instanceRecoveryTimeout</code> specifies the number of
+     milliseconds that must elapse while an instance is in the "recovery" state
+     (meaning that it has failed and another instance is now attempting to
+     recover its acquired triggers) before the scheduler instance recovery is
+     considered to have failed. Default: 60000 (60 seconds).</p></li><li class="listitem"><p><code class="literal">instanceCheckInInterval</code> Specifies the period
+     (in milliseconds) after which an instance checks in to indicate that it
+     has not timed out or failed. Default: 10000 (10 seconds).</p></li><li class="listitem"><p><code class="literal">instanceCheckInOffset</code> An offset (in milliseconds)
+     that can be used to shift the checkin events of instances to prevent all
+     instances from accessing the repository simultaneously (if the instances
+     are started simultaneously and have the same check-in intervals). This
+     offset can help to minimize MVCC warnings from multiple instances
+     simultaneously trying to recover the same failed instance. Default: 0.</p></li><li class="listitem"><p><code class="literal">executePersistentSchedules</code> allows you to disable 
+     persistent schedule execution for a specific node. If this parameter is 
+     set to <code class="literal">false</code>, the Scheduler Service will support the 
+     management of persistent schedules (CRUD operations) but it will not 
+     execute any persistent schedules. The value of this property can be a 
+     string or boolean and is <code class="literal">true</code> by default.</p></li><li class="listitem"><p><code class="literal">advancedProperties</code> (optional) enables you to 
+     configure additional properties for the Quartz Scheduler.</p></li></ul></div><p>For details of all the configurable properties for the Quartz Scheduler, 
+  see the <a class="link" href="http://www.quartz-scheduler.org/documentation/quartz-2.1.x/configuration/ConfigMain" target="_blank"><em class="citetitle">Quartz Scheduler Configuration Reference</em></a>.</p><p>Each schedule configuration file, <code class="filename">openidm/conf/schedule-
+  <em class="replaceable"><code>schedule-name</code></em>.json</code> has the following 
+  format:</p><pre class="programlisting">
+{
+ "enabled"             : true,
+ "persisted"           : false,
+ "concurrentExecution" : false,
+ "type"                : "cron",
+ "startTime"           : "<em class="replaceable"><code>(optional) time</code></em>",
+ "endTime"             : "<em class="replaceable"><code>(optional) time</code></em>",
+ "schedule"            : "<em class="replaceable"><code>cron expression</code></em>",
+ "misfirePolicy"       : "<em class="replaceable"><code>optional, string</code></em>",
+ "timeZone"            : "<em class="replaceable"><code>(optional) time zone</code></em>",
+ "invokeService"       : "<em class="replaceable"><code>service identifier</code></em>",
+ "invokeContext"       : "<em class="replaceable"><code>service specific context info</code></em>",
+ "invokeLogLevel"      : "<em class="replaceable"><code>(optional) debug</code></em>"
+}</pre><div class="variablelist"><p>The schedule configuration properties are defined as follows:</p><dl class="variablelist"><dt><span class="term">enabled</span></dt><dd><p>Set to <code class="literal">true</code> to enable the schedule. When this 
+    property is set to <code class="literal">false</code>, OpenIDM considers the 
+    schedule configuration dormant, and does not allow it to be triggered or
+    executed.</p><p>If you want to retain a schedule configuration, but do not want it 
+    used, set <code class="literal">enabled</code> to <code class="literal">false</code> for task 
+    and event schedulers, instead of changing the configuration or 
+    <span class="command"><strong>cron</strong></span> expressions.</p></dd><dt><span class="term">persisted (optional)</span></dt><dd><p>Specifies whether the schedule state should be persisted or stored 
+    in RAM. Boolean (<code class="literal">true</code> or <code class="literal">false</code>), 
+    <code class="literal">false</code> by default. For more information, see 
+    <a class="xref" href="ch11s02.html" title="11.2. Configuring Persistent Schedules">Section 11.2, “Configuring Persistent Schedules”</a>.</p></dd><dt><span class="term">concurrentExecution</span></dt><dd><p>Specifies whether multiple instances of the same schedule can run
+      concurrently. Boolean (<code class="literal">true</code> or <code class="literal">false</code>),
+      <code class="literal">false</code> by default. Multiple instances of the same
+      schedule cannot run concurrently by default. This setting prevents a new
+      scheduled task from being launched before the same previously launched
+      task has completed. For example, under normal circumstances you would
+      want a liveSync operation to complete its execution before the same
+      operation was launched again. To enable concurrent execution of multiple
+      schedules, set this parameter to <code class="literal">true</code>. The behavior of
+      "missed" scheduled tasks is governed by the <a class="xref" href="ch11.html#misfire-policy">misfirePolicy</a>.</p></dd><dt><span class="term">type</span></dt><dd><p>Currently OpenIDM supports only <code class="literal">cron</code>.</p></dd><dt><span class="term">startTime (optional)</span></dt><dd><p>Used to start the schedule at some time in the future. If this 
+    parameter is omitted, empty, or set to a time in the past, the task or 
+    event is scheduled to start immediately.</p><p>Use ISO 8601 format to specify times and dates (<code class="literal"><em class="replaceable"><code>
+    YYYY</code></em>-<em class="replaceable"><code>MM</code></em>-<em class="replaceable"><code>DD
+    </code></em>T<em class="replaceable"><code>hh</code></em>:<em class="replaceable"><code>mm
+    </code></em>:<em class="replaceable"><code>ss</code></em></code>).</p></dd><dt><span class="term">endTime (optional)</span></dt><dd><p>Used to plan the end of scheduling.</p></dd><dt><span class="term">schedule</span></dt><dd><p>Takes <span class="command"><strong>cron</strong></span> expression syntax. For more information, 
+    see the <a class="link" href="http://www.quartz-scheduler.org/docs/tutorials/crontrigger.html" target="_blank"><em class="citetitle">CronTrigger Tutorial</em></a> and <a class="link" href="http://www.quartz-scheduler.org/docs/tutorial/TutorialLesson06.html" target="_blank"><em class="citetitle">Lesson 6: CronTrigger</em></a>.</p></dd><dt><span class="term"><a id="misfire-policy"/>misfirePolicy</span></dt><dd><p>For persistent schedules, this optional parameter specifies the
+    behavior if the scheduled task is missed, for some reason. Possible values
+    are as follows:
+    </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">fireAndProceed</code>. The first execution 
+     of a missed schedule is immediately executed when the server is back 
+     online. Subsequent executions are discarded. After this, the normal 
+     schedule is resumed.</p></li><li class="listitem"><p><code class="literal">doNothing</code>, all missed schedules are 
+     discarded and the normal schedule is resumed when the server is back 
+     online.</p></li></ul></div></dd><dt><span class="term">timeZone (optional)</span></dt><dd><p>If not set, OpenIDM uses the system time zone.</p></dd><dt><span class="term">invokeService</span></dt><dd><p>Defines the type of scheduled event or action. The value of this 
+    parameter can be one of the following:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">"sync"</code> for reconciliation</p></li><li class="listitem"><p><code class="literal">"provisioner"</code> for LiveSync</p></li><li class="listitem"><p><code class="literal">"script"</code> to call some other scheduled 
+       operation defined in a script</p></li></ul></div></dd><dt><span class="term">invokeContext</span></dt><dd><p>Specifies contextual information, depending on the type of scheduled 
+    event (the value of the <code class="literal">invokeService</code> parameter).
+    </p><p>The following example invokes reconciliation.</p><pre class="programlisting">
+{
+    "invokeService": "sync",
+    "invokeContext": {
+        "action": "reconcile",
+        "mapping": "systemLdapAccount_managedUser"
+    }
+}</pre><div class="itemizedlist"><p>For a scheduled reconciliation task, you can define the mapping 
+   in one of two ways:</p><ul class="itemizedlist"><li class="listitem"><p>Reference a mapping by its name in <code class="filename">sync.json</code>,
+    as shown in the previous example. The mapping must exist in the
+    <code class="filename">openidm/conf/sync.json</code> file.</p></li><li class="listitem"><p>Add the mapping definition inline by using the
+    <code class="literal">"mapping"</code> property, as shown in the example in
+    <span class="olink"><em class="citetitle">Alternative
+    Mappings</em></span>.</p></li></ul></div><p>The following example invokes a LiveSync action.</p><pre class="programlisting">
+{
+    "invokeService": "provisioner",
+    "invokeContext": {
+        "action": "liveSync",
+        "source": "system/OpenDJ/__ACCOUNT__"
+    }
+}</pre><p>For scheduled LiveSync tasks, the <code class="literal">"source"</code> property 
+  follows OpenIDM's convention for a pointer to an external resource object 
+  and takes the form <code class="literal">system/<em class="replaceable"><code>resource-name</code></em>
+  /<em class="replaceable"><code>object-type</code></em></code>.</p><p>The following example invokes a script, which prints the string 
+  <code class="literal">Hello World</code> to the OpenIDM log 
+  (<code class="filename">/openidm/logs/openidm0.log.X</code>) each minute.</p><pre class="programlisting">
+{
+    "invokeService": "script",
+    "invokeContext": {
+        "script": {
+            "type": "text/javascript",
+            "source": "java.lang.System.out.println('Hello World’);"
+        }
+    }
+}</pre><p>Note that these are sample configurations only. Your own schedule 
+    configuration will differ according to your specific requirements.</p></dd><dt><span class="term">invokelogLevel (optional)</span></dt><dd><p>Specifies the level at which the invocation will be logged. 
+    Particularly for schedules that run very frequently, such as LiveSync, the 
+    scheduled task can generate significant output to the log file, and the log 
+    level should be adjusted accordingly. The default schedule log level is 
+    <code class="literal">info</code>. The value can be set to any one of the <a class="link" href="http://www.slf4j.org/apidocs/org/apache/commons/logging/Log.html">SLF4J</a> 
+    log levels:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">"trace"</code></p></li><li class="listitem"><p><code class="literal">"debug"</code></p></li><li class="listitem"><p><code class="literal">"info"</code></p></li><li class="listitem"><p><code class="literal">"warn"</code></p></li><li class="listitem"><p><code class="literal">"error"</code></p></li><li class="listitem"><p><code class="literal">"fatal"</code></p></li></ul></div></dd></dl></div></div></div></body></html>

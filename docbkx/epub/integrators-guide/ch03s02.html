@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.2. configimport</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cli-configimport"/>3.2. configimport</h1></div></div></div><p>The <span class="command"><strong>configimport</strong></span> subcommand imports configuration 
+  objects from the specified directory, enabling you to reuse a system 
+  configuration from another environment. For example, you can test a 
+  configuration in a development environment, then export it and import it 
+  into a production environment.</p><p>The command updates the existing configuration from the 
+  <em class="replaceable"><code>import-location</code></em> over the OpenIDM REST interface. 
+  By default, if configuration objects are present in the 
+  <em class="replaceable"><code>import-location</code></em> and not in the existing 
+  configuration, these objects are added. If configuration objects are present 
+  in the existing location but not in the 
+  <em class="replaceable"><code>import-location</code></em>, these objects are left untouched 
+  in the existing configuration.</p><p>If you include the <code class="literal">--replaceAll</code> parameter, the 
+  command wipes out the existing configuration and replaces it with the 
+  configuration in the <em class="replaceable"><code>import-location</code></em>. Objects in 
+  the existing configuration that are not present in the 
+  <em class="replaceable"><code>import-location</code></em> are deleted.</p><p>Usage is as follows:</p><pre class="screen">
+$ ./cli.sh configimport [--replaceAll] /<em class="replaceable"><code>import-location</code></em>
+  </pre><p>For example:</p><pre class="screen">
+$ ./cli.sh configimport --replaceAll /tmp/conf
+  </pre><p>Configuration objects are imported, as <code class="literal">.json</code> files, 
+  from the specified directory to the <code class="filename">conf</code> directory. The 
+  configuration objects that are imported are outlined in the corresponding 
+  export command, described in the previous section.</p></div></body></html>

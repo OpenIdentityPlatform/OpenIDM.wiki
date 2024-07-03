@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.9. Reconciliation Optimization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="reconciliation-optimization"/>10.9. Reconciliation Optimization</h1></div></div></div><p>By default, reconciliation is configured to function in an optimized
+  way. Some of these optimizations might, however, be unsuitable for your
+  environment. The following sections describe the optimizations and how they
+  can be configured.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="correlate-target-set"/>10.9.1. Correlating Empty Target Sets</h2></div></div></div><p>To optimize a reconciliation operation, the reconciliation process does
+  not attempt to correlate source objects to target objects if the set of
+  target objects is empty when the correlation is started. This considerably
+  speeds up the process the first time the reconciliation is run. You can change
+  this behavior for a specific mapping by adding the
+  <code class="literal">correlateEmptyTargetSet</code> property to the mapping definition
+  and setting it to <code class="literal">true</code>. For example:</p><pre class="programlisting">
+{
+    "mappings": [
+        {
+            "name"                     : "systemMyLDAPAccounts_managedUser",
+            "source"                   : "system/MyLDAP/account",
+            "target"                   : "managed/user",
+            "correlateEmptyTargetSet"  : true
+        },
+    ]
+}</pre><p>Be aware that this setting will have a performance impact on the
+   reconciliation process.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="prefetching-links"/>10.9.2. Prefetching Links</h2></div></div></div><p>All links are queried at the start of a correlation and the results of
+   that query are used. You can disable the prefetching of links, so that the
+   correlation process looks up each link in the database as it processes each
+   source or target object. You can disable the prefetching of links by adding
+   the <code class="literal">prefetchLinks</code> property to the mapping, and setting it
+   to <code class="literal">false</code>, for example:</p><pre class="programlisting">
+{
+    "mappings": [
+        {
+            "name": "systemMyLDAPAccounts_managedUser",
+            "source": "system/MyLDAP/account",
+            "target": "managed/user"
+            "prefetchLinks" : false
+        }
+    ]
+}</pre><p>Be aware that this setting will have a performance impact on the
+   reconciliation process.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="parallel-recon-tasks"/>10.9.3. Parallel Reconciliation Threads</h2></div></div></div><p>By default, reconciliation is executed in a multi-threaded manner,
+    that is, numerous threads are dedicated to the same reconciliation run.
+    Multithreading generally improves reconciliation run performance. The
+    default number of threads for a single reconciliation run is ten (plus the
+    main reconciliation thread). Under normal circumstances, you should not
+    need to change this number, however the default might not be appropriate
+    in the following situations:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>The hardware has many cores and supports more concurrent threads.
+        As a rule of thumb for performance tuning, start with setting the
+        thread number to two times the number of cores.</p></li><li class="listitem"><p>The source or target is an external system with high latency or
+       slow response times. Threads may then spend considerable time waiting
+       for a response from the external system. Increasing the available
+       threads enables the system to prepare or continue with additional
+       objects.</p></li></ul></div><p>To change the number of threads, set the <code class="literal">taskThreads</code>
+    property in the <code class="filename">conf/sync.json</code> file, for example:</p><pre class="programlisting">
+    "mappings" : [
+        {
+            "name" : "systemXmlfileAccounts_managedUser",
+            "source" : "system/xmlfile/account",
+            "target" : "managed/user",
+            "taskThreads" : 20
+            ...
+         }
+    ]
+}</pre><p>A value of <code class="literal">0</code> specifies that reconciliation is run
+    on the main reconciliation thread, that is, in a serial manner.</p></div></div></body></html>

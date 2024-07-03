@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 10. Configuring Synchronization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-synchronization"/>Chapter 10. Configuring Synchronization</h1></div></div></div><a id="d0e5771" class="indexterm"/><p>One of the core services of OpenIDM is synchronizing identity data from
+ different resources. This chapter explains what you must know to get started
+ configuring OpenIDM's flexible synchronization mechanism, and illustrates the
+ concepts with examples.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sync-types"/>10.1. Types of Synchronization</h1></div></div></div><a id="d0e5779" class="indexterm"/><p>Synchronization happens either when OpenIDM receives a change directly,
+  or when OpenIDM discovers a change on an external resource.</p><p>For direct changes to OpenIDM, OpenIDM immediately pushes updates to
+  all external resources configured to receive the updates. A direct change
+  can originate not only as a write request through the REST interface, but
+  also as an update resulting from reconciliation with another resource.</p><div class="variablelist"><p>OpenIDM discovers changes on external resources through reconciliation
+   and through LiveSync.</p><dl class="variablelist"><dt><span class="term">Reconciliation</span></dt><dd><a id="d0e5795" class="indexterm"/><p>In identity management, <em class="firstterm">reconciliation</em> is the
+     process of bidirectional synchronization of objects between different data
+     stores. Reconciliation applies mainly to user objects, although OpenIDM
+     can reconcile any objects, including groups and roles.</p><p>To perform reconciliation, OpenIDM analyzes both source and target
+     systems to uncover the differences that it must reconcile. Reconciliation
+     can therefore be a heavyweight process. When working with large data sets,
+     finding all changes can be more work than processing the changes.</p><p>Reconciliation is, however, thorough. It recognizes system error
+     conditions and catches changes that might be missed by the more
+     lightweight LiveSync mechanism. Reconciliation therefore serves as the
+     basis for compliance and reporting functionality.</p></dd><dt><span class="term">LiveSync</span></dt><dd><a id="d0e5811" class="indexterm"/><p><em class="firstterm">LiveSync</em> performs the same job as
+     reconciliation. LiveSync relies on a change log on the external resource
+     to determine which objects have changed.</p><p>LiveSync is intended to react quickly to changes as they happen.
+     LiveSync is however a best effort mechanism that, in some cases, can miss
+     changes.</p><p>Furthermore, not all resources provide the change log mechanism
+     that LiveSync requires. The change log provides OpenIDM with a list of
+     objects that have changed since the last request, so that OpenIDM does not
+     need to scan all objects for changes. OpenDJ and Active Directory both
+     provide the change log required for LiveSync.</p></dd></dl></div><p>To determine what to synchronize, and how to carry out synchronization,
+  OpenIDM relies on mappings that you configure. LiveSync relies on the set of
+  mappings that you configure once per OpenIDM server. Reconciliation allows
+  you to configure specific mappings for a particular reconciliation job.</p><p>You must trigger OpenIDM to poll for changes on external resources,
+  usually by scheduling reconciliation or LiveSync, as described in
+  <span class="olink"><em class="citetitle">Scheduling
+  Tasks and Events</em></span>. Alternatively, you can manage
+  reconciliation and LiveSync over the REST interface, as described in the
+  following sections.</p></div></div></body></html>

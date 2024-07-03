@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 14. Securing &amp; Hardening OpenIDM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-security"/>Chapter 14. Securing &amp; Hardening OpenIDM</h1></div></div></div><a id="d0e9878" class="indexterm"/><a id="d0e9881" class="indexterm"/><p>After following the guidance in this chapter, make sure that you test
+ your installation to verify that it behaves as expected before putting it
+ into production.</p><p>Out of the box, OpenIDM is set up for ease of development and
+ deployment. When deploying OpenIDM in production, take the following
+ precautions.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="security-ssl-https"/>14.1. Use SSL and HTTPS</h1></div></div></div><a id="d0e9891" class="indexterm"/><p>Disable plain HTTP access, included for development convenience, as
+  described in the section titled <span class="olink"><em class="citetitle">Secure
+  Jetty</em></span>.</p><p>Use TLS/SSL to access OpenIDM, ideally with mutual authentication so
+  that only trusted systems can invoke each other. TLS/SSL protects data on
+  the wire. Mutual authentication with certificates imported into the
+  applications' trust and key stores provides some confidence for trusting
+  application access.</p><p>Augment this protection with message level security where
+  appropriate.</p></div></div></body></html>

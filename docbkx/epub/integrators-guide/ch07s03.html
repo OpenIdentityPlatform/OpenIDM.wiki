@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.3. Disabling Policy Enforcement</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="disabling-policies"/>7.3. Disabling Policy Enforcement</h1></div></div></div><p>Policy enforcement refers to the automatic validation of data in 
+     the repository when it is created, updated, or patched. In certain 
+     situations you might want to disable policy enforcement temporarily. You 
+     might, for example, want to import existing data that does not meet the 
+     validation requirements with the intention of cleaning up this data at a 
+     later stage.</p><p>You can disable policy enforcement by setting 
+     <code class="literal">openidm.policy.enforcement.enabled</code> to 
+     <code class="literal">false</code> in the <code class="filename">conf/boot/boot.properties</code> 
+     file. This setting disables policy enforcement in the back-end only, and 
+     has no impact on direct policy validation calls to the Policy Service 
+     (which the user interface makes to validate input fields). So, with policy 
+     enforcement disabled, data added directly over REST is not subject to 
+     validation, but data added with the UI is still subject to validation.
+     </p><p>Disabling policy enforcement permanently in a production system is 
+     not recommended.</p></div></body></html>

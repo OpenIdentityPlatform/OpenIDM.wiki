@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>17.2. Sending Mail From a Script</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="send-mail-script"/>17.2. Sending Mail From a Script</h1></div></div></div><p>You can send email from using the resource API <span class="olink">functions</span> with
+  the <code class="literal">external/email</code> context, as in the following
+  example, where <code class="literal">params</code> is an object containing the
+  POST parameters.</p><pre class="programlisting">
+var params =  new Object();
+params._from = "openidm@example.com";
+params._to = "admin@example.com";
+params._cc = "wally@example.com,dilbert@example.com";
+params._subject = "OpenIDM recon report";
+params._type = "text/html";
+params._body = "&lt;html&gt;&lt;body&gt;&lt;p&gt;Recon report follows...&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;";
+
+openidm.action("external/email", params);</pre><div class="variablelist"><p>OpenIDM supports the following POST parameters.</p><dl class="variablelist"><dt><span class="term"><code class="literal">_from</code></span></dt><dd><p>Sender mail address</p></dd><dt><span class="term"><code class="literal">_to</code></span></dt><dd><p>Comma-separated list of recipient mail addresses</p></dd><dt><span class="term"><code class="literal">_cc</code></span></dt><dd><p>Optional comma-separated list of copy recipient mail addresses</p></dd><dt><span class="term"><code class="literal">_bcc</code></span></dt><dd><p>Optional comma-separated list of blind copy recipient mail
+     addresses</p></dd><dt><span class="term"><code class="literal">_subject</code></span></dt><dd><p>Email subject</p></dd><dt><span class="term"><code class="literal">_body</code></span></dt><dd><p>Email body text</p></dd><dt><span class="term"><code class="literal">_type</code></span></dt><dd><p>Optional MIME type. One of <code class="literal">"text/plain"</code>,
+     <code class="literal">"text/html"</code>, or <code class="literal">"text/xml"</code>.</p></dd></dl></div></div></body></html>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>F.2. Examples</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="scripting-example"/>F.2. Examples</h1></div></div></div><p>The following example (included in the <code class="filename">sync.json</code>
+            file) returns <code class="literal">true</code> if the <code class="literal">employeeType</code>
+            is equal to <code class="literal">external</code>, otherwise returns
+            <code class="literal">false</code>. This script can be useful during reconciliation to
+            establish whether the source object should be a part of the reconciliation,
+            or ignored.
+        </p><pre class="programlisting">
+"validTarget": {
+   "type" : "text/javascript",
+   "source": "target.employeeType == 'external'"
+}
+        </pre><p>The following example (included in the <code class="filename">sync.json</code>
+            file) sets the <code class="literal">__PASSWORD__</code> attribute to
+            <code class="literal">defaultpwd</code> when OpenIDM creates a target object.
+        </p><pre class="programlisting">
+"onCreate" : {
+  "type" : "text/javascript",
+  "source": "target.__PASSWORD__ = 'defaultpwd'"
+}
+        </pre><p>The following example (included in the <code class="filename">router.json</code>
+            file) shows a trigger to create Solaris home directories using a script.
+            The script is located in a file,
+            <code class="filename">/path/to/openidm/script/createUnixHomeDir.js</code>.
+        </p><pre class="programlisting">
+{
+  "filters" : [ {
+    "pattern" : "^system/solaris/account$",
+    "methods" : [ "create" ],
+    "onResponse" : {
+      "type" : "text/javascript",
+      "file" : "script/createUnixHomeDir.js"
+    }
+  } ]
+}
+        </pre></div></body></html>

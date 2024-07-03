@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2. Before You Install OpenIDM Software</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-before-you-install"/>Chapter 2. Before You Install OpenIDM Software</h1></div></div></div><p>
+  This chapter covers prerequisites for installing and running OpenIDM software.
+ </p><div class="variablelist"><p>
+   For OpenIDM ${docTargetVersion}, the following configurations are supported
+   for use in production.
+  </p><dl class="variablelist"><dt><span class="term">Repository</span></dt><dd><div class="itemizedlist"><p>
+      The following JDBC repositories are supported for use in production:
+     </p><ul class="itemizedlist"><li class="listitem"><p>
+       MySQL 5.1 or 5.5 with Connector/J 5.1.18 or later
+      </p></li><li class="listitem"><p>
+       Microsoft SQL Server 2008 Express
+      </p></li><li class="listitem"><p>
+       Oracle Database 11g Enterprise Edition
+      </p></li></ul></div><p>
+     OrientDB is provided for evaluation only.
+    </p></dd><dt><span class="term">Stand-alone installation</span></dt><dd><p>
+     You must install OpenIDM as a stand-alone service, using Apache Felix and
+     Jetty as provided. Alternate containers are not supported.
+    </p><p>
+     This OpenIDM release bundles Jetty version 7.6.2.v20120308.
+    </p></dd><dt><span class="term">Connectors</span></dt><dd><p>
+     OpenIDM ${docTargetVersion} comes packaged with these OpenICF connectors:
+    </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>CSV File</p></li><li class="listitem"><p>LDAP</p></li><li class="listitem"><p>Scripted SQL</p></li><li class="listitem"><p>XML File</p></li><li class="listitem"><p>Database Table</p></li></ul></div><p>
+     ForgeRock provides additional connectors, as listed on the <a class="link" href="http://openicf.forgerock.org/connectors/" target="_blank">OpenICF project connectors site</a>.
+    </p></dd></dl></div><p>
+  If you have a special request to support a component or combination not listed
+  here, contact ForgeRock at <a class="link" href="mailto:info@forgerock.com">info@forgerock.com</a>.
+ </p><p>
+  OpenIDM requires Java SE JDK 6 update 24 or later. When using the Oracle JDK,
+  you also need Java Cryptography Extension (JCE) <a class="link" href="http://www.oracle.com/technetwork/java/javase/downloads/index.html" target="_blank">policy files</a>.
+ </p><p>
+  On Windows systems, use Java SE JDK 7 update 6 or later, to take advantage of
+  a recent JVM fix relating to non-blocking sockets with the default Jetty
+  configuration.
+ </p><p>
+  You need 150 MB disk space and 1 GB memory for an evaluation installation. For
+  a production installation, disk space and memory requirements will depend on
+  the size of the repository, and on size of the audit and service log files
+  that OpenIDM writes.
+ </p></div></body></html>

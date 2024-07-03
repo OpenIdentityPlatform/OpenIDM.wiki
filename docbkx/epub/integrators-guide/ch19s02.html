@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>19.2. Internal Server Error During Reconciliation or Synchronization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="internal-recon-sync-errors"/>19.2. Internal Server Error During Reconciliation or Synchronization</h1></div></div></div><p>You might see an error message such as the following returned from
+  reconciliation or synchronization.</p><pre class="programlisting">
+{
+    "error": "Conflict",
+    "description": "Internal Server Error:
+        org.forgerock.openidm.sync.SynchronizationException:
+        Cowardly refusing to perform reconciliation with an
+        empty source object set: Cowardly refusing to perform
+        reconciliation with an empty source object set"
+}</pre><p>This error can be misleading. This usually means the connector is
+  not able to communicate with the target source.</p><p>Check the settings for your connector. For example, with the XML
+  connector you get this error if the filename for the source is invalid. With
+  the LDAP connector, you can get this error if your connector cannot contact
+  the target LDAP server.</p></div></body></html>

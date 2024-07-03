@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.2. Limitations</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="limitations"/>3.2. Limitations</h1></div></div></div><p>
+   OpenIDM ${docTargetVersion} has the following known limitations:
+  </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>
+     A conditional GET request, with the <code class="literal">If-None-Match</code>
+     request header, is not currently supported.
+    </p></li><li class="listitem"><p>
+     The keystore password, the truststore password and the secret key passwords
+     must all be set to the same value. If you use different passwords, OpenIDM
+     is unable to read the required keys and certificates.
+    </p></li><li class="listitem"><p>
+     Connectors generally use the global JVM settings for keystore and
+     truststore, rather than the settings that are specified in the
+     <code class="filename">boot.properties</code> file. You can work around this by
+     specifying a path to the keystore or truststore in the
+     <code class="filename">conf/system.properties</code> file. For example:
+    </p><pre class="screen"># Set the truststore
+javax.net.ssl.trustStore=/path/to/openidm/security/truststore</pre></li></ul></div></div></body></html>

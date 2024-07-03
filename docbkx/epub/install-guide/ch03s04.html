@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.4. Sample 2b - LDAP Two Way</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample2b"/>3.4. Sample 2b - LDAP Two Way</h1></div></div></div><a id="d0e1290" class="indexterm"/><p>Like sample 2, sample 2b also connects to an external LDAP
+  server.</p><p>Unlike sample 2, however, sample 2b has two mappings configured, one
+  from the LDAP server to the OpenIDM repository, and the other from the
+  OpenIDM repository to the LDAP server.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="external-ldap-config-2b"/>3.4.1. External LDAP Configuration</h2></div></div></div><p>Configure the LDAP server as for sample 2,
+   <a class="xref" href="ch03s03.html#external-ldap-config-2" title="3.3.1. LDAP Server Configuration">Section 3.3.1, “LDAP Server Configuration”</a>. The LDAP user must have write
+   access to create users from OpenIDM on the LDAP server.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample2b"/>3.4.2. Install the Sample</h2></div></div></div><p>Prepare OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>, 
+   then start OpenIDM with the configuration for sample 2b.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample2b</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample2b"/>3.4.3. Running the Sample</h2></div></div></div><p>Run reconciliation over the REST interface.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemLdapAccounts_managedUser"</pre><p>Successful reconciliation returns an "_id" object.</p><p>With the configuration of sample 2b, OpenIDM creates user objects from
+   LDAP in OpenIDM, assigning the new objects random unique IDs. To list user
+   objects by ID, run a query over the REST interface.</p><pre class="screen">
+$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+   </pre><p>The resulting JSON object should look something like this, but all on
+   one line.</p><pre class="programlisting">
+{
+    "query-time-ms": 1,
+    "result": [
+        {
+            "_id": "56f0fb7e-3837-464d-b9ec-9d3b6af665c3",
+            "_rev": "0"
+        }
+    ],
+    "conversion-time-ms": 0
+ }</pre><p>To retrieve the user, get the object by ID.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/56f0fb7e-3837-464d-b9ec-9d3b6af665c3"</pre><p>Test the second mapping by creating a user in the OpenIDM
+   repository. On UNIX:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --data '{"email":"fdoe@example.com","familyName":"Doe","userName":"fdoe",
+ "givenName":"Felicitas","displayName":"Felicitas Doe"}'
+ --request PUT
+ "http://localhost:8080/openidm/managed/user/fdoe"</pre><p>On Windows:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request PUT
+ --data "{\"email\":\"fdoe@example.com\",\"familyName\":\"Doe\", \"userName\":\"fdoe\",
+ \"givenName\":\"Felicitas\",\"displayName\":\"Felicitas Doe\"}" 
+ "http://localhost:8080/openidm/managed/user/fdoe"</pre><p>Run reconciliation again to create the new user in the LDAP directory.
+   </p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemLdapAccounts_managedUser"</pre><p>Test that the reconciliation has been successful by locating the new 
+   user in the LDAP directory.</p><pre class="screen">$ /path/to/OpenDJ/bin/ldapsearch
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --hostname localhost
+ --port 1389
+ --baseDN "dc=example,dc=com"
+ "uid=fdoe"
+dn: uid=fdoe,ou=People,dc=example,dc=com
+mail: fdoe@example.com
+givenName: Felicitas
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+uid: fdoe
+cn: Felicitas Doe
+sn: Doe
+   </pre></div></div></body></html>

@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      
+      <title>3.3. Known Issues -  - OpenIDM Release Notes</title>
+      <meta name="generator" content="DocBook XSL Stylesheets V1.79.1" />
+      <link rel="home" href="index.html" title="OpenIDM Release Notes" />
+      <link rel="up" href="chap-issues.html" title="Chapter 3. OpenIDM Fixes, Limitations, &amp; Known Issues" />
+      <link rel="prev" href="limitations.html" title="3.2. Limitations" />
+      <link rel="next" href="chap-compatibility.html" title="Chapter 4. OpenIDM Compatibility" />
+      <link rel="copyright" href="legalnotice.html" title="Legal Notice" />
+      <meta xmlns="" name="Section-title" content="3.3. Known Issues" /><script xmlns="" type="text/javascript">
+   //The id for tree cookie
+   var treeCookieId = "treeview-927";
+   var language = "en";
+   var w = new Object();
+   //Localization
+   txt_filesfound = 'Results';
+   txt_enter_at_least_1_char = "You must enter at least one character.";
+   txt_browser_not_supported = "JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.";
+   txt_please_wait = "Please wait. Search in progress...";
+   txt_results_for = "Results for: ";
+  </script><link xmlns="" rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/css/positioning.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/theme-redmond/jquery-ui-1.8.2.custom.css" />
+      <link xmlns="" rel="stylesheet" type="text/css" href="common/jquery/treeview/jquery.treeview.css" /><style xmlns="" type="text/css">
+
+   #noscript{
+   font-weight:bold;
+   background-color: #55AA55;
+   font-weight: bold;
+   height: 25spx;
+   z-index: 3000;
+   top:0px;
+   width:100%;
+   position: relative;
+   border-bottom: solid 5px black;
+   text-align:center;
+   color: white;
+   }
+
+   input {
+   margin-bottom: 5px;
+   margin-top: 2px;
+   }
+   .folder {
+   display: block;
+   height: 22px;
+   padding-left: 20px;
+   background: transparent url(common/jquery/treeview/images/folder.gif) 0 0px no-repeat;
+   }
+   span.contentsTab {
+   padding-left: 20px;
+   background: url(common/images/toc-icon.png) no-repeat 0 center;
+   }
+   span.searchTab {
+   padding-left: 20px;
+   background: url(common/images/search-icon.png) no-repeat 0 center;
+   }
+
+   /* Overide jquery treeview's defaults for ul. */
+   .treeview ul {
+   background-color: transparent;
+   margin-top: 4px;
+   }
+   #webhelp-currentid {
+   background-color: #D8D8D8 !important;
+   }
+   .treeview .hover { color: black; }
+   .filetree li span a { text-decoration: none; font-size: 12px; color: #517291; }
+
+   /* Override jquery-ui's default css customizations. These are supposed to take precedence over those.*/
+   .ui-widget-content {
+   border: 0px;
+   background: none;
+   color: none;
+   }
+   .ui-widget-header {
+   color: #e9e8e9;
+   border-left: 1px solid #e5e5e5;
+   border-right: 1px solid #e5e5e5;
+   border-bottom: 1px solid #bbc4c5;
+   border-top: 4px solid #e5e5e5;
+   border: medium none;
+   background: #F4F4F4; /* old browsers */
+   background: -moz-linear-gradient(top, #F4F4F4 0%, #E6E4E5 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#F4F4F4), color-stop(100%,#E6E4E5)); /* webkit */
+   font-weight: none;
+   }
+   .ui-widget-header a { color: none; }
+   .ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+   border: none; background: none; font-weight: none; color: none; }
+   .ui-state-default a, .ui-state-default a:link, .ui-state-default a:visited { color: black; text-decoration: none; }
+   .ui-state-hover, .ui-widget-content .ui-state-hover, .ui-widget-header .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus, .ui-widget-header .ui-state-focus { border: none; background: none; font-weight: none; color: none; }
+
+   .ui-state-active, .ui-widget-content .ui-state-active, .ui-widget-header .ui-state-active { border: none; background: none; font-weight: none; color: none; }
+   .ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited {
+   color: black; text-decoration: none;
+   background: #C6C6C6; /* old browsers */
+   background: -moz-linear-gradient(top, #C6C6C6 0%, #D8D8D8 100%); /* firefox */
+   background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#C6C6C6), color-stop(100%,#D8D8D8)); /* webkit */
+   -webkit-border-radius:15px; -moz-border-radius:10px;
+   border: 1px solid #f1f1f1;
+   }
+   .ui-corner-all { border-radius: 0 0 0 0; }
+
+   .ui-tabs { padding: .2em;}
+   .ui-tabs .ui-tabs-nav li { top: 0px; margin: -2px 0 1px; text-transform: uppercase; font-size: 10.5px;}
+   .ui-tabs .ui-tabs-nav li a { padding: .25em 2em .25em 1em; margin: .5em; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+   /**
+   *	Basic Layout Theme
+   *
+   *	This theme uses the default layout class-names for all classes
+   *	Add any 'custom class-names', from options: paneClass, resizerClass, togglerClass
+   */
+
+   .ui-layout-pane { /* all 'panes' */
+   background: transparent;
+   border: 1px solid #BBB;
+   padding: 05x;
+   overflow: auto;
+   }
+
+   .ui-layout-resizer { /* all 'resizer-bars' */
+   background: #DDD;
+   top:100px
+   }
+
+   .ui-layout-toggler { /* all 'toggler-buttons' */
+   background: #AAA;
+   }
+
+  </style>
+      <!--[if IE]>
+	<link rel="stylesheet" type="text/css" href="../common/css/ie.css"/>
+	<![endif]--><script xmlns="" type="text/javascript" src="common/browserDetect.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery-1.7.2.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.ui.all.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/jquery.cookie.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/treeview/jquery.treeview.min.js">
+         <!----></script><script xmlns="" type="text/javascript" src="common/jquery/layout/jquery.layout.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/l10n.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/htmlFileInfoList.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/nwSearchFnt.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/stemmers/en_stemmer.js">
+         <!--//make this scalable to other languages as well.--></script><script xmlns="" type="text/javascript" src="search/index-1.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-2.js">
+         <!----></script><script xmlns="" type="text/javascript" src="search/index-3.js">
+         <!----></script></head>
+   <body>
+      <noscript>
+         <div id="noscript">JavaScript is disabled on your browser. Please enable JavaScript to enjoy all the features of this site.</div>
+      </noscript>
+      <div id="header"><a href="index.html"><img style="margin-right: 2px; height: 59px; padding-right: 25px; padding-top: 8px" align="right" src="common/images/logo.png" alt=" Documentation" /></a><h1>OpenIDM Release Notes<br />Chapter 3. OpenIDM Fixes, Limitations, &amp; Known Issues
+         </h1>
+         <div id="navheader">
+            <!---->
+            <table class="navLinks">
+               <tr>
+                  <td><a id="showHideButton" href="#" onclick="myLayout.toggle('west')" class="pointLeft" tabindex="5" title="Hide TOC tree">Sidebar
+                                                    </a></td>
+                  <td><a accesskey="p" class="navLinkPrevious" tabindex="5" href="limitations.html">Prev</a>
+                                                             |
+                                                             <a accesskey="u" class="navLinkUp" tabindex="5" href="chap-issues.html">Up</a>
+                                                         |
+                                                         <a accesskey="n" class="navLinkNext" tabindex="5" href="chap-compatibility.html">Next</a></td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div id="content">
+         <!---->
+         <div class="section">
+            <div class="titlepage">
+               <div>
+                  <div>
+                     <h2 class="title" style="clear: both"><a id="known-issues"></a>3.3. Known Issues
+                     </h2>
+                  </div>
+               </div>
+            </div>
+            <p>
+                  OpenIDM ${docTargetVersion} has the following known issues.
+                 
+            </p>
+            <div class="itemizedlist">
+               <ul class="itemizedlist" style="list-style-type: disc; ">
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-2595" target="_blank">OPENIDM-2595</a>: OpenIDM failed to start-up during installation
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-2312" target="_blank">OPENIDM-2312</a>: SmartEvent framework maintains a unbounded event name cache which consumes the entire heap
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-2184" target="_blank">OPENIDM-2184</a>: NPE thrown from within ObjectMapping$SyncOperation.isValidSource() during reconciliation.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-2078" target="_blank">OPENIDM-2078</a>: PermGen leak in "source" scripts
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-2034" target="_blank">OPENIDM-2034</a>: Support arbitrary [commons] auth modules via className
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1946" target="_blank">OPENIDM-1946</a>: Working location flag (-w) not working as documented
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1912" target="_blank">OPENIDM-1912</a>: Exception from OpenIDMResolverFactory if used in a parallel execution workflow task
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1878" target="_blank">OPENIDM-1878</a>: DELETE situation-actions on managed objects in bidirectional mappings result in incorrect LINK_ONLY
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1860" target="_blank">OPENIDM-1860</a>: Null pointer exception when setting target attribute during onUnlink
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1823" target="_blank">OPENIDM-1823</a>: getScriptBindings function of ServiceScript (ScriptRegistryImpl.java) slows down extremely when accessed paralell from multiple
+                        threads
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1770" target="_blank">OPENIDM-1770</a>: CLI tool needs the ability to authenticate as a user other than openidm-admin w/default password
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1664" target="_blank">OPENIDM-1664</a>: Memory usage of AD connector continue to increase.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1637" target="_blank">OPENIDM-1637</a>: Problem in UI when the username contains a space char.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1632" target="_blank">OPENIDM-1632</a>: create-openidm-logrotate.sh is not properly defined
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1619" target="_blank">OPENIDM-1619</a>: OperationOptions specified within the provisioner configuration are not passed to connectors by OpenIDM
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1600" target="_blank">OPENIDM-1600</a>: Cluster with Oracle DB backend
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1574" target="_blank">OPENIDM-1574</a>: AD sync service might crash after applying latest Windows updates
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1564" target="_blank">OPENIDM-1564</a>: __NAME__ attribute incorrectly required as part of object definition for a create action
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1562" target="_blank">OPENIDM-1562</a>: Route to endpoint service not found if there is a resourcename after the name of the endpoint
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1560" target="_blank">OPENIDM-1560</a>: when starting OpenIDM with -p option logging.properties file is not taken in project location
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1535" target="_blank">OPENIDM-1535</a>: incomplete handleQuery implementation in ScriptedRequestHandler
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1530" target="_blank">OPENIDM-1530</a>: OpenIDM self-signed certificates in keystore and truststore does not match
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1513" target="_blank">OPENIDM-1513</a>: Inconsistency in script context: request object has different representations
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1511" target="_blank">OPENIDM-1511</a>: Policy.java overwrites the action parameter of async recon
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1509" target="_blank">OPENIDM-1509</a>: false 'validSource' entries still being evaluated, and returned correlation records are unexpectedly DELETEd
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1507" target="_blank">OPENIDM-1507</a>: Logging level change to FINE causes NullPointerException in OrientDBRepoService
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1504" target="_blank">OPENIDM-1504</a>: OpenICFProvisionerService handle method performs logger.isDebugEnabled() checks but logs at the error level
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1503" target="_blank">OPENIDM-1503</a>: InvalidCredentialException thrown from OpenICFProvisionerService uses 500 HTTP error code
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1501" target="_blank">OPENIDM-1501</a>: sync?_action=performAction with an action=DELETE results in a delete on the source rather than the target
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1489" target="_blank">OPENIDM-1489</a>: Command line needs to allow supplying user/pwd
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1483" target="_blank">OPENIDM-1483</a>: Pool size settings not effective for OrientDB repo
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1445" target="_blank">OPENIDM-1445</a>: Provisioner service does not decrypt encrypted attributes before passing them to OpenICF framework
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1444" target="_blank">OPENIDM-1444</a>: json schema package needs to specify export version and import version ranges
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1430" target="_blank">OPENIDM-1430</a>: OpenIDM needs a restart after importing a new cert via REST API
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1417" target="_blank">OPENIDM-1417</a>: Throwing 401 exception in augment security context javascript ends up being a 500 in the response
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1413" target="_blank">OPENIDM-1413</a>: In async recon starter script (workflow.js) the query of the already running instances is executed before all it's parameters
+                        are set
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1412" target="_blank">OPENIDM-1412</a>: Missing 'not undefined' check for sourceId and targetId in async recon workflow starter script (workflow.js) 
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1411" target="_blank">OPENIDM-1411</a>: Add not null check to async recon starter script (workflow.js) for sourceId query parameter, fill businessKey field of the
+                        workflow when starting a new workflow
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1390" target="_blank">OPENIDM-1390</a>: Unable to parse boolean configuration values from custom OpenICF provisioner
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1380" target="_blank">OPENIDM-1380</a>: opendj-accountchange-handler schema does not load schema provided after install
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1379" target="_blank">OPENIDM-1379</a>: ADD operation failed for OpenDJ account notification handler
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1361" target="_blank">OPENIDM-1361</a>: Exception from UI when a workflow started by scheduler has a user task in it
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1358" target="_blank">OPENIDM-1358</a>: Connector test of LDAP fails
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1338" target="_blank">OPENIDM-1338</a>: Validation for create without objectId is always true
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1329" target="_blank">OPENIDM-1329</a>: OrientDB as repo does not initialize if there is no network connection
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1293" target="_blank">OPENIDM-1293</a>: OpenIDMELResolver should use component.name to bind JavaDelegate implementations instead of component.id
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1269" target="_blank">OPENIDM-1269</a>: some issues with Case Sensitivity options for Sync
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1267" target="_blank">OPENIDM-1267</a>: Add Enum and DateFormType specific data to the taskdefinitions returned by Activiti
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1265" target="_blank">OPENIDM-1265</a>: liveSync process should never get stuck because of exceptions with the synchronizationListener.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1245" target="_blank">OPENIDM-1245</a>: Align openidm and activiti contract on scripting(openidm.action() and openidm.patch() failed in a workflow on managed object.)
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1219" target="_blank">OPENIDM-1219</a>: DB/Config bootstrapping should use IdentityServer support for getting properties, including boot prop
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1218" target="_blank">OPENIDM-1218</a>: Audit filter on eventTypes for recon.csv does not work properly
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1210" target="_blank">OPENIDM-1210</a>: Directly-assigned workflow tasks disappear when "Requeue" button is hit
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1190" target="_blank">OPENIDM-1190</a>: Disable Quartz update check by default
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1186" target="_blank">OPENIDM-1186</a>: PATCH with POST using MVCC are successful even if revision wrong
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1184" target="_blank">OPENIDM-1184</a>: sample/sample3 and sample/provisioner use hardcoded path in provisioner configuration.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1175" target="_blank">OPENIDM-1175</a>: IE9 and below aggressively cache AJAX requests, causing the UI to behave strangely
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1174" target="_blank">OPENIDM-1174</a>: Some UI Features are Indistinguishable From Plaintext
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1165" target="_blank">OPENIDM-1165</a>: EXCEPTION action when doing liveSync stops the synctoken processing
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1162" target="_blank">OPENIDM-1162</a>: With OrientDB, for a MISSING/CREATE situation/action, reconciliation creates a new link instead of using an existing link
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1142" target="_blank">OPENIDM-1142</a>: Harmless error message may appear when starting OpenIDM
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1141" target="_blank">OPENIDM-1141</a>: OrientDB config bootstrap repository does not use .json config file, only properties
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1133" target="_blank">OPENIDM-1133</a>: Certain sample files contain unnecessary, unused entries
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1129" target="_blank">OPENIDM-1129</a>: OpenIDM freezes when the connection to the repository is interrupted
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1117" target="_blank">OPENIDM-1117</a>: Malformed content-type request header produces 500 error
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1115" target="_blank">OPENIDM-1115</a>: When an LDAP user is created through the REST API, the _id that is returned is not normalized
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1098" target="_blank">OPENIDM-1098</a>: onDelete script generates exception
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1096" target="_blank">OPENIDM-1096</a>: A PUT command on a configuration object may return an incorrect value
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1094" target="_blank">OPENIDM-1094</a>: Starting a second OpenIDM instance with a conflicting port causes the instance to freeze
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1093" target="_blank">OPENIDM-1093</a>: A user's accountStatus (active or inactive) has no effect on the UI or the REST API
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1074" target="_blank">OPENIDM-1074</a>: disabling automatic polling for changes of config file not possible on new install
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1021" target="_blank">OPENIDM-1021</a>: Wrong starting arguments during start could throw an error or warning.
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-964" target="_blank">OPENIDM-964</a>: An incorrect password in boot.properties causes OpenIDM to hang on startup
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-848" target="_blank">OPENIDM-848</a>: Conflicting behavior might be observed between the default fields set by the onCreate script and policy enforcement
+                     </p>
+                  </li>
+                  <li class="listitem">
+                     <p><a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-470" target="_blank">OPENIDM-470</a>: OpenIDM cannot rename objects - if the identifier of the object changes, the associated link breaks
+                     </p>
+                  </li>
+               </ul>
+            </div>
+         </div><script type="text/javascript" src="common/main.js">
+            <!----></script><script type="text/javascript" src="common/splitterInit.js">
+            <!----></script></div>
+      <div id="sidebar">
+         <div id="leftnavigation" style="padding-top:3px;">
+            <div id="tabs">
+               <ul>
+                  <li><a href="#treeDiv" style="outline:0;" tabindex="1"><span class="contentsTab">Contents</span></a></li>
+                  <li><a href="#searchDiv" style="outline:0;" tabindex="1" onclick="doSearch()"><span class="searchTab">Search</span></a></li>
+               </ul>
+               <div id="treeDiv"><img src="common/images/loading.gif" alt="loading table of contents..." id="tocLoading" style="display:block;" /><div id="ulTreeDiv" style="display:none">
+                     <ul id="tree" class="filetree">
+                        <li><span class="file"><a href="chap-whats-new.html" tabindex="1">1. What's New in OpenIDM ${docTargetVersion}</a></span><ul>
+                              <li><span class="file"><a href="product-enhancements.html" tabindex="1">1.1. New Features</a></span></li>
+                              <li><span class="file"><a href="openidm-docs.html" tabindex="1">1.2. OpenIDM Documentation</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-before-you-install.html" tabindex="1">2. Before You Install OpenIDM Software</a></span></li>
+                        <li><span class="file"><a href="chap-issues.html" tabindex="1">3. OpenIDM Fixes, Limitations, &amp; Known Issues</a></span><ul>
+                              <li><span class="file"><a href="fixes.html" tabindex="1">3.1. Fixes and Improvements</a></span></li>
+                              <li><span class="file"><a href="limitations.html" tabindex="1">3.2. Limitations</a></span></li>
+                              <li id="webhelp-currentid"><span class="file"><a href="known-issues.html" tabindex="1">3.3. Known Issues</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-compatibility.html" tabindex="1">4. OpenIDM Compatibility</a></span><ul>
+                              <li><span class="file"><a href="major-changes.html" tabindex="1">4.1. Major Changes to Existing Functionality</a></span></li>
+                              <li><span class="file"><a href="minor-changes.html" tabindex="1">4.2. Minor Changes to Existing Functionality</a></span></li>
+                              <li><span class="file"><a href="deprecation.html" tabindex="1">4.3. Deprecated Functionality</a></span></li>
+                              <li><span class="file"><a href="removed-functionality.html" tabindex="1">4.4. Removed Functionality</a></span></li>
+                           </ul>
+                        </li>
+                        <li><span class="file"><a href="chap-feedback.html" tabindex="1">5. How to Report Problems &amp; Provide Feedback</a></span></li>
+                        <li><span class="file"><a href="chap-support.html" tabindex="1">6. Support</a></span></li>
+                     </ul>
+                  </div>
+               </div>
+               <div id="searchDiv">
+                  <div id="search">
+                     <form onsubmit="Verifie(searchForm);return false" name="searchForm" class="searchForm">
+                        <div><input id="textToSearch" name="textToSearch" type="search" placeholder="Search" class="searchText" tabindex="1" /> &nbsp; <input onclick="Verifie(searchForm)" type="button" class="searchButton" value="Go" id="doSearch" tabindex="1" /></div>
+                     </form>
+                  </div>
+                  <div id="searchResults">
+                     <center></center>
+                  </div>
+                  <p class="searchHighlight"><a href="#" onclick="toggleHighlight()">Search Highlighter (On/Off)</a></p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

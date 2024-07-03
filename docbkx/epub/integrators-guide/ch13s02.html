@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.2. Authentication</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-authentication"/>13.2. Authentication</h1></div></div></div><p>OpenIDM does not allow access to the REST interface unless you
+  authenticate. If a project requires anonymous access, to allow users to
+  self-register for example, then allow access by user
+  <code class="literal">anonymous</code>, password <code class="literal">anonymous</code>, as
+  described in <a class="xref" href="ch13.html#internal-users" title="13.1.1. Internal Users">Section 13.1.1, “Internal Users”</a>. In production, only
+  applications are expected to access the REST interface.</p><div class="variablelist"><p>OpenIDM supports an improved authentication mechanism on the REST 
+   interface. Unlike basic authentication or form-based authentication, the 
+   OpenIDM authentication mechanism is compatible with the AJAX framework.
+   </p><dl class="variablelist"><dt><span class="term">OpenIDM authentication with standard header fields</span></dt><dd><pre class="screen">$ curl --user userName:password</pre><p>This authentication is compatible with standard basic authentication, 
+     except that it will not prompt for credentials if they are missing in the 
+     request.</p></dd><dt><span class="term">OpenIDM  authentication with OpenIDM header fields</span></dt><dd><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"</pre></dd></dl></div><p>For more information about the OpenIDM authentication mechanism, see <span class="olink">
+  <em class="citetitle">Use Message Level Security</em></span>.</p><p>You can change the attributes that OpenIDM uses to store user login 
+  and password values. The attribute names are shown in a database query
+  that is defined in 
+  <code class="filename">openidm/conf/repo.<em class="replaceable"><code>repo-type</code></em>.json</code>.
+  </p><div class="variablelist"><p>Two queries are defined by default.</p><dl class="variablelist"><dt><span class="term"><code class="literal">credential-internaluser-query</code></span></dt><dd><p>Uses the <code class="literal">_openidm_id</code> attribute for login</p></dd><dt><span class="term"><code class="literal">credential-query</code></span></dt><dd><p>Uses the <code class="literal">userName</code> attribute for login</p></dd></dl></div><p>The <code class="filename">openidm/conf/authentication.json</code> file defines
+  the currently active query as the value of the <code class="literal">queryId</code>
+  property. In the following example, <code class="literal">credential-query</code> is
+  active.</p><pre class="programlisting">
+{
+    "queryId" : "credential-query",
+    "queryOnResource" : "managed/user",
+    "defaultUserRoles" : [ ]
+}</pre><p>You can explicitly define the properties that constitute passwords or 
+ roles by setting the <code class="literal">propertyMapping</code> object in the 
+ <code class="filename">conf/authentication.json</code> file. By default, the property 
+ mapping is configured as follows:</p><pre class="programlisting">
+ ...
+    "propertyMapping" : {
+        "userId" : "_id",
+        "userCredential" : "password",
+        "userRoles" : "roles"
+    },
+ ... 
+ </pre></div></body></html>

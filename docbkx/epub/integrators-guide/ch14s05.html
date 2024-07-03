@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.5. Replace Default Security Settings</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="security-replace-defaults"/>14.5. Replace Default Security Settings</h1></div></div></div><a id="d0e10122" class="indexterm"/><p>The default security settings are adequate for evaluation purposes. For 
+  production, change the default encryption key, and then replace the default user 
+  password.</p><div class="procedure"><a id="security-change-encryption-keys"/><p class="title"><strong>Procedure 14.1. To Change Default Encryption Keys</strong></p><a id="d0e10130" class="indexterm"/><a id="d0e10133" class="indexterm"/><p>By default, OpenIDM uses an symmetric encryption key with alias
+   <code class="literal">openidm-sym-default</code>. Change this default key before
+   deploying OpenIDM in production.</p><ol class="procedure"><li class="step"><p>Add the new key to the key store.</p><pre class="screen">$ cd /path/to/openidm/
+$ keytool
+ -genseckey
+ -alias new-sym-key
+ -keyalg AES
+ -keysize 128
+ -keystore security/keystore.jceks
+ -storetype JCEKS
+Enter keystore password:
+Enter key password for &lt;new-sym-key&gt;
+  (RETURN if same as keystore password):
+Re-enter new password:
+$ </pre><p>Also see
+    <code class="filename">openidm/samples/security/keystore_readme.txt</code>.</p></li><li class="step"><p>Change the alias used in
+    <code class="filename">openidm/conf/boot/boot.properties</code>.</p></li></ol></div><div class="procedure"><a id="security-replace-default-user-password"/><p class="title"><strong>Procedure 14.2. To Replace the Default User &amp; Password</strong></p><p>After changing the default encryption key, change at least the default
+   user password.</p><ol class="procedure"><li class="step"><p>Use the <span class="command"><strong>encrypt</strong></span> command to obtain the encrypted 
+    version of the new password.</p><pre class="screen">$ cd /path/to/openidm/
+$ cli.sh encrypt newpwd
+...
+-----BEGIN ENCRYPTED VALUE-----
+{
+  "$crypto" : {
+    "value" : {
+      "iv" : "TCoC/YrmiRmINw6jCPB5LQ==",
+      "data" : "nCFvBIApIQ7C6k+UPzosaA==",
+      "cipher" : "AES/CBC/PKCS5Padding",
+      "key" : "openidm-sym-default"
+    },
+    "type" : "x-simple-encryption"
+  }
+}
+------END ENCRYPTED VALUE------</pre></li><li class="step"><p>Replace the user object in the
+    <code class="filename">openidm/db/scripts/mysql/openidm.sql</code> script before
+    setting up MySQL as a repository for OpenIDM.</p><p>Alternatively, replace the user in the internal user table.</p></li></ol></div></div></body></html>

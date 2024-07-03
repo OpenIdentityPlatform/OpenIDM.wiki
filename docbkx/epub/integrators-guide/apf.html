@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Appendix F. Scripting Reference</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="appendix"><div class="titlepage"><div><div><h1 class="title"><a id="appendix-scripting"/>Appendix F. Scripting Reference</h1></div></div></div><a id="d0e15197" class="indexterm"/><p>Scripting allows you to customize various aspects of OpenIDM
+        functionality, for example, by providing custom logic between source
+        and target mappings, defining correlation rules, filters, and triggers,
+        and so on.
+    </p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="scripting-configuration"/>F.1. Scripting Configuration</h1></div></div></div><p>You define scripts using script objects, which can either include the
+            code directly in the configuration, or call an external file that contains
+            the script.
+        </p><p>
+            Custom scripts should be placed in the <code class="literal">script/</code> folder
+            for your project, for example <code class="literal">path/to/openidm/script/</code>.
+            Do not modify or remove the script files located in
+            <code class="literal">path/to/openidm/bin/defaults/script/</code>. This folder
+            contains the default scripts that are required to run specific services.
+            Scripts in this folder are not guaranteed to remain constant between
+            product releases.
+        </p><pre class="programlisting">
+{
+  "type" : "text/javascript",
+  "source": <em class="replaceable"><code>string</code></em>
+}
+        </pre><p>or</p><pre class="programlisting">
+{
+  "type" : "text/javascript",
+  "file" : <em class="replaceable"><code>file location</code></em>
+}
+        </pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">type</span></dt><dd><p>string, required</p><p>Specifies the type of script to be executed. Currently, OpenIDM
+                        supports only<code class="literal">"text/javascript"</code>.
+                    </p></dd><dt><span class="term">source</span></dt><dd><p>string, required if file is not specified</p><p>Specifies the source code of the script to be executed.</p></dd><dt><span class="term">file</span></dt><dd><p>string, required if source is not specified</p><p>Specifies the file containing the source code of the script to
+                        execute.
+                    </p></dd></dl></div></div></div></body></html>

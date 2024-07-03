@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.11. Advanced Data Flow Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="advanced-dataflow"/>10.11. Advanced Data Flow Configuration</h1></div></div></div><a id="d0e7811" class="indexterm"/><p><a class="xref" href="ch10s05.html" title="10.5. Basic Data Flow Configuration">Section 10.5, “Basic Data Flow Configuration”</a> shows how to trigger scripts when objects
+  are created and updated. Other situations require you to trigger scripts
+  in response to other synchronization actions. For example, you might not
+  want OpenIDM to delete a managed user directly when an external account is
+  deleted, but instead unlink the objects and deactivate the user in another
+  resource. (Alternatively, you might delete the object in OpenIDM but
+  nevertheless execute a script.) The following example shows a more advanced
+  mapping configuration.</p><pre class="programlisting">
+{
+    "mappings": [
+        {
+            "name": "systemLdapAccount_managedUser",
+            "source": "system/ldap/account",
+            "target": "managed/user",
+            "validSource": {
+                "type": "text/javascript",
+                "file": "script/isValid.js"
+            },
+            "correlationQuery": {
+                "type": "text/javascript",
+                "file": "script/ldapCorrelationQuery.js"
+            },
+            "properties": [
+                {
+                    "source": "uid",
+                    "transform": {
+                        "type": "text/javascript",
+                        "source": "source.toLowerCase()"
+                    },
+                    "target": "userName"
+                },
+                {
+                    "source": "",
+                    "transform": {
+                        "type": "text/javascript",
+                        "source": "if (source.myGivenName)
+                            {source.myGivenName;} else {source.givenName;}"
+                    },
+                    "target": "givenName"
+                },
+                {
+                    "source": "",
+                    "transform": {
+                        "type": "text/javascript",
+                        "source": "if (source.mySn)
+                            {source.mySn;} else {source.sn;}"
+                    },
+                    "target": "familyName"
+                },
+                {
+                    "source": "cn",
+                    "target": "fullname"
+                },
+                {
+                    "comment": "Multi-valued in LDAP, single-valued in AD.
+                        Retrieve first non-empty value.",
+                    "source": "title",
+                    "transform": {
+                        "type": "text/javascript",
+                        "file": "script/getFirstNonEmpty.js"
+                    },
+                    "target": "title"
+                },
+                {
+                    "condition": {
+                        "type": "text/javascript",
+                        "source": "var clearObj = openidm.decrypt(object);
+                            ((clearObj.password != null) &amp;&amp;
+                            (clearObj.ldapPassword != clearObj.password))"
+                    },
+                    "transform": {
+                        "type": "text/javascript",
+                        "source": "source.password"
+                    },
+                    "target": "__PASSWORD__"
+                }
+            ],
+            "onCreate": {
+                "type": "text/javascript",
+                "source": "target.ldapPassword = null;
+                    target.adPassword = null;
+                    target.password = null;
+                    target.ldapStatus = 'New Account'"
+            },
+            "onUpdate": {
+                "type": "text/javascript",
+                "source": "target.ldapStatus = 'OLD'"
+            },
+            "onUnlink": {
+                "type": "text/javascript",
+                "file": "script/triggerAdDisable.js"
+            },
+            "policies": [
+                {
+                    "situation": "CONFIRMED",
+                    "action": "UPDATE"
+                },
+                {
+                    "situation": "FOUND",
+                    "action": "UPDATE"
+                },
+                {
+                    "situation": "ABSENT",
+                    "action": "CREATE"
+                },
+                {
+                    "situation": "AMBIGUOUS",
+                    "action": "EXCEPTION"
+                },
+                {
+                    "situation": "MISSING",
+                    "action": "EXCEPTION"
+                },
+                {
+                    "situation": "UNQUALIFIED",
+                    "action": "UNLINK"
+                },
+                {
+                    "situation": "UNASSIGNED",
+                    "action": "EXCEPTION"
+                }
+            ]
+        }
+    ]
+}</pre><div class="variablelist"><p>The following list shows all the properties that you can use as hooks
+   in mapping configurations to call scripts.</p><dl class="variablelist"><dt><span class="term">Triggered by Situation</span></dt><dd><p>onCreate, onUpdate, onDelete, onLink, onUnlink</p></dd><dt><span class="term">Object Filter</span></dt><dd><p>vaildSource, validTarget</p></dd><dt><span class="term">Correlating Objects</span></dt><dd><p>correlationQuery</p></dd><dt><span class="term">Triggered on Reconciliation</span></dt><dd><p>result</p></dd><dt><span class="term">Scripts Inside Properties</span></dt><dd><p>condition, transform</p></dd></dl></div><p>Your scripts can get data from any connected system at any time by
+  using the <code class="literal">openidm.read(id)</code> function, where
+  <code class="literal">id</code> is the identifier of the object to read.</p><p>The following example reads a managed user object from the
+  repository.</p><pre class="programlisting">
+repoUser = openidm.read("managed/user/ddoe);</pre><p>The following example reads an account from an external LDAP
+  resource.</p><pre class="programlisting">
+externalAccount = openidm.read("system/ldap/account/uid=ddoe,ou=People,dc=example,dc=com");</pre><p>Note that the query targets a DN rather than a UID, as it did in the
+  previous example. The attribute that is used for the <code class="literal">_id</code>
+  is defined in the connector configuration file and, in this example, is set
+  to <code class="literal">"uidAttribute" : "dn"</code>. Although it is possible to use
+  a DN (or any unique attribute) for the <code class="literal">_id</code>, as a best
+  practice, you should use an attribute that is both unique and immutable.
+  </p></div></body></html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>7.2. Extending the Policy Service</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="extending-policies"/>7.2. Extending the Policy Service</h1></div></div></div><p>You can extend the policy service by adding your own scripted 
+    policies in <code class="filename">openidm/script</code> and referencing them in 
+    the policy configuration file (<code class="filename">conf/policy.json</code>). 
+    Avoid manipulating the default policy script file (in 
+    <code class="literal">bin/defaults/script</code>) as doing so might result in 
+    interoperability issues in a future release. To reference additional 
+    policy scripts, set the <code class="literal">"additionalFiles"</code> property in 
+    <code class="filename">conf/policy.json</code>.</p><p>The following example creates a custom policy that rejects 
+    properties with null values. The policy is defined in a script named 
+    <code class="literal">mypolicy.js</code>.</p><pre class="programlisting">
+var policy = {   "policyId" : "notNull",
+       "policyExec" : "notNull",  
+       "policyRequirements" : ["NOT_NULL"]
+}
+
+addPolicy(policy);
+
+function notNull(fullObject, value, params, property) {
+   if (value == null) {
+       return [ {"policyRequirement": "NOT_NULL"}];
+   }
+   return [];
+} 
+    </pre><p>The policy is referenced in the policy configuration file as follows:
+    </p><pre class="programlisting">
+{
+    "type" : "text/javascript",
+    "file" : "bin/defaults/script/policy.js",
+    "additionalFiles" : ["script/mypolicy.js"],
+    "resources" : [
+        {
+...
+    </pre><p>You can also configure policies for managed object properties as 
+    part of the property definition in the <code class="filename">conf/managed.json</code> 
+    file. For example, the following extract of a managed.json file shows a 
+    policy configuration for the <code class="literal">password</code> property.</p><pre class="programlisting">
+...
+"properties" : [
+    {
+        "name" : "password",
+        "encryption" : {
+            "key" : "openidm-sym-default"
+        },
+        "scope" : "private"
+        "policies" : [
+            {
+                "policyId" : "required"
+            },
+            {
+                "policyId" : "not-empty"
+            },
+            {
+                "policyId" : "at-least-X-capitals",
+                "params" : {
+                "numCaps" : 1
+                }
+            }
+        ]
+    },
+...
+    </pre></div></body></html>

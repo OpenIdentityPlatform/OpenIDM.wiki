@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.2. Accessing Data Objects by Using the REST API</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="data-rest"/>6.2. Accessing Data Objects by Using the REST API</h1></div></div></div><p>OpenIDM provides RESTful access to data objects via a REST API.
+            To access objects over REST, you can use a browser-based REST client,
+            such as the <a class="link" href="https://chrome.google.com/webstore/detail/simple-rest-client/fhjcajmcbmldlhcimfajhfbgofnpcjmb">
+            Simple REST Client</a> for Chrome, or <a class="link" href="https://addons.mozilla.org/en-US/firefox/addon/restclient/">
+            RESTClient</a> for Firefox. Alternatively you can use the
+            <a class="link" href="http://curl.haxx.se/" target="_blank"><span class="command"><strong>curl</strong></span></a> command-line utility.
+        </p><p>For a comprehensive overview of the REST API, see the
+        <span class="olink">
+            <em class="citetitle">REST API Reference</em></span> appendix.</p><p>To obtain a managed object through the REST API, depending on your
+            security settings and authentication configuration, perform an HTTP GET
+            on the corresponding URL, for example
+            <code class="literal">https://localhost:8443/openidm/managed/organization/mysampleorg</code>.</p><p>By default, the HTTP GET returns a JSON representation of the object.</p></div></body></html>

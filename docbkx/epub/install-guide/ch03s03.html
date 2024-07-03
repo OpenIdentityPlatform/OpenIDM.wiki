@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.3. Sample 2 - LDAP One Way</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample2"/>3.3. Sample 2 - LDAP One Way</h1></div></div></div><a id="d0e1153" class="indexterm"/><p>Sample 2 resembles the first sample, but in sample 2 OpenIDM is 
+  connected to a local LDAP server. The sample has been tested with 
+  <a class="link" href="http://www.forgerock.org/opendj.html" target="_blank">OpenDJ
+  </a>, but it should work with any LDAPv3 compliant server.</p><p>Sample 2 demonstrates how OpenIDM can pick up new or changed objects
+  from an external resource. The sample contains only one mapping, from the
+  external LDAP server resource to the OpenIDM repository. The sample therefore
+  does not push any changes made to OpenIDM managed user objects out to the
+  LDAP server.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="external-ldap-config-2"/>3.3.1. LDAP Server Configuration</h2></div></div></div><div class="itemizedlist"><p>Sample 2 expects the following configuration for the external LDAP
+    server:</p><ul class="itemizedlist"><li class="listitem"><p>The LDAP server runs on the local host.</p></li><li class="listitem"><p>The LDAP server listens on port 1389.</p></li><li class="listitem"><p>A user with DN <code class="literal">cn=Directory Manager</code>
+    and password <code class="literal">password</code> has read access to the LDAP
+    server.</p></li><li class="listitem"><p>User objects are stored on the LDAP server under base DN
+    <code class="literal">ou=People,dc=example,dc=com</code>.</p></li><li class="listitem"><p>User objects have the object class
+    <code class="literal">inetOrgPerson</code>.</p></li><li class="listitem"><p>User objects have the following attributes:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">uid</code></p></li><li class="listitem"><p><code class="literal">sn</code></p></li><li class="listitem"><p><code class="literal">cn</code></p></li><li class="listitem"><p><code class="literal">givenName</code></p></li><li class="listitem"><p><code class="literal">mail</code></p></li><li class="listitem"><p><code class="literal">description</code></p></li></ul></div><p>An example user object follows.</p><pre class="programlisting">
+dn: uid=jdoe,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+givenName: John
+uid: jdoe
+cn: John Doe
+telephoneNumber: 12345
+sn: Doe
+mail: jdoe@example.com
+description: Created by OpenIDM</pre></li></ul></div><p>Prepare the LDAP server by creating a base suffix of
+   <code class="literal">dc=example,dc=com</code>, and importing these objects from
+   <code class="filename">samples/sample2/data/Example.ldif</code>.</p><pre class="programlisting">
+dn: dc=com
+objectClass: domain
+objectClass: top
+dc: com
+
+dn: dc=example,dc=com
+objectClass: domain
+objectClass: top
+dc: example
+
+dn: ou=People,dc=example,dc=com
+ou: people
+description: people
+objectclass: organizationalunit
+
+dn: uid=jdoe,ou=People,dc=example,dc=com
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+objectClass: top
+givenName: John
+uid: jdoe
+cn: John Doe
+telephoneNumber: 12345
+sn: Doe
+mail: jdoe@example.com
+description: Created for OpenIDM
+</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample2"/>3.3.2. Install the Sample</h2></div></div></div><p>Prepare OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>, 
+   then start OpenIDM with the configuration for sample 2.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample2</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample2"/>3.3.3. Running the Sample</h2></div></div></div><p>Run reconciliation over the REST interface.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemLdapAccounts_managedUser"</pre><p>Successful reconciliation returns an "_id" object.</p><p>With the configuration of sample 2, OpenIDM creates user objects from
+   LDAP in OpenIDM, assigning the new objects random unique IDs. To list user
+   objects by ID, run a query over the REST interface.</p><pre class="screen">
+$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"</pre><p>The resulting JSON object should look something like this, but all on
+   one line.</p><pre class="programlisting">
+{
+    "query-time-ms": 1,
+    "result": [
+        {
+            "_id": "56f0fb7e-3837-464d-b9ec-9d3b6af665c3",
+            "_rev": "0"
+        }
+    ],
+    "conversion-time-ms": 0
+ }</pre><p>To retrieve the user, get the object by ID.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/56f0fb7e-3837-464d-b9ec-9d3b6af665c3"</pre><p>Read <code class="filename">openidm/samples/sample2/conf/sync.json</code> and
+   <code class="filename">openidm/samples/sample2/conf/provisioner.openicf-ldap.json</code> 
+   to understand the layout of the user object in the repository.</p></div></div></body></html>

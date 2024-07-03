@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>1.2. Infrastructure Modules</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-infrastructure-modules"/>1.2. Infrastructure Modules</h1></div></div></div><div class="variablelist"><p>OpenIDM infrastructure modules provide the underlying features
+     needed for core services.</p><dl class="variablelist"><dt><span class="term">BPMN 2.0 Workflow Engine</span></dt><dd><p>OpenIDM provides an embedded workflow and business process engine 
+        based on Activiti and the Business Process Model and Notation (BPMN) 
+        2.0 standard.</p><p>For more information, see <span class="olink">
+       <em class="citetitle">Integrating Business Processes and Workflows</em></span>.
+       </p></dd><dt><span class="term">Task Scanner</span></dt><dd><p>OpenIDM provides a task scanning mechanism that enables you to 
+       perform a batch scan for a specified date in OpenIDM data, on a 
+       scheduled interval, and then to execute a task when this date is 
+       reached.</p><p>For more information, see <span class="olink"><em class="citetitle">Scanning Data to Trigger Tasks</em></span>.</p></dd><dt><span class="term">Scheduler</span></dt><dd><p>The scheduler provides a <span class="command"><strong>cron</strong></span>-like scheduling
+       component implemented using the <a class="link" href="http://www.quartz-scheduler.org" target="_blank">Quartz library</a>. Use
+       the scheduler, for example, to enable regular synchronizations and
+       reconciliations.</p><p>See the <span class="olink"><em class="citetitle">Scheduling Synchronization</em></span> chapter
+       for details.</p></dd><dt><span class="term">Script Engine</span></dt><dd><p>The script engine is a pluggable module that provides the triggers
+       and plugin points for OpenIDM. OpenIDM currently implements a JavaScript
+       engine.</p></dd><dt><span class="term">Policy Service</span></dt><dd><p>OpenIDM provides an extensible policy service that enables you to 
+       apply specific validation requirements to various components and 
+       properties.</p><p>For more information, see <span class="olink"><em class="citetitle">Using Policies to Validate Data</em></span>.</p></dd><dt><span class="term">Audit Logging</span></dt><dd><p>Auditing logs all relevant system activity to the configured
+       log stores. This includes the data from reconciliation as a basis for
+       reporting, as well as detailed activity logs to capture operations on
+       the internal (managed) and external (system) objects.</p><p>See the <span class="olink"><em class="citetitle">Using Audit
+       Logs</em></span> chapter for details.</p></dd><dt><span class="term">Repository</span></dt><dd><p>The repository provides a common abstraction for a pluggable
+       persistence layer. OpenIDM  supports use
+       of MySQL to back the repository. Yet, plugin repositories can include
+       NoSQL and relational databases, LDAP, and even flat files. The
+       repository API operates using a JSON-based object model with RESTful
+       principles consistent with the other OpenIDM services. The default,
+       embedded implementation for the repository is the NoSQL database
+       OrientDB, making it easy to evaluate OpenIDM out of the box before
+       using MySQL in your production environment.</p></dd></dl></div></div></body></html>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.5. Changing the UI Theme</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="ui-customizing"/>4.5. Changing the UI Theme</h1></div></div></div><p>You can customize the theme of the default user interface to apply your 
+  own branding. Note that at this stage, the default user interface is still 
+  evolving. Customizations that you make to the <span class="emphasis"><em>functionality</em></span> 
+  of the UI, are therefore not guaranteed to work in the next OpenIDM release.</p><p>By default the user interface reads the stylesheets and images from the
+  <code class="filename">openidm/ui/default</code> directory. Modifications to the
+  default theme should be made in the <code class="filename">openidm/ui/extension</code>
+  directory. If you modify the files in the default directory, there is no
+  guarantee that your changes will not be overwritten in the next OpenIDM
+  release. The UI searches the <code class="literal">extension</code> directory first
+  and applies any styles or images located in this directory.
+  </p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-style"/>4.5.1. Changing the Default Stylesheet</h2></div></div></div><p>The default stylesheets are located in the
+          <code class="filename">openidm/ui/default/admin/public/css</code> directory.
+          To customize the stylesheets, copy them to
+          <code class="filename">openidm/ui/extension/css</code>, and edit them according
+          to your requirements.</p><p>The following example changes the background color of the input
+          forms to green.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Copy the default stylesheets to <code class="filename">openidm/ui/extension/css</code>:</p><pre class="screen">$ cd /path/to/openidm/ui/default/admin/public/
+$ cp -r css ../../../extension/</pre></li><li class="listitem"><p>Edit the <code class="filename">openidm/ui/extension/css/user/config.less</code>
+              file as follows:</p><pre class="screen">@content-background: #99CC66;</pre></li><li class="listitem"><p>Refresh your browser window for the change to appear.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-logo"/>4.5.2. Changing the Default Logo</h2></div></div></div><p>The default logo is located in the
+            <code class="filename">openidm/ui/default/admin/public/images</code> directory.
+            To customize the logo:</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Add your own logo image file, named <code class="filename">logo.png</code>,
+                to the directory <code class="filename">openidm/ui/extension/images</code>.
+                </p></li><li class="listitem"><p>Refresh your browser window for the new logo to appear.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-locale"/>4.5.3. Changing the Language of the UI</h2></div></div></div><p>Currently, the UI is provided only in US English. You can
+        translate the UI and specify that your own locale is used. The
+        following example shows how to translate the UI into French.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Copy the default locale to <code class="filename">openidm/ui/extension/locales</code>:</p><pre class="screen">$ cd /path/to/openidm/ui/default/admin/public/
+$ cp -r locales ../../../extension/</pre><p>The <code class="filename">extension/locales</code> folder now
+                contains one locale, <code class="literal">en-US</code>.</p></li><li class="listitem"><p>Create a copy of the <code class="literal">en-US</code> locale, in
+                a new folder named <code class="literal">fr-FR</code>.</p><pre class="screen">$ cd /path/to/openidm/ui/extension/locales
+$ cp -r en-US fr-FR </pre></li><li class="listitem"><p>Translate the values of the properties in the
+                <code class="filename">fr-FR/translate.json</code> file. Do not translate
+                the property names. For example:</p><pre class="screen">...
+"user" : {
+    "user" : "Utilisateur"
+    "login" : "Login",
+    "profile" : "Profil",
+....</pre></li><li class="listitem"><p>Change the UI configuration to use the new locale by
+                setting the value of the <code class="literal">language</code> property
+                in the <code class="filename">openidm/conf/ui-configuration.json</code>
+                file, as follows:</p><pre class="screen">"language" : "fr-FR",
+                </pre></li><li class="listitem"><p>Refresh your browser window for the modification to be
+                applied.</p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-project-config"/>4.5.4. Creating a Project-Specific UI Theme</h2></div></div></div><p>You can create specific UI themes for different projects and
+        then point a particular UI instance to use a defined theme on startup.
+        To create a complete custom theme, follow these steps:</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Shut down the OpenIDM instance, if it is running. In the
+                Felix administration console, type:</p><pre class="screen">shutdown
+-&gt;</pre></li><li class="listitem"><p>Clear the <code class="literal">felix-cache</code> directory.</p><pre class="screen">$ rm -rf felix-cache</pre></li><li class="listitem"><p>Copy the entire default UI theme to an accessible
+                location. For example:</p><pre class="screen">$ cd /path/to/openidm/ui
+$ cp -r default ../new-project-theme</pre></li><li class="listitem"><p>In the copied theme, modify the required elements, as
+                described in the previous sections. Note that nothing is copied
+                to the extension folder in this case - changes are made in the
+                copied theme.</p></li><li class="listitem"><p>In the <code class="literal">openidm/conf/boot/boot.properties</code>
+                file, add the following line, specifying the location of the new
+                theme. The path is relative to the installation root of the
+                OpenIDM instance.</p><pre class="screen">openidm.ui.fileinstall.dir=new-project-theme</pre></li><li class="listitem"><p>Restart OpenIDM.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh</pre></li><li class="listitem"><p>Relaunch the UI in your browser. The UI is displayed with
+                the new custom theme.</p></li></ol></div></div></div></body></html>

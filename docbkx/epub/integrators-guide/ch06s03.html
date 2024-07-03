@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>6.3. Defining and Calling Queries</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="queries"/>6.3. Defining and Calling Queries</h1></div></div></div><p>OpenIDM supports an advanced query model that enables you to
+            define queries, and to call them over the REST or Resource API.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="parameterized-queries"/>6.3.1. Parameterized Queries</h2></div></div></div><p>Managed objects in the supported OpenIDM repositories can be
+                accessed using a parameterized query mechanism. Parameterized
+                queries on repositories are defined in the repository
+                configuration (<code class="filename">repo.*.json</code>) and are called
+                by their <code class="literal">_queryId</code>.</p><p>Parameterized queries provide security and portability for
+            the query call signature, regardless of the back-end implementation.
+            Queries that are exposed over the REST interface <span class="emphasis"><em>must</em></span>
+            be parameterized queries to guard against injection attacks and other
+            misuse. Queries on the officially supported repositories have been
+            reviewed and hardened against injection attacks.</p><p>For system objects, support for parameterized queries is
+            restricted to <code class="literal">_queryId=query-all-ids</code>. There is
+            currently no support for user-defined parameterized queries on
+            system objects. Typically, parameterized queries on system objects
+            are not called directly over the REST interface, but are issued
+            from internal calls, such as correlation queries.</p><p> A typical query definition is as follows:</p><pre class="screen">"query-all-ids" : "select _openidm_id from ${unquoted:_resource}"</pre><p>To call this query, you would reference its ID, as follows:</p><pre class="screen">?_queryId=query-all-ids</pre><p>The following example calls <code class="literal">query-all-ids</code> over
+                the REST interface:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+            </pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="native-queries"/>6.3.2. Native Query Expressions</h2></div></div></div><p>Native query expressions are supported for all managed
+            objects and system objects, and can be called directly over
+            the REST interface, rather than being defined in the
+            repository configuration.</p><p>Native queries are intended specifically for internal
+            callers, such as custom scripts, in situations where the
+            parameterized query facility is insufficient. For example,
+            native queries are useful if the query needs to be generated
+            dynamically.</p><p>The query expression is specific to the target resource.
+            For repositories, queries use the native language of the underlying
+            data store. For system objects that are backed by OpenICF connectors,
+            queries use the applicable query language of the system resource.</p><p>Native queries on the repository are made using the
+                <code class="literal">_queryExpression</code> keyword. For example:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ "http://localhost:8080/openidm/managed/user?_queryExpression=select+*+from+managedobjects"
+            </pre><p>Unlike parameterized queries, native queries are not portable
+            and do not guard against injection attacks. Such query expressions
+            should therefore not be used or made accessible over the REST interface
+            or over HTTP, other than for development, and should be used only via
+            the internal Resource API. For more information, see the section on
+                <span class="olink">
+                    <em class="citetitle">Protecting Sensitive REST Interface URLs</em></span>.
+            </p><p>If you really need to expose native queries over HTTP, in a
+                selective manner, you can design a custom endpoint to wrap
+                such access.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="constructing-queries"/>6.3.3. Constructing Queries</h2></div></div></div><p>The <code class="literal">openidm.query</code> function enables you
+            to query OpenIDM resource objects for reconciliation processes
+            and workflows. Query syntax is
+            <code class="literal">openidm.query(id, params)</code>, where
+            <code class="literal">id</code> specifies the object on which the query should
+            be performed and <code class="literal">params</code> provides the parameters
+            that are passed to the query. For example:</p><pre class="programlisting">
+var params = {
+    'query' : {
+        'Equals': {
+            'field' : 'uid',
+            'values' : [
+                id
+            ]
+        }
+    }
+};
+var results = openidm.query("system/ScriptedSQL/account", params)
+            </pre><p>OpenIDM supports nine query filters and a range of keywords
+            that can be applied to these filters. Each filter takes a field
+            and a list as value. The following filters are supported:</p><h4><a id="d0e2952"/>Attribute Operations</h4><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">Equals</code> Filter</span></dt><dd><p>Determines whether the resource contains an
+                        attribute that matches a specific attribute value.
+                        </p><p>Returns <code class="literal">true</code> if the object
+                        satisfies all selection criteria of the filter, otherwise
+                        returns <code class="literal">false</code>.</p><p>For example:</p><pre class="programlisting">
+{
+    "Equals":{
+        "field":"<em class="replaceable"><code>lastname</code></em>",
+            "values":[
+                "<em class="replaceable"><code>Doe</code></em>"
+            ]
+    }
+}
+                        </pre></dd><dt><span class="term"><code class="literal">ContainsAllValues</code> Filter</span></dt><dd><p>Determines whether the external resource
+                            contains an attribute that has the same name as,
+                            and contains all of the values of, the attribute
+                            placed into the filter.
+                            </p><p>Returns <code class="literal">true</code> if the object
+                            satisfies all the selection criteria of the filter,
+                            otherwise returns <code class="literal">false</code>.</p></dd></dl></div><h4><a id="d0e2998"/>Comparable Attribute Operations</h4><p>Compares single-value attributes to a given filter.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">GreaterThan</code> Filter</span></dt><dd><p>Determines whether the attribute value of the
+                         resource object is greater than the one provided in
+                         the filter.
+                        </p><p>Returns <code class="literal">true</code> if the object
+                        value is greater, otherwise returns <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">GreaterThanOrEqual</code> Filter</span></dt><dd><p>Determines whether the attribute value of the
+                                resource object is greater than or equal to the
+                                one provided in the filter.</p><p>Returns <code class="literal">true</code> if the object
+                                value is greater than or equal, otherwise
+                                returns <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">LessThan</code> Filter</span></dt><dd><p>Determines whether the attribute value of the
+                                resource object is less than the one provided in
+                                the filter.
+                            </p><p>Returns <code class="literal">true</code> if the object
+                                value is less, otherwise returns
+                                <code class="literal">false</code>.</p></dd><dt><span class="term"><code class="literal">LessThanOrEqual</code> Filter</span></dt><dd><p>Determines whether the attribute value of the
+                                resource object is less than or equal to the one
+                                provided in the filter.
+                            </p><p>Returns <code class="literal">true</code> if the object
+                                value is less than or equal, otherwise returns
+                                <code class="literal">false</code>.</p></dd></dl></div><h4><a id="d0e3067"/>String Attribute Operations</h4><p>Compares string values to a given filter.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">StartsWith</code> Filter</span></dt><dd><p>Returns attributes whose value starts with the
+                        string specified in the filter.
+                        </p></dd><dt><span class="term"><code class="literal">Contains</code> Filter</span></dt><dd><p>Returns attributes whose value contains the
+                        string specified in the filter.</p></dd><dt><span class="term"><code class="literal">EndsWith</code> Filter</span></dt><dd><p>Returns attributes whose value ends with the
+                        string specified in the filter.
+                        </p></dd></dl></div><h4><a id="d0e3096"/>Filter Operations</h4><p>Filter operations are used to construct more complex
+                filters by comparing two filters from the preceding section
+                or negating filters defined in the previous section.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">AND Filter</code></span></dt><dd><p>A filter that matches entries using the AND
+                            boolean operator on two filters.</p><p>Example:</p><pre class="programlisting">{
+ "query":{
+   "AND":[
+     {
+        "Equals":{
+            "field":"lastname",
+            "values":[
+               "Doe"
+            ]
+        }
+     },
+     {
+         "Equals":{
+             "field":"firstname",
+             "values":[
+                "John"
+             ]
+         }
+     }
+   ]
+ }
+}
+                            </pre></dd><dt><span class="term"><code class="literal">OR Filter</code></span></dt><dd><p>A filter that matches entries using the OR
+                            boolean operator on two filters.</p><p>Example:</p><pre class="programlisting">{
+  "query":{
+    "OR":[
+      {
+        "StartsWith":{
+            "field":"lastname",
+            "values":[
+              "A"
+            ]
+        }
+      },
+      {
+        "StartsWith":{
+            "field":"lastname",
+            "values":[
+              "B"
+            ]
+        }
+      }
+    ]
+  }
+}
+</pre></dd><dt><span class="term"><code class="literal">NOT Filter</code></span></dt><dd><p>A filter that filters out matched entries
+                            by negating another filter.</p><p>Example:</p><pre class="programlisting">{
+  "query":{
+    "NOT":[
+      {
+        "Equals":{
+          "field":"lastname",
+          "values":[
+            "Doe"
+          ]
+        }
+      }
+    ]
+  }
+}
+</pre></dd></dl></div></div></div></body></html>

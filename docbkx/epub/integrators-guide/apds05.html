@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>D.5. REST API</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sync-rest-api"/>D.5. REST API</h1></div></div></div><div class="variablelist"><p>External synchronized objects expose an API to request immediate
+   synchronization. This API includes the following requests and
+   responses.</p><dl class="variablelist"><dt><span class="term">Request</span></dt><dd><p>Example:</p><pre class="programlisting">
+POST /openidm/system/xml/account/jsmith?action=sync HTTP/1.1</pre></dd><dt><span class="term">Response (success)</span></dt><dd><p>Example:</p><pre class="programlisting">
+HTTP/1.1 204 No Content
+...</pre></dd><dt><span class="term">Response (synchronization failure)</span></dt><dd><p>Example:</p><pre class="programlisting">
+HTTP/1.1 409 Conflict
+...
+<em class="replaceable"><code>[JSON representation of error]</code></em></pre></dd></dl></div></div></body></html>

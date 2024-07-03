@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>16.4. Generating Reports</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="audit-reports"/>16.4. Generating Reports</h1></div></div></div><p>When generating reports from audit logs, you can correlate information
+  from activity and reconciliation logs by matching the
+  <code class="literal">"rootActionId"</code> on entries in both logs.</p><p>The following MySQL query shows a join of the audit activity and
+  audit reconciliation tables using root action ID values.</p><pre class="screen">
+mysql&gt; select distinct auditrecon.activity,auditrecon.sourceobjectid,
+ auditrecon.targetobjectid,auditactivity.activitydate,auditrecon.status
+ from auditactivity inner join auditrecon
+ <span class="strong"><strong>auditactivity.rootactionid=auditrecon.rootactionid</strong></span>
+ where auditrecon.activity is not null group by auditrecon.sourceobjectid;
++----------+--------------------------+----------------------+---------------------+---------+
+| activity | sourceobjectid           | targetobjectid       | activitydate        | status  |
++----------+--------------------------+----------------------+---------------------+---------+
+| CREATE   | system/xmlfile/account/1 | managed/user/juser   | 2012-01-17T07:59:12 | SUCCESS |
+| CREATE   | system/xmlfile/account/2 | managed/user/ajensen | 2012-01-17T07:59:12 | SUCCESS |
+| CREATE   | system/xmlfile/account/3 | managed/user/bjensen | 2012-01-17T07:59:12 | SUCCESS |
++----------+--------------------------+----------------------+---------------------+---------+
+3 rows in set (0.00 sec)</pre></div></body></html>

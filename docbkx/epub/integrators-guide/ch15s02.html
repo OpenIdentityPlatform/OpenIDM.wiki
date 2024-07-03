@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>15.2. Setting Up Activiti Integration With OpenIDM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="setting-up-activiti"/>15.2. Setting Up Activiti Integration With OpenIDM</h1></div></div></div><div class="itemizedlist"><p>There are two modes of integrating Activiti with OpenIDM:</p><ul class="itemizedlist"><li class="listitem"><p>Local integration, where an embedded Activiti Process Engine 
+     is started in the OpenIDM OSGi container.</p></li><li class="listitem"><p>Remote integration, where OpenIDM and Activiti run as 
+    separate instances and the integration is done using a REST API.</p></li></ul></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="setting-up-local-integration"/>15.2.1. Setting Up Local Integration</h2></div></div></div><p>The embedded workflow and business process engine is provided as part 
+  of the standard OpenIDM build.</p><p>Install the OpenIDM build, as described in the 
+  <span class="olink"><em class="citetitle">Installation
+  Guide</em></span>. Start OpenIDM, and run the 
+  <span class="command"><strong>scr list</strong></span> command at the console to check that the 
+  workflow bundle is active.</p><pre class="screen">-&gt; scr list
+...
+[  14] [active       ] org.forgerock.openidm.workflow
+...</pre><p>To verify the workflow integration you need at least one workflow 
+  definition in the <code class="literal"><em class="replaceable"><code>/path/to/openidm</code></em>/workflow</code> directory. A sample workflow 
+  (<code class="filename">example.bpmn20.xml</code>) is provided in the 
+  <code class="literal"><em class="replaceable"><code>/path/to/openidm</code></em>/samples/misc</code> 
+  directory. Copy this workflow to the 
+  <code class="literal"><em class="replaceable"><code>/path/to/openidm</code></em>/workflow</code> 
+  directory to test the workflow integration.</p><pre class="screen">$ cd /path/to/openidm
+$ cp samples/misc/example.bpmn20.xml workflow/</pre><p>You can verify the workflow integration by using the REST API. The 
+  following REST call lists the defined workflows:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/workflow/processdefinition?_queryId=query-all-ids"
+  </pre><p>The sample workflow definition that you copied in the previous step is 
+  named <code class="literal">osgiProcess</code>. The result of the preceding REST call 
+  is therefore something like:</p><pre class="screen">
+{"result":[
+     {"_id":"osgiProcess:1:3",
+      "name":"Osgi process"
+     }
+        ]
+}
+  </pre><p>The <code class="literal">osgiProcess</code> definition calls OpenIDM, queries 
+  the available workflow definitions from Activiti, then prints the list of 
+  workflow definitions to the OpenIDM logs. Invoke the <code class="literal">osgiProcess
+  </code> workflow with the following REST call to OpenIDM:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/workflow/processinstance?_action=createProcessInstance"
+ --data '{"_key":"osgiProcess"}'
+  </pre><p>The workflow prints the list of workflow definitions to the OpenIDM 
+  console. With the default sample, you should see something like this on the 
+  console:</p><pre class="screen">
+script task using resolver: [
+  result:[
+    [_id:osgiProcess:1:3, name:Osgi process]
+  ]
+]
+script task using expression resolver: [
+  result:[
+    [_id:osgiProcess:1:3, name:Osgi process]
+  ]
+]
+  </pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="setting-up-remote-integration"/>15.2.2. Setting Up Remote Integration</h2></div></div></div><p>You can set up integration with a remote Activiti engine, as described 
+  in the following steps.</p><div class="procedure"><ol class="procedure"><li class="step"><p>Download and install OpenIDM, as described in the 
+    <span class="olink"><em class="citetitle">Installation 
+    Guide</em></span>.</p></li><li class="step"><p>Download and unzip the Activiti zip file 
+    (<code class="filename">activiti-5.10.zip</code>) from <a class="link" href="http://activiti.org/download.html" target="_blank">
+    Activiti Downloads</a> page.</p></li><li class="step"><p>Edit the Activiti configuration file to avoid a port conflict with 
+    OpenIDM. OpenIDM runs on port 8080 by default. Edit the file so that 
+    Activiti Explorer runs on port 9090 (by replacing each instance of 8080 
+    with 9090). The following example uses <code class="literal">sed</code> on a UNIX 
+    system to replace all instances of 8080 with 9090.
+    </p><pre class="screen">$ cd /path/to/activiti/setup/
+$ sed -i.bak 's/8080/9090/g' build.xml
+    </pre><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>There is currently a bug in the Activiti demo which might mean 
+    that all port replacements are not made. If you cannot access Activiti 
+    Explorer (in the next step) after making this change, <span class="emphasis"><em>also</em></span> 
+    edit the following file to find and replace each instance of 8080 with 9090: 
+    <code class="filename">/path/to/activiti/apps/apache-tomcat-6.0.32/conf/server.xml</code>.
+    </p></div></li><li class="step"><p>Set up the default Activiti demo.</p><pre class="screen">$ cd /path/to/activiti/setup/
+$ ant demo.start
+    </pre></li><li class="step"><p>In a browser, check that Activiti Explorer is running 
+    (on localhost:9090/activiti-explorer). Log in with the default userid 
+    <code class="literal">kermit</code> and password <code class="literal">kermit</code>. If all 
+    is well, log out.</p></li><li class="step"><p>Configure Tomcat to operate with OpenIDM.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Stop Tomcat.</p><pre class="screen">$ cd /path/to/activiti/setup/
+$ ant tomcat.stop 
+      </pre></li><li class="listitem"><p>Copy the OpenIDM remote workflow WAR file to the Tomcat webapps 
+      folder.</p><pre class="screen">$ cd /path/to/openidm/bin/workflow
+$ cp openidm-workflow-remote-.war \
+ /path/to/activiti/apps/apache-tomcat-6.0.32/webapps/
+      </pre></li><li class="listitem"><p>Copy the OpenIDM workflow Activiti demo jar file to the Tomcat 
+      Activiti Explorer library.</p><pre class="screen">$ cd /path/to/openidm/bin/workflow/
+$ cp openidm-workflow-activiti--jar-with-dependencies.jar \
+ /path/to/activiti/apps/apache-tomcat-6.0.32/webapps/activiti-explorer/WEB-INF/lib/
+      </pre></li><li class="listitem"><p>Edit the Activiti Explorer configuration file to be able to use the 
+      OpenIDM extensions.</p><pre class="screen">$ cd /path/to/activiti/
+$ vi apps/apache-tomcat-6.0.32/webapps/activiti-explorer/WEB-INF/applicationContext.xml
+      </pre><p>Replace the <code class="literal">processEngineConfiguration</code> with the 
+      OpenIDM extended configuration. So remove this section:
+      </p><pre class="programlisting">
+       &lt;bean id="processEngineConfiguration" class="org.activiti.spring.SpringProcessEngineConfiguration"&gt;
+        &lt;property name="dataSource" ref="dataSource" /&gt;
+        &lt;property name="transactionManager" ref="transactionManager" /&gt;
+        &lt;property name="databaseSchemaUpdate" value="true" /&gt;
+        &lt;property name="jobExecutorActivate" value="true" /&gt;
+        &lt;property name="customFormTypes"&gt;
+         &lt;list&gt;
+          &lt;ref bean="userFormType"/&gt;
+         &lt;/list&gt;
+        &lt;/property&gt;
+       &lt;/bean&gt;
+      </pre><p>and replace it with this section:</p><pre class="programlisting" width="90">
+      &lt;bean id="processEngineConfiguration" class="org.activiti.spring.SpringProcessEngineConfiguration"&gt;
+       &lt;property name="dataSource" ref="dataSource" /&gt;
+       &lt;property name="transactionManager" ref="transactionManager" /&gt;
+       &lt;property name="databaseSchemaUpdate" value="true" /&gt;
+       &lt;property name="jobExecutorActivate" value="true" /&gt;
+       &lt;property name="customFormTypes"&gt;
+         &lt;list&gt;
+          &lt;ref bean="userFormType"/&gt;
+         &lt;/list&gt;
+        &lt;/property&gt;
+      &lt;property name="customSessionFactories"&gt;
+        &lt;list&gt;
+          &lt;bean class="org.forgerock.openidm.workflow.activiti.impl.session.OpenIDMSessionFactory"&gt;
+            &lt;property name="url" value="http://localhost:8080/openidm/"/&gt;
+            &lt;property name="user" value="openidm-admin"/&gt;
+            &lt;property name="password" value="openidm-admin"/&gt;
+          &lt;/bean&gt;
+        &lt;/list&gt;
+      &lt;/property&gt;
+      &lt;property name="resolverFactories"&gt;
+        &lt;list&gt;
+          &lt;bean class="org.forgerock.openidm.workflow.activiti.impl.OpenIDMResolverFactory"&gt;&lt;/bean&gt;
+          &lt;bean class="org.activiti.engine.impl.scripting.VariableScopeResolverFactory"&gt;&lt;/bean&gt;
+          &lt;bean class="org.activiti.engine.impl.scripting.BeansResolverFactory"&gt;&lt;/bean&gt;
+        &lt;/list&gt;
+      &lt;/property&gt;
+      &lt;property name="expressionManager"&gt;
+        &lt;bean class="org.forgerock.openidm.workflow.activiti.impl.OpenIDMExpressionManager"&gt; &lt;/bean&gt;
+      &lt;/property&gt;
+     &lt;/bean&gt;
+      </pre></li><li class="listitem"><p>Restart Tomcat.</p><pre class="screen">$ cd /path/to/activiti/setup/
+$ ant tomcat.start 
+     </pre></li><li class="listitem"><p>Check that Activiti Explorer is running on 
+      localhost:9090/activiti-explorer, as you did in the previous section.
+      </p></li></ol></div></li><li class="step"><p>Configure OpenIDM to use the remote Activiti engine instead of the 
+    local, bundled Activiti engine.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Copy the <code class="filename">workflow.json</code> configuration file to 
+      the OpenIDM configuration directory.</p><pre class="screen">$ cd /path/to/openidm/
+$ cp samples/misc/workflow.json conf/
+      </pre></li><li class="listitem"><p>Edit the workflow configuration file to specify the remote Activiti 
+      engine.</p><pre class="screen">$ vi conf/workflow.json
+      </pre><p>Ensure that the url, username, and password fields contain the values 
+      that correspond to your remote Activiti engine.</p><pre class="programlisting">
+{
+   "enabled" : true,
+   "location" : "remote",
+   "engine" : {
+       "url" : "http://localhost:9090/openidm-workflow-remote-2.1.0/",
+       "username" : "youractivitiuser",
+       "password" : "youractivitipassword"
+   }
+}
+      </pre></li></ol></div></li><li class="step"><p>Start up OpenIDM.</p><pre class="screen">$ cd /path/to/openidm/
+$ ./startup.sh
+   </pre></li><li class="step"><p>Test the integration by sending the following CURL request to list 
+    the available workflows:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET 
+ "http://localhost:8080/openidm/workflow/processdefinition?_queryId=query-all-ids"
+    </pre></li><li class="step"><p>Log in to the Activiti Explorer of the remote Activiti engine (with 
+    the default username (kermit) and password (kermit).
+    </p></li><li class="step"><p>Install the sample workflow (<code class="filename">example.bpmn20.xml</code>).</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>In Activiti Explorer, click Manage.</p></li><li class="listitem"><p>From the Deployments menu, select Upload New.</p></li><li class="listitem"><p>Navigate to the sample workflow (<code class="filename">/path/to/openidm/samples
+      /misc/example.bpmn20.xml)</code></p></li></ol></div></li><li class="step"><p>Verify the integration by sending the following CURL request:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/workflow/processinstance?_action=createProcessInstance"
+ --data '{"_key":"osgiProcess"}'
+    </pre><p>The request should return a process ID, similar to the following:</p><pre class="screen">
+{
+  "_id":"614",
+  "processInstanceId":"614",
+  "status":"ended",
+  "businessKey":null,
+  "processDefinitionId":"osgiProcess:7:603"
+}
+    </pre><p>This request starts the osgiProcess and writes the list of installed 
+    workflows to the Tomcat server log file (<code class="filename">/path/to/activiti/apps/
+    apache-tomcat-6.0.32/logs/catalina.out</code>).
+    </p></li><li class="step"><p>Test the integration with Activiti Explorer.</p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Click Processes and select Osgi Process from the list of process 
+      definitions.</p></li><li class="listitem"><p>Click Start Process.</p></li><li class="listitem"><p>Check the output in the Tomcat server log file (
+    <code class="filename">/path/to/activiti/apps/apache-tomcat-6.0.32/logs/catalina.out</code>. 
+    The list of installed workflows is written to the log file.</p></li></ol></div></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuring-activiti-engine"/>15.2.3. Configuring the Activiti Engine</h2></div></div></div><p>Whether you use the embedded Activiti engine, or a remote Activiti 
+  engine, you configure the OpenIDM Activiti module in a file named 
+  <code class="filename">/path/to/openidm/conf/workflow.json</code>. If this file is 
+  absent from the configuration, the workflow module is unavailable for use. 
+  In the default OpenIDM installation, the <code class="filename">workflow.json</code> 
+  file assumes an embedded Activiti engine, and has the following 
+  configuration:</p><pre class="programlisting">
+{
+   "enabled"  : "true"
+}
+  </pre><p>You can disable the workflow module by setting the "enabled" property 
+  in this file to "false".</p><p>A sample <code class="filename">workflow.json</code> file, with all configurable 
+  properties, is provided in <code class="literal">/path/to/openidm/samples/misc</code>. 
+  To configure an Activiti engine beyond the default configuration that is 
+  provided, edit this file as required and copy it to the 
+  <code class="literal">/path/to/openidm/conf</code> directory.</p><p>The sample <code class="literal">workflow.json</code> file contains the following 
+  configuration:</p><pre class="programlisting">
+  {
+    "enabled"  : "true",
+    "location" : "remote",
+    "engine" : {
+        "url" : "http://localhost:9090/openidm-workflow-remote-",
+        "username" : "youractivitiuser",
+        "password" : "youractivitipassword"
+    },
+    "mail" : {
+        "host" : "yourserver.smtp.com",
+        "port" : 587,
+        "username" : "yourusername",
+        "password" : "yourpassword",
+        "starttls" : true
+    },
+    "history" : "audit"
+}
+  </pre><div class="itemizedlist"><p>These fields have the following meaning:</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">enabled</code>. Indicates whether the Activiti module is 
+    enabled for use. Possible values are <code class="literal">true</code> or 
+    <code class="literal">false</code>. The default value is <code class="literal">true</code>.</p></li><li class="listitem"><p><code class="literal">location</code>. Indicates whether the Activiti 
+   engine is embedded with OpenIDM, or remote. Possible values are 
+   <code class="literal">embedded</code> or <code class="literal">remote</code>. If 
+   <code class="literal">remote</code>, you must provide details for the 
+   <code class="literal">engine</code> property, below.</p></li><li class="listitem"><p><code class="literal">engine</code>. Specifies the details of the 
+   remote Activiti engine. The following fields must be defined:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">url</code>. The URL of the remote engine, 
+     including the host name and port number.</p></li><li class="listitem"><p><code class="literal">username</code>. A user name for the remote 
+     Activiti engine.</p></li><li class="listitem"><p><code class="literal">password</code>. The password for the user 
+     specified above.</p></li></ul></div></li><li class="listitem"><p><code class="literal">mail</code>. Specifies the details of the 
+   mail server that Activiti will use to send email notifications. By default, 
+   Activiti uses the mail server <code class="literal">localhost:25</code>. To specify 
+   a different mail server, enter the details of the mail server here.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">host</code>. The host of the mail server.
+     </p></li><li class="listitem"><p><code class="literal">port</code>. The port number of the mail 
+     server.</p></li><li class="listitem"><p><code class="literal">username</code>. The user name of the account 
+     that connects to the mail server.</p></li><li class="listitem"><p><code class="literal">password</code>. The password for the user 
+     specified above.</p></li><li class="listitem"><p><code class="literal">startTLS</code>. Whether startTLS should be 
+     used to secure the connection.</p></li></ul></div></li><li class="listitem"><p><code class="literal">history</code>. Determines the history level 
+  that should be used for the Activiti engine. For more information, see 
+  <a class="link" href="ch15s02.html#activiti-history-level" title="15.2.3.1. Configuring the Activiti History Level">Configuring the Activiti History 
+  Level</a>.</p></li></ul></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="activiti-history-level"/>15.2.3.1. Configuring the Activiti History Level</h3></div></div></div><p>The Activiti history level determines how much historical information 
+    is retained when workflows are executed. You can configure the history 
+    level by setting the <code class="literal">history</code> property in the 
+    <code class="literal">workflow.json</code> file, for example:</p><pre class="screen">"history" : "audit"</pre><div class="itemizedlist"><p>The following history levels can be configured:</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">none</code>. No history archiving is done. This level 
+     results in the best performance for workflow execution, but no historical 
+     information is available.</p></li><li class="listitem"><p><code class="literal">activity</code>. Archives all process instances and 
+     activity instances. No details are archived.</p></li><li class="listitem"><p><code class="literal">audit</code>. This is the default level. All process 
+     instances, activity instances and submitted form properties are archived 
+     so that all user interaction through forms is traceable and can be 
+     audited.</p></li><li class="listitem"><p><code class="literal">full</code>. This is the highest level of history 
+     archiving and has the greatest performance impact. This history level 
+     stores all information as in the audit level as well as any process 
+     variable updates.</p></li></ul></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="defining-activiti-workflows"/>15.2.4. Defining Activiti Workflows</h2></div></div></div><p>The following section outlines the process to follow when you create 
+  an Activiti workflow for OpenIDM. Before you start creating workflows, you 
+  must configure the Activiti engine, as described in <a class="link" href="ch15s02.html#configuring-activiti-engine" title="15.2.3. Configuring the Activiti Engine">Configuring the Activiti Engine</a>.
+  </p><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Define your workflow in a text file, either using an editor, 
+    such as Activiti Eclipse BPMN 2.0 Designer, or a simple text editor.</p></li><li class="listitem"><p>Package the workflow definition file as a 
+    <code class="literal">.bar</code> file (Business Archive File). If you are using 
+    Eclipse to define the workflow, a <code class="literal">.bar</code> file is created 
+    when you select "Create deployment artifacts". Essentially, a 
+    <code class="literal">.bar</code> file is the same as a <code class="literal">.zip</code> file, 
+    but with the <code class="literal">.bar</code> extension.</p></li><li class="listitem"><p>Copy the <code class="literal">.bar</code> file to the 
+    <code class="literal">openidm/workflow</code> directory.</p></li><li class="listitem"><p>Invoke the workflow using a script (in 
+    <code class="literal">openidm/script/</code>) or directly using the REST interface. 
+    For more information, see <a class="link" href="ch15s02.html#invoking-activiti-workflows" title="15.2.5. Invoking Activiti Workflows">
+    Invoking Activiti Workflows</a>.</p></li><li class="listitem"><p>You can also schedule the workflow to be invoked repeatedly, 
+    or at a future time. For more information, see the 
+    <span class="olink"><em class="citetitle">Scheduler
+ Reference</em></span></p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="invoking-activiti-workflows"/>15.2.5. Invoking Activiti Workflows</h2></div></div></div><p>You can invoke workflows and business processes from any trigger point 
+  within OpenIDM, including reacting to situations discovered during
+  reconciliation. Workflows can be invoked from script files, using the 
+  <code class="literal">openidm.action()</code> function, or directly from the REST 
+  interface.</p><p>The following sample script extract shows how to invoke a workflow from 
+  a script file:</p><pre class="programlisting">
+/*
+ * Calling 'myWorkflow' workflow
+ */
+
+var params = {
+ "foo" : "bar",
+ "_key": "myWorkflow"
+};
+
+openidm.action('workflow/processinstance', {"_action" : "createProcessInstance"}, params);
+</pre><p>You can invoke the same workflow from the REST interface by sending 
+  the following REST call to OpenIDM:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/workflow/processinstance?_action=createProcessInstance"
+ --data '{"_key":"myWorkflow", "foo":"bar"}'
+  </pre><p>There are two ways in which you can specify the workflow definition 
+  that is used when a new workflow instance is started.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">_key</code> specifies the <code class="literal">id</code> 
+      attribute of the workflow process definition, for example:</p><pre class="programlisting">
+&lt;process id="sendNotificationProcess" name="Send Notification Process"&gt;
+      </pre><p>If there is more than more than one workflow definition with the 
+      same <code class="literal">_key</code> parameter, the latest deployed version of 
+      the workflow definition is invoked.
+      </p></li><li class="listitem"><p><code class="literal">_processDefinitionId</code> specifies the ID that is 
+      generated by the Activiti Process Engine when a workflow definition is 
+      deployed, for example:</p><pre class="programlisting">
+"sendNotificationProcess:1:104";
+      </pre><p>You can obtain the <code class="literal">processDefinitionId</code> by 
+      querying the available workflows, for example:</p><pre class="programlisting">      
+ {
+  "result": [
+    {
+      "name": "Process Start Auto Generated Task Auto Generated",
+      "_id": "ProcessSAGTAG:1:728"
+    },
+    {
+      "name": "Process Start Auto Generated Task Empty",
+      "_id": "ProcessSAGTE:1:725"
+    },
+    ...     
+      </pre><p>If you specify a <code class="literal">_key</code> and a 
+      <code class="literal">_processDefinitionId</code>, the 
+      <code class="literal">_processDefinitionId</code> is used because it is more 
+      precise.</p></li></ul></div><p>You can use the optional <code class="literal">_businessKey</code> parameter to 
+  add specific business logic information to the workflow when it is invoked.
+  For example, the following workflow invocation assigns the workflow a 
+  business key of <code class="literal">"newOrder"</code>. This business key can later 
+  be used to query "newOrder" processes.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/workflow/processinstance?_action=createProcessInstance"
+ --data '{"_key":"myWorkflow", "_businessKey":"newOrder"}'
+  </pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="querying-activiti-workflows"/>15.2.6. Querying Activiti Workflows</h2></div></div></div><p>The Activiti implementation supports filtered queries that enable you 
+  to query the running process instances and tasks, based on specific query 
+  parameters. For example, the following query returns all process instances 
+  with the business key <code class="literal">"newOrder"</code>, as invoked in the previous 
+  section.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/workflow/processinstance?_queryId=filtered-query
+ &amp;businessKey=newOrder"
+  </pre><p>You can query process instances based on the value of any process 
+  instance variable by prefixing the variable name with <code class="literal">_var-</code>.
+  For example:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/workflow/processinstance?_queryId=filtered-query
+ &amp;_var-processvariablename=processvariablevalue"
+  </pre><p>The standard Activiti properties can be queried using the Activiti 
+  notation, for example, 
+  <code class="literal">processDefinitionId=managedUserApproval:1:6405</code>. The query 
+  syntax applies to all queries with <code class="literal">_queryId=filtered-query</code>.
+  </p></div></div></body></html>

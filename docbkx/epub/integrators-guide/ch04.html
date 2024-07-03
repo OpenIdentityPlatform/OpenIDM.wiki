@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 4. OpenIDM User Interface</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-ui"/>Chapter 4. OpenIDM User Interface</h1></div></div></div><p>OpenIDM provides a customizable, browser-based user interface. The 
+ default user interface enables administrative users to create, modify and 
+ delete user accounts. It provides role-based access to tasks based on BPMN2 
+ workflows, and allows users to manage certain aspects of their own accounts, 
+ including configurable self-service registration.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="ui-overview"/>4.1. Overview of the Default User Interface</h1></div></div></div><p>The default user interface is provided as a reference implementation 
+  that demonstrates the capabilities of the REST API. You can modify certain 
+  aspects of the default user interface according to the requirements of your 
+  deployment. Note, however, that the default user interface is still evolving 
+  and is not guaranteed to be compatible with the next OpenIDM release.</p><p>To access the user interface, install and start OpenIDM, then point 
+  your browser to <a class="link" href="http://localhost:8080/openidmui">http://localhost:8080/openidmui</a>.</p><p>Log in as the default administrative user (Login: openidm-admin, 
+  Password: openidm-admin) or as an existing user in the repository. The 
+  display differs, depending on the role of the user that has logged in.</p><p>For an administrative user (role <code class="literal">openidm-admin</code>), 
+  two tabs are displayed - Dashboard and Users. The Dashboard tab lists any 
+  tasks assigned to the user, processes available to be invoked, and any 
+  notifications for that user. The Users tab provides an interface to manage 
+  user entries (OpenIDM managed objects under <code class="literal">managed/user</code>).</p><div class="mediaobject" style="text-align: center"><img src="images/ui-admin-view.png" style="text-align: middle" width="450" height="360" alt="OpenIDM UI Administrator View"/></div><p>The <code class="literal">Profile</code> link enables the user to modify elements 
+  of his user data. The <code class="literal">Change Security Data</code> link enables 
+  the user to change his password and, optionally, to select a new security 
+  question.</p><p>For a regular user (role <code class="literal">openidm-authorized</code>), the 
+  Users tab is not displayed - so regular users cannot manage user accounts, 
+  except for certain aspects of their own accounts.</p></div></div></body></html>

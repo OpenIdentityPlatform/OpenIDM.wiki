@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>19.4. JSON Parsing Error</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="json-parse-error"/>19.4. JSON Parsing Error</h1></div></div></div><p>You might encounter this error message in the logs.</p><pre class="programlisting">
+"Configuration for org.forgerock.openidm.provisioner.openicf could not be
+ parsed and may not be valid JSON : Unexpected character ('}' (code 125)): 
+ was expecting double-quote to start field name"</pre><p>The error message usually points precisely to the point where the
+  JSON file has the syntax problem. The error above was caused by a excess
+  comma in the JSON file, <code class="literal">{"attributeName":{},{},}</code>. The
+  second comma is too much.</p><p>The situation usually results in the service the JSON file configures
+  being left in the <code class="literal">unsatisfied</code> state.</p><p>After fixing your configuration, change to the
+  <code class="filename">/path/to/openidm/</code> directory, and use the <span class="command"><strong>cli.sh
+  validate</strong></span> command to check that your configuration files are
+  valid.</p></div></body></html>

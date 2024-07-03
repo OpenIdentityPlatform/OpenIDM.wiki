@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.2. Configuring the Default User Interface</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="ui-configuring"/>4.2. Configuring the Default User Interface</h1></div></div></div><p>The following sections outline the configurable aspects of the default 
+  user interface.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-self-registration"/>4.2.1. Enabling Self-Registration</h2></div></div></div><p>Self-registration (the ability for new users to create their own 
+    accounts) is disabled by default. To enable self-registration, set 
+    <code class="literal">"selfRegistration"</code> to <code class="literal">true</code> in 
+    the <code class="filename">conf/ui-configuration.json</code> file.</p><pre class="programlisting">
+{
+    "configuration" : {
+        "selfRegistration" : true,
+...    
+    </pre><p>With <code class="literal">"selfRegistration" : true</code>, the following 
+    capabilities are provided on the right-hand pane of the user interface:
+    </p><table border="0" summary="Simple list" class="simplelist"><tr><td>Register my account</td></tr><tr><td>Reset my password</td></tr></table><p>User objects created using self-registration automatically have the 
+    role <code class="literal">openidm-authorized</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-security-questions"/>4.2.2. Configuring Security Questions</h2></div></div></div><p>Security questions are disabled by default. To guard against 
+    unauthorized access, you can specify that users be prompted with security 
+    questions if they request a password reset. A default set of questions is 
+    provided, but you can add to these, or overwrite them. 
+    To enable security questions, set <code class="literal">"securityQuestions"</code> 
+    to <code class="literal">true</code> in the 
+    <code class="filename">conf/ui-configuration.json</code> file.</p><pre class="programlisting">
+{
+    "configuration" : {
+        "securityQuestions" : true,
+...    
+    </pre><p>Specify the list of questions to be asked in the 
+    <code class="filename">conf/ui-secquestions.json</code> file.</p><p>Refresh your browser after this configuration change for the change 
+    to be picked up by the UI.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-site-identification"/>4.2.3. Enabling Site Identification</h2></div></div></div><p>To ensure that users are entering their details onto the correct 
+    site, you can enable site identification. Site identification provides a 
+    preventative measure against phishing.
+    </p><p>With site identification enabled, users are presented with a range of 
+    images from which they can select. To enable site identification, set 
+    <code class="literal">"siteIdentification"</code> to <code class="literal">true</code> 
+    in the <code class="filename">conf/ui-configuration.json</code> file.</p><pre class="programlisting">
+{
+    "configuration" : {
+        "siteIdentification" : true,
+...    
+    </pre><p>Refresh your browser after this configuration change for the change 
+    to be picked up by the UI.</p><p>A default list of four images is presented for site identification.
+    The images are defined in the <code class="literal">siteImages</code> property in the
+    <code class="filename">conf/ui-configuration.json</code> file:</p><pre class="programlisting">
+"siteImages" : [
+"images/passphrase/mail.png",
+"images/passphrase/user.png",
+"images/passphrase/report.png",
+"images/passphrase/twitter.png"
+],
+...    
+    </pre><p>
+    The user selects one of these images, which is displayed on login. In 
+    addition, the user enters a Site Phrase, which is displayed beneath the 
+    site image on login. If either the site image, or site phrase is incorrect 
+    or absent when the user logs in, the user is aware that he is not logging 
+    in to the correct site.</p><p>You can change the default images, and include additional images, by
+    placing image files in the <code class="filename">ui/extension/images</code> folder
+    and modifying the <code class="literal">siteImages</code> property in the
+    <code class="filename">ui-configuration.json</code> file to point to the new images.
+    The following example assumes a file named <code class="filename">my-new-image.jpg</code>,
+    located in <code class="filename">ui/extension/images</code>.
+    </p><pre class="programlisting">
+"siteImages" : [
+"images/passphrase/mail.png",
+"images/passphrase/user.png",
+"images/passphrase/report.png",
+"images/passphrase/twitter.png",
+"images/my-new-image.jpg"
+],
+...
+      </pre><p>Note that the default image files are located in
+      <code class="filename">ui/default/admin/public/images/passphrase</code>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="ui-country-list"/>4.2.4. Configuring the Country List</h2></div></div></div><p>The default user profile includes the ability to specify the user's 
+    country and state or province. To specify the countries that appear in 
+    this drop down list, and their associated states or provinces, edit the 
+    <code class="filename">conf/ui-countries.json</code> file. For example, to add 
+    Norway to the list of countries, you would add the following to the 
+    <code class="filename">conf/ui-countries.json</code> file:</p><pre class="programlisting">
+        {
+            "key" : "norway",
+            "value" : "Norway",
+            "states" : [
+                {
+                    "key" : "akershus",
+                    "value" : "Akershus"
+                },
+                {
+                    "key" : "aust-agder",
+                    "value" : "Aust-Agder"
+                },
+                {
+                    "key" : "buskerud",
+                    "value" : "Buskerud"
+                },
+...
+    </pre><p>Refresh your browser after this configuration change for the change 
+    to be picked up by the UI.</p></div></div></body></html>

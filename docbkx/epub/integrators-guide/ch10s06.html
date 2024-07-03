@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.6. Synchronization Situations and Actions</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="handling-sync"/>10.6. Synchronization Situations and Actions</h1></div></div></div><a id="d0e6760" class="indexterm"/><a id="d0e6765" class="indexterm"/><p>During synchronization, OpenIDM categorizes objects by situation.
+  Situations are characterized by whether an object exists on a source or
+  target system, whether OpenIDM has registered a link between the source
+  object and the target object, and whether the object is considered valid.
+  OpenIDM takes action depending on the situation.</p><p>You can define actions for particular situations in the
+  <code class="literal">policies</code> section of a synchronization mapping, as
+  shown in the following excerpt.</p><pre class="programlisting">
+{
+    "policies": [
+        {
+            "situation": "CONFIRMED",
+            "action": "UPDATE"
+        },
+        {
+            "situation": "FOUND",
+            "action": "IGNORE"
+        },
+        {
+            "situation": "ABSENT",
+            "action": "CREATE"
+        },
+        {
+            "situation": "AMBIGUOUS",
+            "action": "IGNORE"
+        },
+        {
+            "situation": "MISSING",
+            "action": "IGNORE"
+        },
+        {
+            "situation": "UNQUALIFIED",
+            "action": "IGNORE"
+        },
+        {
+            "situation": "UNASSIGNED",
+            "action": "IGNORE"
+        }
+    ]
+}</pre><p>If you do not define a policy for a particular situation, OpenIDM
+  takes the default action for the situation.</p><p>The situations and their corresponding actions are described in the
+  following sections.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="sync-situations"/>10.6.1. Synchronization Situations</h2></div></div></div><div class="orderedlist"><p>OpenIDM performs a reconciliation action in two phases:</p><ol class="orderedlist"><li class="listitem"><p>Source reconciliation, where OpenIDM accounts for source
+           objects and associated links based on the configured mapping.</p></li><li class="listitem"><p>Target reconciliation, where OpenIDM iterates over the target
+           objects that were not processed in the first phase.</p></li></ol></div><div class="orderedlist"><p>During reconciliation OpenIDM builds three lists, assigning values
+    to the objects to reconcile.</p><ol class="orderedlist"><li class="listitem"><p>All valid objects from the source</p><p>OpenIDM assigns valid source objects <code class="literal">qualifies=1</code>.
+     Invalid objects, including those not found in the source system, and
+     those filtered out by the script specified <code class="literal">validSource</code>
+     property, are assigned <code class="literal">qualifies=0</code>.</p></li><li class="listitem"><p>All records from the appropriate link table</p><p>Objects with corresponding links in the link table of the repository
+     are assigned <code class="literal">link=1</code>. Objects without corresponding links
+     are assigned <code class="literal">link=0</code>.</p></li><li class="listitem"><p>All valid objects on the target system</p><p>Objects found in the target system are assigned <code class="literal">target=1</code>.
+     Objects that are not found in the target system are assigned
+     <code class="literal">target=0</code>.</p></li></ol></div><div class="variablelist"><p>Based on the values assigned to objects during source reconciliation,
+    OpenIDM assigns situations, listed here with their default actions.</p><dl class="variablelist"><dt><span class="term">"CONFIRMED" (qualifies=1, link=1, target=1)</span></dt><dd><p>The mapping qualifies for a target object, and a link to an
+      existing target object was found. Detected during change events and
+      reconciliation. Default action: "UPDATE".</p></dd><dt><span class="term">"FOUND" (qualifies=1, link=0, target=1)</span></dt><dd><p>The mapping qualifies for a target object, there is no link to a
+      target object, and there is a single target object, correlated by the
+      logic found in the correlationQuery. Detected during change events and
+      reconciliation. Default action: "UPDATE".</p></dd><dt><span class="term">"ABSENT" (qualifies=1, link=0, target=0)</span></dt><dd><p>The mapping qualifies for a target object, there is no link to a
+      target object, and there is no correlated target object found.
+      Detected during change events and reconciliation. Default action:
+      "CREATE".</p></dd><dt><span class="term">"AMBIGUOUS" (qualifies=1, link=0, target&gt;1)</span></dt><dd><p>The mapping qualifies for a target object, there is no link to a
+      target object, but there is more than one correlated target object.
+      Detected during source object changes and reconciliation. Default
+      action: "EXCEPTION".</p></dd><dt><span class="term">"MISSING" (qualifies=1, link=1, target=0)</span></dt><dd><p>The mapping qualifies for a target object, and there is a
+      qualified link to a target object, but the target object is missing.
+      Only detected during reconciliation and source object changes in
+      synchronous mappings. Default action: "EXCEPTION".</p></dd><dt><span class="term">"UNQUALIFIED" (qualifies=0, link=0 or 1, target=1 or &gt;1)</span></dt><dd><p>The mapping is not qualified for a source object. One or more
+      targets are found through the correlation logic. Detected during change
+      events and reconciliation. Default action: "DELETE".</p></dd><dt><span class="term">"TARGET_IGNORED" (qualifies=0, link=0 or 1, target=1)</span></dt><dd><p>The mapping is not qualified for a source object. One or more
+                targets are found through the correlation logic. Detected only
+                during source object changes. Default action: "IGNORE".</p></dd><dt><span class="term">"SOURCE_IGNORED" (qualifies=0, link=0, target=0)</span></dt><dd><p>The source object is unqualified (by validSource), no link, no
+               target is found. Detected during source object changes and
+               reconciliation. Default action: "IGNORE".</p></dd><dt><span class="term">"LINK_ONLY" (qualifies=n/a, link=1, target=0)</span></dt><dd><p>The source may or may not be qualified, a link is found, but
+           no target object is found. Detected only during source object
+           changes. Default action: "EXCEPTION".</p></dd><dt><span class="term">"ALL_GONE" (qualifies=n/a, link=0, no previous object available)</span></dt><dd><p>The source may or may not be qualified, no link is found, and
+               the server is unable to correlate, as the source cannot
+               supply the deleted object. Detected only during source object
+               changes. Default action: "IGNORE".</p></dd></dl></div><p>Based on the values assigned to objects during target reconciliation,
+    OpenIDM assigns situations, listed here with their default actions.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">"TARGET_IGNORED" (qualifies=0)</span></dt><dd><p>During target reconciliation the target becomes unqualified by the
+      "validTarget" script. Only detected during reconciliation. Default
+      action: "IGNORE"</p></dd><dt><span class="term">"UNASSIGNED" (qualifies=1, link=0)</span></dt><dd><p>A target object exists for which there is no link. Only detected
+      during reconciliation. Default action: "EXCEPTION".</p></dd><dt><span class="term">"CONFIRMED" (qualifies=1, link=1, source=1)</span></dt><dd><p>The mapping qualifies for a target object, and a link to a
+      source object exists. Detected only during reconciliation. Default
+      action: "UPDATE".</p></dd><dt><span class="term">"UNQUALIFIED" (qualifies=0, link=1, source=1, but source does not
+     qualify)</span></dt><dd><p>The mapping is not qualified (by validTarget) for a target object,
+      and there is a link from an existing source object where the source
+      exists. Detected during change events and reconciliation. Default
+      action: "DELETE".</p></dd><dt><span class="term">SOURCE_MISSING (qualifies=1, link=1, source=0)</span></dt><dd><p>The target qualifies and a link is found. But the source object is
+      missing. Detected during change events and reconciliation. Default action:
+      "DELETE".</p></dd></dl></div><p>The following sections reiterate in detail how OpenIDM assigns
+   situations during each of the two synchronization phases.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="source-reconciliation"/>10.6.2. Source Reconciliation</h2></div></div></div><p>OpenIDM starts reconciliation and LiveSync by reading a list of
+   objects from the resource. For reconciliation, the list includes all
+   objects available through the connector. For LiveSync, the list contains
+   only changed objects. The connector can filter objects out of the list, too.
+   You can filter objects out of the list by using the
+   <code class="literal">validSource</code> property.</p><p>OpenIDM then iterates over the list, checking each entry against the
+   <code class="literal">validSource</code> filter, classifying objects according to
+   their situations as described in <a class="xref" href="ch10s06.html#sync-situations" title="10.6.1. Synchronization Situations">Section 10.6.1, “Synchronization Situations”</a>. OpenIDM
+   uses the list of links for the current mapping to classify objects. Finally,
+   OpenIDM executes the action configured for the situation.</p><p>The following table shows how OpenIDM assigns the appropriate
+   situation during source reconciliation, depending on whether a valid
+   source exists (Source Qualifies), whether a link with the appropriate type
+   exists in the repository (Link Exists), and how many target objects are
+   found, either based on links or correlation results.</p><div class="table"><a id="d0e6949"/><p class="title"><strong>Table 10.1. Resolving Source Reconciliation Situations</strong></p><div class="table-contents"><table class="table" summary="Resolving Source Reconciliation Situations" width="100%" border="1"><colgroup><col class="c1"/><col class="c2"/><col class="c3"/><col class="c4"/><col class="c5"/><col class="c6"/><col class="c7"/><col class="c8"/></colgroup><thead><tr><th colspan="2" style="text-align: left">Source Qualifies?</th><th colspan="2" style="text-align: left">Link Exists?</th><th colspan="3" style="text-align: left">Target Objects
+       Found<a href="#ftn.d0e6969" class="footnote" id="d0e6969"><sup class="footnote">[a]</sup></a></th><th rowspan="2" style="text-align: left" valign="top">Situation</th></tr><tr><th>Yes</th><th>No</th><th>Yes</th><th>No</th><th>0</th><th>1</th><th>&gt; 1</th></tr></thead><tbody><tr><td> </td><td>X</td><td> </td><td> </td><td> </td><td>X</td><td> </td><td>TARGET_IGNORED</td></tr><tr><td> </td><td>X</td><td> </td><td>X</td><td> </td><td>X</td><td> </td><td>SOURCE_MISSING</td></tr><tr><td> </td><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>X</td><td>UNQUALIFIED</td></tr><tr><td> </td><td>X</td><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>UNQUALIFIED</td></tr><tr><td> </td><td>X</td><td>X</td><td> </td><td> </td><td>X</td><td> </td><td>TARGET_IGNORED</td></tr><tr><td> </td><td>X</td><td>X</td><td> </td><td> </td><td> </td><td>X</td><td>UNQUALIFIED</td></tr><tr><td>X</td><td> </td><td> </td><td>X</td><td>X</td><td> </td><td> </td><td>ABSENT</td></tr><tr><td>X</td><td> </td><td> </td><td>X</td><td> </td><td>X</td><td> </td><td>FOUND</td></tr><tr><td>X</td><td> </td><td> </td><td>X</td><td> </td><td> </td><td>X</td><td>AMBIGUOUS</td></tr><tr><td>X</td><td> </td><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>MISSING</td></tr><tr><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>X</td><td> </td><td>CONFIRMED</td></tr></tbody><tbody class="footnotes"><tr><td colspan="8"><div id="ftn.d0e6969" class="footnote"><p><a href="#d0e6969" class="para"><sup class="para">[a] </sup></a>If no link exists for the source object, then
+       OpenIDM executes a correlation query. If no previous object is available,
+       OpenIDM cannot correlate.</p></div></td></tr></tbody></table></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="target-reconciliation"/>10.6.3. Target Reconciliation</h2></div></div></div><p>During source reconciliation, OpenIDM cannot detect situations where
+   no source object exists, such as the UNASSIGNED situation. When no source
+   object exists, OpenIDM detects the situation during the second
+   reconciliation phase, target reconciliation. During target reconciliation,
+   OpenIDM iterates over all target objects that do not have a representation
+   on the source, checking each object against the
+   <code class="literal">validTarget</code> filter, determining the appropriate situation,
+   and executing the action configured for the situation.</p><p>The following table shows how OpenIDM assigns the appropriate
+   situation during target reconciliation, depending on whether a valid target
+   exists (Target Qualifies), whether a link with an appropriate type exists
+   in the repository (Link Exists), whether a source object exists
+   (Source Exists), and whether the source object qualifies (Source Qualifies).
+   Not all situations assigned during source reconciliation are assigned
+   during target reconciliation.</p><div class="table"><a id="d0e7187"/><p class="title"><strong>Table 10.2. Resolving Target Reconciliation Situations</strong></p><div class="table-contents"><table class="table" summary="Resolving Target Reconciliation Situations" width="100%" border="1"><colgroup><col class="c1"/><col class="c2"/><col class="c3"/><col class="c4"/><col class="c5"/><col class="c6"/><col class="c7"/><col class="c8"/><col class="c9"/></colgroup><thead><tr><th colspan="2" style="text-align: left">Target Qualifies?</th><th colspan="2" style="text-align: left">Link Exists?</th><th colspan="2" style="text-align: left">Source Exists?</th><th colspan="2" style="text-align: left">Source Qualifies?</th><th rowspan="2" style="text-align: left" valign="top">Situation</th></tr><tr><th>Yes</th><th>No</th><th>Yes</th><th>No</th><th>Yes</th><th>No</th><th>Yes</th><th>No</th></tr></thead><tbody><tr><td> </td><td>X</td><td> </td><td> </td><td> </td><td> </td><td> </td><td> </td><td>TARGET_IGNORED</td></tr><tr><td>X</td><td> </td><td> </td><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>UNASSIGNED</td></tr><tr><td>X</td><td> </td><td>X</td><td> </td><td>X</td><td> </td><td>X</td><td> </td><td>CONFIRMED</td></tr><tr><td>X</td><td> </td><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>X</td><td>UNQUALIFIED</td></tr><tr><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>X</td><td> </td><td> </td><td>SOURCE_MISSING</td></tr></tbody></table></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="autosync-and-livesync"/>10.6.4. Situations Specific to Automatic Synchronization and LiveSync</h2></div></div></div><p>Certain situations occur only during automatic synchronization
+      (when OpenIDM pushes changes made in the repository out to external
+      systems) and LiveSync (when OpenIDM polls external system change logs
+      for changes and updates the repository).</p><p>The following table shows the situations that pertain only
+      to automatic sync and LiveSync, when records are
+      <span class="emphasis"><em>deleted</em></span> from the source or target resource.</p><div class="table"><a id="d0e7335"/><p class="title"><strong>Table 10.3. Resolving Automatic Sync and LiveSync Delete Situations</strong></p><div class="table-contents"><table class="table" summary="Resolving Automatic Sync and LiveSync Delete Situations" width="100%" border="1"><colgroup><col class="c1"/><col class="c2"/><col class="c3"/><col class="c4"/><col class="c5"/><col class="c6"/><col class="c7"/><col class="c8"/></colgroup><thead><tr><th colspan="2" style="text-align: left">Source Qualifies?</th><th colspan="2" style="text-align: left">Link Exists?</th><th colspan="3" style="text-align: left">Target Objects
+                          Found<a href="#ftn.d0e7355" class="footnote" id="d0e7355"><sup class="footnote">[a]</sup></a></th><th rowspan="2" style="text-align: left" valign="top">Situation</th></tr><tr><th>Yes</th><th>No</th><th>Yes</th><th>No</th><th>0</th><th>1</th><th>&gt; 1</th></tr></thead><tbody><tr><td>N/A</td><td>N/A</td><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>LINK_ONLY</td></tr><tr><td>N/A</td><td>N/A</td><td> </td><td>X</td><td>X</td><td> </td><td> </td><td>ALL_GONE</td></tr><tr><td>X</td><td> </td><td> </td><td>X</td><td> </td><td> </td><td>X</td><td>AMBIGUOUS</td></tr><tr><td> </td><td>X</td><td> </td><td>X</td><td> </td><td> </td><td>X</td><td>UNQUALIFIED</td></tr></tbody><tbody class="footnotes"><tr><td colspan="8"><div id="ftn.d0e7355" class="footnote"><p><a href="#d0e7355" class="para"><sup class="para">[a] </sup></a>If no link exists for the source object, then
+                              OpenIDM executes a correlation query. If no previous object is available,
+                              OpenIDM cannot correlate.</p></div></td></tr></tbody></table></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="sync-actions"/>10.6.5. Synchronization Actions</h2></div></div></div><div class="variablelist"><p>Once OpenIDM has assigned a situation to an object, OpenIDM takes
+    the actions configured in the mapping. If no action is configured, then
+    OpenIDM takes the default action for the situation. OpenIDM supports the
+    following actions.</p><dl class="variablelist"><dt><span class="term">"CREATE"</span></dt><dd><p>Create and link a target object.</p></dd><dt><span class="term">"UPDATE"</span></dt><dd><p>Link and update a target object.</p></dd><dt><span class="term">"DELETE"</span></dt><dd><p>Delete and unlink the target object.</p></dd><dt><span class="term">"LINK"</span></dt><dd><p>Link the correlated target object.</p></dd><dt><span class="term">"UNLINK"</span></dt><dd><p>Unlink the linked target object.</p></dd><dt><span class="term">"EXCEPTION"</span></dt><dd><p>Flag the link situation as an exception.</p><p>Do <span class="emphasis"><em>not</em></span> use this action for LiveSync mappings.</p></dd><dt><span class="term">"IGNORE"</span></dt><dd><p>Do not change the link or target object state.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="script-actions"/>10.6.6. Providing a Script as an Action</h2></div></div></div><p>In addition to the static synchronization actions described in the
+      previous section, you can provide a script that is run in specific
+      synchronization situations. The following extract of a sample
+      <code class="filename">sync.json</code> file specifies that when a synchronization
+      operation assesses an entry as <code class="literal">ABSENT</code>, the workflow
+      named <code class="literal">managedUserApproval</code> is invoked. The parameters
+      for the workflow are passed in as properties of the <code class="literal">action</code>
+      parameter.</p><pre class="programlisting">
+{
+    "situation" : "ABSENT",
+    "action" : {
+        "workflowName" : "managedUserApproval",
+        "type" : "text/javascript",
+        "file" : "bin/defaults/script/workflow/workflow.js"
+    }
+}
+      </pre><p>The variables available to these scripts are described in
+      <span class="olink">
+      <em class="citetitle">Variables Available in Scripts</em></span> in the
+      <em class="citetitle">Scripting Appendix</em>.</p></div></div></body></html>

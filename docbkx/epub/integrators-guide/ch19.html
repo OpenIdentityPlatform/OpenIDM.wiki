@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 19. Troubleshooting</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-troubleshooting"/>Chapter 19. Troubleshooting</h1></div></div></div><a id="d0e12364" class="indexterm"/><p>When things are not working check this chapter for tips and answers.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="stops-when-backgrounded"/>19.1. OpenIDM Stopped in Background</h1></div></div></div><p>When you start OpenIDM in the background without having disabled the
+  text console, the job can stop immediately after startup.</p><pre class="screen">$ ./startup.sh &amp;
+[2] 346
+$ ./startup.sh
+Using OPENIDM_HOME:   /path/to/openidm
+Using OPENIDM_OPTS:   -Xmx1024m
+Using LOGGING_CONFIG:
+ -Djava.util.logging.config.file=/path/to/openidm/conf/logging.properties
+Using boot properties at /path/to/openidm/conf/boot/boot.properties
+-&gt; 
+
+[2]+  Stopped                 ./startup.sh</pre><p>To resolve this problem, make sure you remove
+  <code class="filename">openidm/bundle/org.apache.felix.shell.tui-1.4.1.jar</code>
+  before starting OpenIDM, and also remove Felix cache files in
+  <code class="filename">openidm/felix-cache/</code>.</p></div></div></body></html>

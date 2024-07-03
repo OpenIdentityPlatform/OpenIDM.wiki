@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.6. validate</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cli-validate"/>3.6. validate</h1></div></div></div><a id="d0e1522" class="indexterm"/><p>The <span class="command"><strong>validate</strong></span> subcommand validates all .json 
+  configuration files in the <code class="filename">openidm/conf/</code> directory.</p><p>Usage is as follows:</p><pre class="screen">
+$ ./cli.sh validate
+Using boot properties at /openidm/conf/boot/boot.properties
+...................................................................
+[Validating] Load JSON configuration files from:
+[Validating] 	/openidm/conf
+[Validating] audit.json .................................. SUCCESS
+[Validating] authentication.json ......................... SUCCESS
+[Validating] endpoint-getavailableuserstoassign.json ..... SUCCESS
+[Validating] endpoint-getprocessesforuser.json ........... SUCCESS
+[Validating] endpoint-gettasksview.json .................. SUCCESS
+[Validating] endpoint-securityQA.json .................... SUCCESS
+[Validating] endpoint-siteIdentification.json ............ SUCCESS
+[Validating] endpoint-usernotifications.json ............. SUCCESS
+[Validating] managed.json ................................ SUCCESS
+[Validating] policy.json ................................. SUCCESS
+[Validating] process-access.json ......................... SUCCESS
+[Validating] provisioner.openicf-ldap.json ............... SUCCESS
+[Validating] provisioner.openicf-xml.json ................ SUCCESS
+[Validating] repo.orientdb.json .......................... SUCCESS
+[Validating] router.json ................................. SUCCESS
+[Validating] schedule-recon.json ......................... SUCCESS
+[Validating] schedule-reconcile_systemXmlAccounts_managedUser.json  SUCCESS
+[Validating] scheduler.json .............................. SUCCESS
+[Validating] sync.json ................................... SUCCESS
+[Validating] ui-configuration.json ....................... SUCCESS
+[Validating] ui-countries.json ........................... SUCCESS
+[Validating] ui-secquestions.json ........................ SUCCESS
+[Validating] workflow.json ............................... SUCCESS
+  </pre></div></body></html>

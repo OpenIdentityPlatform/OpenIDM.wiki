@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.4. Verifying the Health of an OpenIDM System</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="system-healthcheck"/>2.4. Verifying the Health of an OpenIDM System</h1></div></div></div><a id="d0e1042" class="indexterm"/><p>Due to the highly modular, configurable nature of OpenIDM, it is often 
+  difficult to assess whether a system has started up successfully, or whether 
+  the system is ready and stable after dynamic configuration changes have been 
+  made.</p><p>OpenIDM provides a configurable health check service that verifies 
+  that the required modules and services for an operational system are up and 
+  running. During system startup, OpenIDM checks that these modules and 
+  services are available and reports on whether any requirements for an 
+  operational system have not been met. If dynamic configuration changes are 
+  made, OpenIDM rechecks that the required modules and services are functioning 
+  so that system operation is monitored on an ongoing basis.</p><p>The health check service reports on the state of the OpenIDM system and 
+  outputs this state to the console and to the log files. The system can be in 
+  one of the following states:</p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">STARTING</code> - OpenIDM is starting up</td></tr><tr><td><code class="literal">ACTIVE_READY</code> - all of the specified requirements 
+   have been met to consider the OpenIDM system ready</td></tr><tr><td><code class="literal">ACTIVE_NOT_READY</code> - one or more of the specified 
+   requirements have not been met and the OpenIDM system is not considered ready
+   </td></tr><tr><td><code class="literal">STOPPING</code> - OpenIDM is shutting down</td></tr></table><p>By default, OpenIDM checks the following modules and services:</p><p><span class="bold"><strong>Required Modules</strong></span></p><pre class="screen">
+"org.forgerock.openicf.framework.connector-framework"
+"org.forgerock.openicf.framework.connector-framework-internal"
+"org.forgerock.openicf.framework.connector-framework-osgi"
+"org.forgerock.openidm.audit"
+"org.forgerock.openidm.core"
+"org.forgerock.openidm.enhanced-config"
+"org.forgerock.openidm.external-email"
+"org.forgerock.openidm.external-rest"
+"org.forgerock.openidm.filter"
+"org.forgerock.openidm.httpcontext"
+"org.forgerock.openidm.infoservice"
+"org.forgerock.openidm.policy"
+"org.forgerock.openidm.provisioner"
+"org.forgerock.openidm.provisioner-openicf"
+"org.forgerock.openidm.repo"
+"org.forgerock.openidm.restlet"
+"org.forgerock.openidm.smartevent"
+"org.forgerock.openidm.system"
+"org.forgerock.openidm.ui"
+"org.forgerock.openidm.util"
+"org.forgerock.commons.org.forgerock.json.resource"
+"org.forgerock.commons.org.forgerock.json.resource.restlet"
+"org.forgerock.commons.org.forgerock.restlet"
+"org.forgerock.commons.org.forgerock.util"
+"org.forgerock.openidm.security-jetty"
+"org.forgerock.openidm.jetty-fragment"
+"org.forgerock.openidm.quartz-fragment"
+"org.ops4j.pax.web.pax-web-extender-whiteboard"
+"org.forgerock.openidm.scheduler"
+"org.ops4j.pax.web.pax-web-jetty-bundle"
+"org.forgerock.openidm.repo-jdbc"
+"org.forgerock.openidm.repo-orientdb"
+"org.forgerock.openidm.config"
+"org.forgerock.openidm.crypto"  
+  </pre><p><span class="bold"><strong>Required Services</strong></span></p><pre class="screen">
+"org.forgerock.openidm.config"
+"org.forgerock.openidm.provisioner"
+"org.forgerock.openidm.provisioner.openicf.connectorinfoprovider"
+"org.forgerock.openidm.external.rest"
+"org.forgerock.openidm.audit"
+"org.forgerock.openidm.policy"
+"org.forgerock.openidm.managed"
+"org.forgerock.openidm.script"
+"org.forgerock.openidm.crypto"
+"org.forgerock.openidm.recon"
+"org.forgerock.openidm.info"
+"org.forgerock.openidm.router"
+"org.forgerock.openidm.scheduler"
+"org.forgerock.openidm.scope"
+"org.forgerock.openidm.taskscanner"
+     </pre><p>You can replace this list, or add to it, by adding the following lines 
+  to the <code class="filename">openidm/conf/boot/boot.properties</code> file:</p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">"openidm.healthservice.reqbundles"</code> - overrides 
+   the default required bundles. Bundles are specified as a list of symbolic 
+   names, separated by commas.</td></tr><tr><td><code class="literal">"openidm.healthservice.reqservices"</code> - overrides 
+   the default required services. Services are specified as a list of symolic 
+   names, separated by commas.</td></tr><tr><td><code class="literal">"openidm.healthservice.additionalreqbundles"</code> - 
+   specifies required bundles (in addition to the default list). Bundles are 
+   specified as a list of symbolic names, separated by commas.</td></tr><tr><td><code class="literal">"openidm.healthservice.additionalreqservices"</code> - 
+   specifies required services (in addition to the default list). Services are 
+   specified as a list of symbolic names, separated by commas.</td></tr></table><p>By default, OpenIDM gives the system ten seconds to start up all 
+  the required bundles and services, before the system readiness is assessed. 
+  Note that this is not the total start time, but the time required to complete 
+  the service startup after the framework has started. You can change this 
+  default by setting the value of the <code class="literal">servicestartmax</code> 
+  property (in miliseconds) in the 
+  <code class="filename">openidm/conf/boot/boot.properties</code> file. This example 
+  sets the startup time to five seconds.</p><pre class="screen">openidm.healthservice.servicestartmax=5000</pre><p>The health check service works in tandem with the scriptable information 
+  service. For more information see <a class="xref" href="ch02s03.html" title="2.3. Obtaining Information About an OpenIDM Instance">Section 2.3, “Obtaining Information About an OpenIDM Instance”</a>.</p></div></body></html>

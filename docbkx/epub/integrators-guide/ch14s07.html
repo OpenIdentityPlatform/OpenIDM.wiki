@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.7. Protect Sensitive REST Interface URLs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="security-urls"/>14.7. Protect Sensitive REST Interface URLs</h1></div></div></div><p>Although the repository is accessible directly by default, since
+  anything attached to the router is accessible with the default policy,
+  avoid direct HTTP access in production. If you do not need such access,
+  deny it in the authorization policy to reduce the attack surface.</p><p>Similarly deny direct HTTP access to system objects in production,
+  particularly access to <code class="literal">action</code>. As a rule of thumb, do not 
+  expose anything that is not used in production. The main public interfaces 
+  over HTTP are <code class="literal">/openidm/managed/</code> and <code class="literal">/openidm/config/</code>.
+  Other URIs are triggered indirectly, or are for internal consumption.</p><p>OpenIDM supports native query expressions on the JDBC repository and it 
+  is possible to enable these over HTTP, for example:</p><pre class="screen">$curl 
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ "http://localhost:8080/openidm/managed/user?_queryExpression=select+*+from+managedobjects"</pre><p>By default, direct HTTP access to native queries is disallowed, and 
+  should remain so in production systems. To enable native queries on the JDBC 
+  repository over HTTP, specifically for testing or development purposes, 
+  remove the custom authorization call from the router authorization script 
+  (<code class="filename">openidm/script/router-authz.js</code>).</p><pre class="screen">"customAuthz" : "disallowQueryExpression()"</pre><p>Remember to remove the comma at the end of the preceding line as 
+  well.</p><p>See the chapter on <span class="olink"><em class="citetitle">Managing
+  Authentication, Authorization &amp; RBAC</em></span> for an example
+  showing how to protect sensitive URLs.</p></div></body></html>

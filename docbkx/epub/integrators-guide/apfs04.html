@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>F.4. Places to Trigger Scripts</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="script-places"/>F.4. Places to Trigger Scripts</h1></div></div></div><p>Scripts can be triggered at different places, by different events.
+        </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">In <code class="filename">openidm/conf/sync.json</code>
+                </span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">Triggered by situation</span></dt><dd><p>onCreate, onUpdate, onDelete, onLink, onUnlink</p></dd><dt><span class="term">Object filter</span></dt><dd><p>vaildSource, validTarget</p></dd><dt><span class="term">Correlating objects</span></dt><dd><p>correlationQuery</p></dd><dt><span class="term">Triggered on any reconciliation</span></dt><dd><p>result</p></dd><dt><span class="term">Scripts inside properties</span></dt><dd><p>condition, transform</p><p><code class="literal">sync.json</code> supports only one script
+                                    per hook. If multiple scripts are defined for the same hook, only the last
+                                    one is kept.
+                                </p></dd></dl></div></dd><dt><span class="term">In <code class="filename">openidm/conf/managed.json</code>
+                </span></dt><dd><p>onCreate, onRead, onUpdate, onDelete, onValidate,
+                        onRetrieve and onStore
+                    </p><p><code class="literal">managed.json</code> supports only one script
+                        per hook. If multiple scripts are defined for the same hook, only the last
+                        one is kept.
+                    </p></dd><dt><span class="term">In <code class="filename">openidm/conf/router.json</code>
+                </span></dt><dd><p>onRequest, onResponse, onFailure</p><p><code class="literal">router.json</code> supports multiple scripts per hook.
+                    </p></dd></dl></div></div></body></html>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.3. Configuring Connectors</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openicf-provisioner-conf"/>9.3. Configuring Connectors</h1></div></div></div><p>Connectors are configured through the OpenICF provisioner service. 
+  Each connector configuration is stored in a file in the 
+  <code class="filename">openidm/conf/</code> folder or under the same URL respectively. 
+  Configuration files are named
+  <code class="filename">openidm/conf/provisioner.openicf-<em class="replaceable"><code>name</code></em></code>
+  where <em class="replaceable"><code>name</code></em> corresponds to the name of the
+  connector. <span class="emphasis"><em>Do not include dash characters ( <code class="literal">-</code> )
+  in the connector <em class="replaceable"><code>name</code></em>.</em></span> A number of 
+  sample connectors are available in the <code class="filename">openidm/samples/provisioners
+  </code> directory. To use these connectors, edit the configuration files 
+  as required, and copy them to the <code class="filename">openidm/conf</code> directory.
+  </p><p>The following example shows an OpenICF provisioner service
+  configuration for an XML file resource.</p><pre class="programlisting">{
+ "name"                    : "xml",
+ "connectorRef"            : <a class="link" href="ch09s03.html#connector-reference" title="Connector Reference">connector-ref-object</a>,
+ "poolConfigOption"        : <a class="link" href="ch09s03.html#pool-configuration-option" title="Pool Configuration Option">pool-config-option-object</a>,
+ "operationTimeout"        : <a class="link" href="ch09s03.html#operation-timeout" title="Operation Timeout">operation-timeout-object</a>,
+ "configurationProperties" : <a class="link" href="ch09s03.html#configuration-properties" title="Configuration Properties">configuration-properties-object</a>,
+ "objectTypes"             : <a class="link" href="ch09s03.html#object-types" title="Object Types">object-types-object</a>,
+ "operationOptions"        : <a class="link" href="ch09s03.html#operation-options" title="Operation Options">operation-options-object</a>
+}</pre><div class="variablelist"><a id="connector-reference"/><p class="title"><strong>Connector Reference</strong></p><p>The following example shows a connector reference object.</p><pre class="programlisting">
+{
+  "bundleName"       : "org.forgerock.openicf.connectors.file.xml",
+  "bundleVersion"    : "",
+  "connectorName"    : "com.forgerock.openicf.xml.XMLConnector",
+  "connectorHostRef" : "host"
+}</pre><dl class="variablelist"><dt><span class="term">bundleName</span></dt><dd><p>string, required</p><p>The <em class="replaceable"><code>ConnectorBundle-Name</code></em> of the OpenICF
+     connector.</p></dd><dt><span class="term">bundleVersion</span></dt><dd><p>string, required</p><p>The <em class="replaceable"><code>ConnectorBundle-Version</code></em> of the
+     OpenICF connector.</p></dd><dt><span class="term">connectorName</span></dt><dd><p>string, required</p><p>The Connector implementation class name.</p></dd><dt><span class="term">connectorHostRef</span></dt><dd><p>string, optional</p><p>The name of the RemoteConnectorServer object.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>If the connector server is local and the connector .jar is
+       installed in <code class="filename">openidm/bundle/</code> (currently not recommended), then the value
+       must be
+       <code class="literal">"osgi:service/org.forgerock.openicf.framework.api.osgi.ConnectorManager"</code>.</p></li><li class="listitem"><p>If the connector server is local and the connector .jar is
+       installed in <code class="filename">openidm/connectors/</code>, then the value
+       must be <code class="literal">"#LOCAL"</code>. This is currently the default location.</p></li></ul></div></dd></dl></div><div class="variablelist"><a id="pool-configuration-option"/><p class="title"><strong>Pool Configuration Option</strong></p><p>The following example shows a pool configuration option object
+   for the connection pool between OpenIDM and the OpenICF connector
+   server.</p><pre class="programlisting">
+{
+  "maxObjects"                 : 10,
+  "maxIdle"                    : 10,
+  "maxWait"                    : 150000,
+  "minEvictableIdleTimeMillis" : 120000,
+  "minIdle"                    : 1
+}</pre><dl class="variablelist"><dt><span class="term">maxObjects</span></dt><dd><p>Maximum number of idle and active objects.</p></dd><dt><span class="term">maxIdle</span></dt><dd><p>Maximum number of idle objects</p></dd><dt><span class="term">maxWait</span></dt><dd><p>The maximum time in milliseconds which the pool waits for an object
+     before timing out. Zero means never time out.</p></dd><dt><span class="term">minEvictableIdleTimeMillis</span></dt><dd><p>Maximum time in milliseconds an object can be idle before it is
+     removed. Zero means never time out.</p></dd><dt><span class="term">minIdle</span></dt><dd><p>The minimum number of idle objects.</p></dd></dl></div><div class="variablelist"><a id="operation-timeout"/><p class="title"><strong>Operation Timeout</strong></p><p>This configuration sets the timeout per operation type.</p><pre class="programlisting">
+{
+  "CREATE"              : -1,
+  "TEST"                : -1,
+  "AUTHENTICATE"        : -1,
+  "SEARCH"              : -1,
+  "VALIDATE"            : -1,
+  "GET"                 : -1,
+  "UPDATE"              : -1,
+  "DELETE"              : -1,
+  "SCRIPT_ON_CONNECTOR" : -1,
+  "SCRIPT_ON_RESOURCE"  : -1,
+  "SYNC"                : -1,
+  "SCHEMA"              : -1
+}</pre><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>operation-name</code></em></span></dt><dd><p>Timeout in milliseconds</p><p>A value of <code class="literal">-1</code> disables the timeout.</p></dd></dl></div><div class="variablelist"><a id="configuration-properties"/><p class="title"><strong>Configuration Properties</strong></p><p>This object contains the configuration for the connection between
+   the connection server and the resource, and is therefore resource
+   specific.</p><p>The following example shows a configuration properties object for
+   the default XML sample resource connector.</p><pre class="programlisting">
+{
+  "xsdIcfFilePath": "samples/sample1/data/resource-schema-1.xsd",
+  "xsdFilePath": "samples/sample1/data/resource-schema-extension.xsd",
+  "xmlFilePath": "samples/sample1/data/xmlConnectorData.xml"
+ }</pre><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>property</code></em></span></dt><dd><p>Individual properties depend on the type of connector.</p></dd></dl></div><div class="variablelist"><a id="object-types"/><p class="title"><strong>Object Types</strong></p><a id="d0e3929" class="indexterm"/><p>This configuration object specifies the supported object types. The
+   property name defines the <code class="literal">objectType</code> used in the
+   URI: <code class="literal">system/$<em class="replaceable"><code>systemName</code></em>/$<em class="replaceable"><code>objectType</code></em></code></p><p>The configuration is based on <a class="link" href="http://tools.ietf.org/html/draft-zyp-json-schema-03" target="_blank">JSON
+   Schema</a> with extensions described below.</p><p>Attribute names which start and/or end with <code class="literal">__</code> are
+   resource type specific attributes used by OpenICF for particular
+   purposes, such as <code class="literal">__NAME__</code> as the naming attribute
+   for objects on a resource.</p><pre class="programlisting">
+{
+  "account" :
+  {
+    "$schema" : "http://json-schema.org/draft-03/schema",
+    "id" : "__ACCOUNT__",
+    "type" : "object",
+    "nativeType" : "__ACCOUNT__",
+    "properties" :
+    {
+      "name" :
+      {
+        "type" : "string",
+        "nativeName" : "__NAME__",
+        "nativeType" : "JAVA_TYPE_PRIMITIVE_LONG",
+        "flags" :
+        [
+          "NOT_CREATABLE",
+          "NOT_UPDATEABLE",
+          "NOT_READABLE",
+          "NOT_RETURNED_BY_DEFAULT"
+        ]
+      },
+      "groups" :
+      {
+        "type" : "array",
+        "items" :
+        {
+          "type" : "string",
+          "nativeType" : "string"
+        },
+        "nativeName" : "__GROUPS__",
+        "nativeType" : "string",
+        "flags" :
+        [
+          "NOT_RETURNED_BY_DEFAULT"
+        ]
+      },                
+      "givenName" : {
+         "type" : "string",
+         "nativeName" : "givenName",
+         "nativeType" : "string"
+         },
+    }
+  }
+}</pre><dl class="variablelist"><dt><span class="term">Object Level Extensions</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">nativeType</span></dt><dd><p>string, optional</p><p>The native OpenICF object type.</p></dd></dl></div></dd><dt><span class="term">Property Level Extensions</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">nativeType</span></dt><dd><p>string, optional</p><p>The native OpenICF attribute type.</p></dd><dt><span class="term">nativeName</span></dt><dd><p>string, optional</p><p>The native OpenICF attribute name.</p></dd><dt><span class="term">flags</span></dt><dd><p>string, optional</p><p>The native OpenICF attribute flags. The
+        <em class="replaceable"><code>required</code></em> and
+        <em class="replaceable"><code>multivalued</code></em> flags are defined by the JSON
+        schema.</p><pre class="literallayout"><em class="replaceable"><code>required</code></em> = <code class="literal">"required" : true</code></pre><pre class="literallayout"><em class="replaceable"><code>multivalued</code></em> = <code class="literal">"type" : "array"</code></pre></dd></dl></div></dd></dl></div><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>Avoid using the dash character ( <code class="literal">-</code> ) in property
+   names, like <code class="literal">last-name</code>, as dashes in names make
+   JavaScript syntax more complex. If you cannot avoid the dash, then write
+   <code class="literal">source['last-name']</code> instead of
+   <code class="literal">source.last-name</code> in the java script scripts.</p></div><div class="variablelist"><a id="operation-options"/><p class="title"><strong>Operation Options</strong></p><p>Operation options define how to act on specified operations.
+   You can for example deny operations on specific resources to avoid
+   OpenIDM accidentally updating a read-only resource during a synchronization
+   operation.</p><pre class="programlisting">
+{
+  "SYNC" :
+  {
+    "denied" : true,
+    "onDeny" : "DO_NOTHING",
+    "objectFeatures" :
+    {
+      "__ACCOUNT__" :
+      {
+        "denied" : true,
+        "onDeny" : "THROW_EXCEPTION",
+        "operationOptionInfo" :
+        {
+          "$schema" : "http://json-schema.org/draft-03/schema",
+          "id" : "FIX_ME",
+          "type" : "object",
+          "properties" :
+          {
+            "_OperationOption-float" :
+            {
+               "type" : "number",
+               "nativeType" : "JAVA_TYPE_PRIMITIVE_FLOAT"
+            }
+          }
+        }
+      },
+      "__GROUP__" :
+      {
+        "denied" : false,
+        "onDeny" : "DO_NOTHING"
+      }
+    }
+  }
+}</pre><div class="itemizedlist"><p>The list of operations is as follows.</p><ul class="itemizedlist"><li class="listitem"><p><code class="literal">AUTHENTICATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/AuthenticationApiOp.html" target="_blank">AuthenticationApiOp</a></p></li><li class="listitem"><p><code class="literal">CREATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/CreateApiOp.html" target="_blank">CreateApiOp</a></p></li><li class="listitem"><p><code class="literal">DELETE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/DeleteApiOp.html" target="_blank">DeleteApiOp</a></p></li><li class="listitem"><p><code class="literal">GET</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/GetApiOp.html" target="_blank">GetApiOp</a></p></li><li class="listitem"><p><code class="literal">RESOLVEUSERNAME</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ResolveUsernameApiOp.html" target="_blank">ResolveUsernameApiOp</a></p></li><li class="listitem"><p><code class="literal">SCHEMA</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/SchemaApiOp.html" target="_blank">SchemaApiOp</a></p></li><li class="listitem"><p><code class="literal">SCRIPT_ON_CONNECTOR</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ScriptOnConnectorApiOp.html" target="_blank">ScriptOnConnectorApiOp</a></p></li><li class="listitem"><p><code class="literal">SCRIPT_ON_RESOURCE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ScriptOnResourceApiOp.html" target="_blank">ScriptOnResourceApiOp</a></p></li><li class="listitem"><p><code class="literal">SEARCH</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/SearchApiOp.html" target="_blank">SearchApiOp</a></p></li><li class="listitem"><p><code class="literal">SYNC</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/SyncApiOp.html" target="_blank">SyncApiOp</a></p></li><li class="listitem"><p><code class="literal">TEST</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/TestApiOp.html" target="_blank">TestApiOp</a></p></li><li class="listitem"><p><code class="literal">UPDATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/UpdateApiOp.html" target="_blank">UpdateApiOp</a></p></li><li class="listitem"><p><code class="literal">VALIDATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ValidateApiOp.html" target="_blank">ValidateApiOp</a></p></li></ul></div><dl class="variablelist"><dt><span class="term">denied</span></dt><dd><p>boolean, optional</p><p>This property prevents operation execution if the value is
+     <code class="literal">true</code>.</p></dd><dt><span class="term">onDeny</span></dt><dd><p>string, optional</p><p>If <code class="literal">denied</code> is <code class="literal">true</code>, then the
+     service uses this value. Default value:
+     <code class="literal">DO_NOTHING</code>.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">DO_NOTHING</code>: On operation the service does
+       nothing.</p></li><li class="listitem"><p><code class="literal">THROW_EXCEPTION</code>: On operation the service
+       throws a  <code class="literal">ForbiddenException</code> exception.</p></li></ul></div></dd></dl></div></div></body></html>

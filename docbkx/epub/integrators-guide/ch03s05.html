@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.5. keytool</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cli-keytool"/>3.5. keytool</h1></div></div></div><a id="d0e1472" class="indexterm"/><p>The <span class="command"><strong>keytool</strong></span> subcommand exports or imports 
+   private key values.</p><p>The Java <span class="command"><strong>keytool</strong></span> command enables you to export and 
+   import public keys and certificates, but not private keys. The OpenIDM 
+   <span class="command"><strong>keytool</strong></span> subcommand provides this functionality.</p><p>Usage is as follows:</p><pre class="screen">./cli.sh keytool [--export, --import] <em class="replaceable"><code>alias</code></em>
+  </pre><p>For example, to export the default OpenIDM symmetric key, run the 
+  following command:</p><pre class="screen">$ ./cli.sh keytool --export openidm-sym-default
+Using boot properties at /openidm/conf/boot/boot.properties
+Use KeyStore from: /openidm/security/keystore.jceks
+Please enter the password: 
+[OK] Secret key entry with algorithm AES
+AES:606d80ae316be58e94439f91ad8ce1c0
+  </pre><p>The default keystore password is <code class="literal">changeit</code>. You 
+  should change this password after installation.</p><p>To import a new secret key named <em class="replaceable"><code>my-new-key</code></em>, 
+  run the following command:</p><pre class="screen">$ ./cli.sh keytool --import my-new-key
+Using boot properties at /openidm/conf/boot/boot.properties
+Use KeyStore from: /openidm/security/keystore.jceks
+Please enter the password: 
+Enter the key: 
+AES:606d80ae316be58e94439f91ad8ce1c0
+  </pre><p>If a secret key of that name already exists, OpenIDM returns the 
+  following error:</p><pre class="screen">"KeyStore contains a key with this alias"</pre></div></body></html>

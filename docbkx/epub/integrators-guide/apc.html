@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Appendix C. Data Models and Objects Reference</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="appendix"><div class="titlepage"><div><div><h1 class="title"><a id="appendix-objects"/>Appendix C. Data Models and Objects Reference</h1></div></div></div><p>OpenIDM allows you to customize a variety of objects that can be
+ addressed via a URL or URI, and that have a common set of functions that
+ OpenIDM can perform on them such as CRUD, query, and action.</p><p>Depending on how you intend to use them, different objects are
+ appropriate.</p><div class="table"><a id="table-object-types"/><p class="title"><strong>Table C.1. OpenIDM Objects</strong></p><div class="table-contents"><a id="d0e13230" class="indexterm"/><table class="table" summary="OpenIDM Objects" width="100%" border="1"><colgroup><col/><col/><col/></colgroup><thead><tr><th>Object Type</th><th>Intended Use</th><th>Special Functionality</th></tr></thead><tbody><tr><td>Managed objects</td><td>Serve as targets and sources for synchronization, and to build
+     virtual identities.</td><td>Provide appropriate auditing, script hooks, declarative mappings
+     and so forth in addition to the REST interface.</td></tr><tr><td>Configuration objects</td><td>Ideal for look-up tables or other custom configuration, which
+     can be configured externally like any other system configuration.</td><td>Adds file view, REST interface, and so forth</td></tr><tr><td>Repository objects</td><td>The equivalent of arbitrary database table access. Appropriate
+     for managing data purely through the underlying data store or repository 
+     API.</td><td>Persistence and API access</td></tr><tr><td>System objects</td><td>Representation of target resource objects, such as accounts,
+     but also resource objects such as groups.</td><td> </td></tr><tr><td>Audit objects</td><td>Houses audit data in the OpenIDM internal repository.</td><td> </td></tr><tr><td>Links</td><td>Defines a relation between two objects.</td><td> </td></tr></tbody></table></div></div><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="managed-objects"/>C.1. Managed Objects</h1></div></div></div><a id="d0e13293" class="indexterm"/><p>A <em class="firstterm">managed object</em> in OpenIDM is an object which
+  represents the identity-related data managed by OpenIDM. Managed objects
+  are stored by OpenIDM in its data store. All managed objects are JSON-based
+  data structures.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="managed-object-schema"/>C.1.1. Managed Object Schema</h2></div></div></div><p>Managed objects have an associated schema to enforce a specific
+   data structure. Schema is specified using the <a class="link" href="http://tools.ietf.org/html/draft-zyp-json-schema-03" target="_blank">JSON
+   Schema</a> specification. This is currently an Internet-Draft, with
+   implementations in multiple programming languages.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-object-reserved-properties"/>C.1.1.1. Managed Object Reserved Properties</h3></div></div></div><p>Top-level properties in a managed object that begin with an underscore
+    ( <code class="literal">_</code> ) are reserved by OpenIDM for internal use, and are
+    not explicitly part of its schema. Internal properties are read-only, and
+    are ignored when provided by the REST API client.</p><div class="variablelist"><p>The following properties exist for all managed objects in
+     OpenIDM.</p><dl class="variablelist"><dt><span class="term">_id</span></dt><dd><p>string</p><p>The unique identifier for the object. This value forms a part
+       of the managed object's URI.</p></dd><dt><span class="term">_rev</span></dt><dd><p>string</p><p>The revision of the object. This is the same value that is
+       exposed as the object's ETag through the REST API. The content of this
+       attribute is not defined. No consumer should make any assumptions
+       of its content beyond equivalence comparison. This attribute may
+       be provided by the underlying data store.</p></dd><dt><span class="term">_schema_id</span></dt><dd><p>string</p><p>The a reference to the schema object that the managed object
+       is associated with.</p></dd><dt><span class="term">_schema_rev</span></dt><dd><p>string</p><p>The revision of the schema that was used for validation when
+       the object was last stored.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-object-schema-validation"/>C.1.1.2. Managed Object Schema Validation</h3></div></div></div><p>Schema validation is performed unequivocally whenever an object
+    is stored, and conditionally whenever an object is retrieved from the
+    data store and exhibits a <code class="literal">_schema_rev</code> value that
+    differs from the <code class="literal">_rev</code> of the schema that the OpenIDM
+    instance currently has for that managed object type. Whenever schema
+    validation is performed, the <code class="literal">_schema_rev</code> of the object
+    is updated to contain the <code class="literal">_rev</code> value of the current
+    schema.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-object-derived-properties"/>C.1.1.3. Managed Object Derived Properties</h3></div></div></div><p>Properties can be defined to be strictly derived from other
+    properties within the object. This allows computed and composite
+    values to be created in the object. Whenever an object undergoes a
+    change, all derived properties are recomputed. The values of derived
+    properties are stored in the data store, and are not recomputed upon
+    retrieval.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="managed-object-data-consistency"/>C.1.2. Data Consistency</h2></div></div></div><p>Single-object operations shall be consistent within the scope of
+   the operation performed, limited by capabilities of the underlying
+   data store. Bulk operations shall not have any consistency
+   guarantees. OpenIDM does not expose any transactional semantics
+   in the managed object access API.</p><p>All access through the REST API uses the ETag and associated
+   conditional headers: <code class="literal">If-Match</code>,
+   <code class="literal">If-None-Match</code>. In operations that
+   modify model objects, conditional headers are mandatory.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="managed-object-triggers"/>C.1.3. Managed Object Triggers</h2></div></div></div><p><em class="firstterm">Triggers</em> are user-definable functions that
+   validate or modify object or property state.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-object-state-triggers"/>C.1.3.1. State Triggers</h3></div></div></div><p>Managed objects are resource-oriented. A set of triggers is
+    defined to intercept the supported request methods on managed
+    objects. Such triggers are intended to perform authorization, redact,
+    or modify objects before the action is performed. The object
+    being operated on is in scope for each trigger, meaning that the
+    object is retrieved by the data store before the trigger is fired.</p><p>If retrieval of the object fails, the failure occurs before any
+    trigger is called. Triggers are executed before any optimistic
+    concurrency mechanisms are invoked. The reason for this is to
+    prevent a potential attacker from getting information about an
+    object (including its presence in the data store) before
+    authorization is applied.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">onCreate</span></dt><dd><p>Called upon a request to create a new object. Throwing an
+       exception causes the create to fail.</p></dd><dt><span class="term">onRead</span></dt><dd><p>Called upon a request to retrieve a whole object or portion of
+       an object. Throwing an exception causes the object to not be
+       included in the result. This method is also called when lists of
+       objects are retrieved via requests to its container object; in this
+       case, only the requested properties are included in the object.
+       Allows for uniform access control for retrieval of objects,
+       regardless of the method in which they were requested.</p></dd><dt><span class="term">onUpdate</span></dt><dd><p>Called upon a request to store an object. The "old" and "new"
+       objects are in-scope for the trigger. The "old" object represents a
+       complete object as retrieved from the data store. The trigger can
+       elect to change "new" object properties. If as a result of the
+       trigger the object's "old" and "new" values are identical (that is,
+       update is reverted), the update ends prematurely, though
+       successfully. Throwing an exception causes the update to fail.</p></dd><dt><span class="term">onDelete</span></dt><dd><p>Called upon a request to delete an object. Throwing an
+       exception causes the deletion to fail.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-object-storage-triggers"/>C.1.3.2. Object Storage Triggers</h3></div></div></div><div class="variablelist"><p>An object-scoped trigger applies to an entire object. Unless
+    otherwise specified, the object itself is in scope for the trigger.</p><dl class="variablelist"><dt><span class="term">onValidate</span></dt><dd><p>Validates an object prior to its storage in the data store.
+           Throws an exception in the event of a validation failure.</p></dd><dt><span class="term">onRetrieve</span></dt><dd><p>Called when an object is retrieved from the data store.
+       Typically used to transform an object after it has been retrieved
+       (for example decryption, JIT data conversion).</p></dd><dt><span class="term">onStore</span></dt><dd><p>Called just prior to when an object is stored in the data
+        store. Typically used to transform an object just prior to its
+        storage (for example, encryption).</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-object-property-storage-triggers"/>C.1.3.3. Property Storage Triggers</h3></div></div></div><p>A property-scoped trigger applies to a specific property within
+    an object. Only the property itself is in scope for the trigger. No
+    other properties in the object should be accessed during execution
+    of the trigger. Unless otherwise specified, the order of execution
+    of property-scoped triggers is intentionally left undefined.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">onValidate</span></dt><dd><p>Validates a given property value after its retrieval from and
+       prior to its storage in the data store. Throws an exception in the
+       event of a validation failure.</p></dd><dt><span class="term">onRetrieve</span></dt><dd><p>Called after an object is retrieved from the data store.
+       Typically used to transform a given property after its object's
+       retrieval.</p></dd><dt><span class="term">onStore</span></dt><dd><p>Called prior to when an object is stored in the data store.
+           Typically used to transform a given property prior to its
+           object's storage.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-object-storage-trigger-sequences"/>C.1.3.4. Storage Trigger Sequences</h3></div></div></div><p>Triggers are executed in the following order:</p><div class="orderedlist"><a id="managed-object-retrieval-sequence"/><p class="title"><strong>Object Retrieval Sequence</strong></p><ol class="orderedlist"><li class="listitem"><p>Retrieve the raw object from the data store</p></li><li class="listitem"><p>Call object <code class="literal">onRetrieve</code> trigger</p></li><li class="listitem"><p>Per-property within the object:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Call property <code class="literal">onRetrieve</code> trigger</p></li><li class="listitem"><p>Perform schema validation if <code class="literal">_schema_rev</code>
+        does not match (see the <a class="link" href="apc.html#managed-object-schema-validation" title="C.1.1.2. Managed Object Schema Validation"><em class="citetitle">Schema
+        Validation</em></a> section)</p></li></ul></div></li></ol></div><div class="orderedlist"><a id="managed-object-storage-sequence"/><p class="title"><strong>Object Storage Sequence</strong></p><ol class="orderedlist"><li class="listitem"><p>Per-property within the object:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Call property <code class="literal">onValidate</code> trigger</p></li><li class="listitem"><p>Call object <code class="literal">onValidate</code> trigger</p></li></ul></div></li><li class="listitem"><p>Per-property trigger within the object:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Call property <code class="literal">onStore</code> trigger</p></li><li class="listitem"><p>Call object <code class="literal">onStore</code> trigger</p></li><li class="listitem"><p>Store the object with any resulting changes to the data
+          store</p></li></ul></div></li></ol></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="managed-object-encryption"/>C.1.4. Managed Object Encryption</h2></div></div></div><p>Sensitive object properties can be encrypted prior to storage,
+   typically through the property <code class="literal">onStore</code> trigger. The
+   trigger has access to configuration data, which can include arbitrary
+   attributes that you define, such as a symmetric encryption key. Such
+   attributes can be decrypted during retrieval from the data store through
+   the property <code class="literal">onRetrieve</code> trigger.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="managed-object-configuration"/>C.1.5. Managed Object Configuration</h2></div></div></div><p>Configuration of managed objects is provided through an array of
+   managed object configuration objects.</p><pre class="programlisting">
+{
+  "objects": [ <em class="replaceable"><code>managed-object-config object</code></em>, ... ]
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">objects</span></dt><dd><p>array of managed-object-config objects, required</p><p>Specifies the objects that the managed object service
+       manages.</p></dd></dl></div><div class="variablelist"><a id="managed-object-config-object-properties"/><p class="title"><strong>Managed-Object-Config Object Properties</strong></p><p>Specifies the configuration of each managed object.</p><pre class="programlisting">
+{
+  "name"      : <em class="replaceable"><code>string</code></em>,
+  "schema"    : <em class="replaceable"><code>json-schema object</code></em>,
+  "onCreate"  : <em class="replaceable"><code>script object</code></em>,
+  "onRead"    : <em class="replaceable"><code>script object</code></em>,
+  "onUpdate"  : <em class="replaceable"><code>script object</code></em>,
+  "onDelete"  : <em class="replaceable"><code>script object</code></em>,
+  "onValidate": <em class="replaceable"><code>script object</code></em>,
+  "onRetrieve": <em class="replaceable"><code>script object</code></em>,
+  "onStore"   : <em class="replaceable"><code>script object</code></em>,
+  "properties": [ <em class="replaceable"><code>property-configuration object</code></em>, ... ]
+}</pre><dl class="variablelist"><dt><span class="term">name</span></dt><dd><p>string, required</p><p>The name of the managed object. Used to identify the
+      managed object in URIs and identifiers.</p></dd><dt><span class="term">schema</span></dt><dd><p>json-schema object, optional</p><p>The schema to use to validate the structure and content of
+      the managed object. The schema-object format is specified by the
+      JSON Schema specification.</p></dd><dt><span class="term">onCreate</span></dt><dd><p>script object, optional</p><p>A script object to trigger when the creation of an object
+      is being requested. The object to be created is provided in the
+      root scope as an object property. The script may change the
+      object. If an exception is thrown, the create aborts with an
+      exception.</p></dd><dt><span class="term">onRead</span></dt><dd><p>script object, optional</p><p>A script object to trigger when the read of an object is
+      being requested. The object being read is provided in the root
+      scope as an object property. The script may change the object.
+      If an exception is thrown, the read aborts with an
+      exception.</p></dd><dt><span class="term">onUpdate</span></dt><dd><p>script object, optional</p><p>A script object to trigger when an update to an object is
+      requested. The old value of the object being updated is provided
+      in the root scope as an <code class="literal">oldObject</code> property. The new
+      value of the object being updated is provided in the root scope as a
+      <code class="literal">newObject</code> property. The script may change the
+      <code class="literal">newObject</code>. If an exception is thrown, the update
+      aborts with an exception.</p></dd><dt><span class="term">onDelete</span></dt><dd><p>script object, optional</p><p>A script object to trigger when the deletion of an object
+      is being requested. The object being deleted is provided in the
+      root scope as an object property. If an exception is thrown, the
+      deletion aborts with an exception.</p></dd><dt><span class="term">onValidate</span></dt><dd><p>script object, optional</p><p>A script object to trigger when the object requires
+      validation. The object to be validated is provided in the root
+      scope as an object property. If an exception is thrown, the
+      validation fails.</p></dd><dt><span class="term">onRetrieve</span></dt><dd><p>script object, optional</p><p>A script object to trigger once an object is retrieved from
+      the repository. The object that was retrieved is provided in the
+      root scope as an object property. The script may change the
+      object. If an exception is thrown, then object retrieval
+      fails.</p></dd><dt><span class="term">onStore</span></dt><dd><p>script object, optional</p><p>A script object to trigger when an object is about to be
+      stored in the repository. The object to be stored is provided in
+      the root scope as an object property. The script may change the
+      object. If an exception is thrown, then object storage
+      fails.</p></dd><dt><span class="term">properties</span></dt><dd><p>array of property-config objects, optional</p><p>A list of property specifications.</p></dd></dl></div><div class="variablelist"><a id="managed-object-script-object-properties"/><p class="title"><strong>Script Object Properties</strong></p><pre class="programlisting">
+{
+  "type"  : "text/javascript",
+  "source": <em class="replaceable"><code>string</code></em>
+ }</pre><dl class="variablelist"><dt><span class="term">type</span></dt><dd><p>string, required</p><p>Specifies the type of script to be executed. Currently, only
+      <code class="literal">"text/javascript"</code> is supported.</p></dd><dt><span class="term">source, file</span></dt><dd><p>string, required (only one, source or file is required)</p><p>Specifies the source code of the script to be executed (if the 
+      keyword is "source"), or a pointer to the file that contains the script 
+      (if the keyword is "file").</p></dd></dl></div><div class="variablelist"><a id="managed-object-property-config-properties"/><p class="title"><strong>Property Config Properties</strong></p><pre class="programlisting">
+{
+  "name"      : <em class="replaceable"><code>string</code></em>,
+  "onValidate": <em class="replaceable"><code>script object</code></em>,
+  "onRetrieve": <em class="replaceable"><code>script object</code></em>,
+  "onStore"   : <em class="replaceable"><code>script object</code></em>,
+  "encryption": <em class="replaceable"><code>property-encryption object</code></em>
+}</pre><dl class="variablelist"><dt><span class="term">name</span></dt><dd><p>string, required</p><p>The name of the property being configured.</p></dd><dt><span class="term">onValidate</span></dt><dd><p>script object, optional</p><p>A script object to trigger when the property requires
+      validation. The property to be validated is provided in the root
+      scope as the <code class="literal">property</code> property. If an exception is
+      thrown, the validation fails.</p></dd><dt><span class="term">onRetrieve</span></dt><dd><p>script object, optional</p><p>A script object to trigger once a property is retrieved
+       from the repository. The property that was retrieved is provided
+       in the root scope as the <code class="literal">property</code> property. The
+       script may change the property value. If an exception is thrown, then
+       object retrieval fails.</p></dd><dt><span class="term">onStore</span></dt><dd><p>script object, optional</p><p>A script object to trigger when a property is about to be
+       stored in the repository. The property to be stored is provided
+       in the root scope as the <code class="literal">property</code> property. The
+       script may change the property value. If an exception is thrown, then
+       object storage fails.</p></dd><dt><span class="term">encryption</span></dt><dd><p>property-encryption object, optional</p><p>Specifies the configuration for encryption of the property
+       in the repository. If omitted or null, the property is not
+       encrypted.</p></dd></dl></div><div class="variablelist"><a id="managed-object-property-encryption-properties"/><p class="title"><strong>Property Encryption Object</strong></p><pre class="programlisting">
+{
+  "cipher": <em class="replaceable"><code>string</code></em>,
+  "key"   : <em class="replaceable"><code>string</code></em>
+}</pre><dl class="variablelist"><dt><span class="term">cipher</span></dt><dd><p>string, optional</p><p>The cipher transformation used to encrypt the property. If
+      omitted or null, the default cipher of
+      <code class="literal">"AES/CBC/PKCS5Padding"</code> is used.</p></dd><dt><span class="term">key</span></dt><dd><p>string, required</p><p>The alias of the key in the OpenIDM cryptography service
+      keystore used to encrypt the property.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="custom-managed-objects"/>C.1.6. Custom Managed Objects</h2></div></div></div><a id="d0e13846" class="indexterm"/><p>Managed objects in OpenIDM are inherently fully user definable and
+   customizable. Like all OpenIDM objects, managed objects can maintain
+   relationships to each other in the form of links. Managed objects are
+   intended for use as targets and sources for synchronization operations to
+   represent domain objects, and to build up virtual identities. The name comes
+   from the intention that OpenIDM stores and manages these objects, as opposed
+   to system objects that are present in external systems.</p><p>OpenIDM can synchronize and map directly between external systems
+   (system objects), without storing intermediate managed objects. Managed
+   objects are appropriate, however, as a way to cache the data—for
+   example, when mapping to multiple target systems, or when decoupling the
+   availability of systems—to more fully report and audit on all object
+   changes during reconciliation, and to build up views that are different from
+   the original source, such transformed and combined or virtual views. Managed
+   objects can also be allowed to act as an authoritative source if no other
+   appropriate source is available.</p><p>Other object types exist for other settings that should be available
+   to a script, such as configuration or look-up tables that do not need audit
+   logging.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-objects-setup"/>C.1.6.1. Setting Up a Managed Object Type</h3></div></div></div><p>To set up a managed object, you declare the object in the
+    <code class="filename">conf/managed.json</code> file where OpenIDM is installed.
+    The following example adds a simple <code class="literal">foobar</code> object
+    declaration after the user object type.</p><pre class="programlisting">
+{
+    "objects": [
+        {
+            "name": "user"
+        },
+        {
+            "name": "foobar"
+        }
+    ]
+}</pre></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-objects-declarative"/>C.1.6.2. Manipulating Managed Objects Declaratively</h3></div></div></div><p>By mapping an object to another object, either an external system
+    object or another internal managed object, you automatically tie the object
+    life cycle and property settings to the other object. See the chapter on
+    <span class="olink"><em class="citetitle">Configuring Synchronization</em></span> for
+    details.</p></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="managed-objects-programmatic"/>C.1.6.3. Manipulating Managed Objects Programmatically</h3></div></div></div><p>You can address managed objects as resources using URLs or URIs with
+    the <code class="literal">managed/</code> prefix. This works whether you address the
+    managed object internally as a script running in OpenIDM or externally
+    through the REST interface.</p><p>You can use all resource API functions in script objects for
+    create, read, update, delete operations, and also for arbitrary queries on
+    the object set, but not currently for arbitrary actions. See the
+    <span class="olink"><em class="citetitle">Scripting Reference</em></span> appendix for
+    details.</p><p>OpenIDM supports concurrency through a multi version concurrency
+    control (MVCC) mechanism. In other words, each time an object changes,
+    OpenIDM assigns it a new revision.</p><p>Objects can be arbitrarily complex as long as they use supported
+    types, such as maps, lists, numbers, strings, and booleans as defined in
+    <a class="link" href="http://www.json.org" target="_blank">JSON</a>.</p><div class="section"><div class="titlepage"><div><div><h4 class="title"><a id="managed-objects-programmatic-create"/>C.1.6.3.1. Creating Objects</h4></div></div></div><p>The following script example creates an object type.</p><pre class="programlisting">
+openidm.create("managed/foobar/myidentifier", mymap)</pre></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a id="managed-objects-programmatic-update"/>C.1.6.3.2. Updating Objects</h4></div></div></div><p>The following script example updates an object type.</p><pre class="programlisting">var expectedRev = origMap._rev
+openidm.update("managed/foobar/myidentifier", expectedRev, mymap)</pre><p>The MVCC mechanism requires that <code class="literal">expectedRev</code>
+     be set to the expected revision of the object to update. You obtain the
+     revision from the object's <code class="literal">_rev</code> property. If something
+     else changes the object concurrently, OpenIDM rejects the update, and you
+     must either retry or inspect the concurrent modification.</p></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a id="managed-objects-programmatic-patch"/>C.1.6.3.3. Patching Objects</h4></div></div></div><p>You can partially update a managed object using the patch method, 
+     which changes only the specified properties of the object. OpenIDM 
+     implements the JSON patch media type version 02, described at 
+     <a class="link" href="https://tools.ietf.org/html/draft-pbryan-json-patch-02">
+     https://tools.ietf.org/html/draft-pbryan-json-patch-02</a>.</p><p>The following script example updates an object type.</p><pre class="programlisting">
+openidm.patch("managed/foobar/myidentifier", rev, value)</pre><p>The patch method supports a revision of <code class="literal">"null"</code>, 
+     which effectively disables the MVCC mechanism, that is, changes are 
+     applied, regardless of revision. In the REST interface, this matches the 
+     <code class="literal">If-Match: "*"</code> condition supported by patch.</p><p>The API supports patch by query, so the caller does not need to 
+     know the identifier of the object to change.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST -d '[{"replace":"/password","value": "Passw0rd"}]' 
+ "http://localhost:8080/openidm/managed/user?_action=patch&amp;_queryId=for-userName&amp;uid=DDOE"</pre><p>For the syntax on how to formulate the query
+      <code class="literal">_queryId=for-userName&amp;uid=DDOE</code> see
+      <a class="xref" href="apc.html#managed-objects-programmatic-query" title="C.1.6.3.6. Querying Object Sets">Section C.1.6.3.6, “Querying Object Sets”</a>.</p></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a id="managed-objects-programmatic-delete"/>C.1.6.3.4. Deleting Objects</h4></div></div></div><p>The following script example deletes an object type.</p><pre class="programlisting">var expectedRev = origMap._rev
+openidm.delete("managed/foobar/myidentifier", expectedRev)</pre><p>The MVCC mechanism requires that <code class="literal">expectedRev</code>
+     be set to the expected revision of the object to update. You obtain the
+     revision from the object's <code class="literal">_rev</code> property. If something
+     else changes the object concurrently, OpenIDM rejects deletion, and you
+     must either retry or inspect the concurrent modification.</p></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a id="managed-objects-programmatic-read"/>C.1.6.3.5. Reading Objects</h4></div></div></div><p>The following script example reads an object type.</p><pre class="programlisting">
+val = openidm.read("managed/foobar/myidentifier")</pre></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a id="managed-objects-programmatic-query"/>C.1.6.3.6. Querying Object Sets</h4></div></div></div><p>The following script example queries object type instances.</p><pre class="programlisting">
+var params = {
+    "_queryId": "my-custom-query-id",
+    "mycustomtoken": "samplevalue"
+};
+val = openidm.query("managed/foobar", params);</pre><p>The example sets up a query with ID
+     <code class="literal">my-custom-query-id</code>. The query definition (not shown)
+     is found in the repository configuration. The query definition includes
+     the parameter <code class="literal">mycustomtoken</code> for token
+     substitution.</p><p>An example for a query can be found in chapter <span class="olink">
+  <em class="citetitle">Managed Object as Correlation Query Target</em>
+</span>.</p></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="managed-objects-access-rest"/>C.1.7. Accessing Managed Objects Through the REST API</h2></div></div></div><p>OpenIDM exposes all managed object functionality through the REST API
+   unless you configure a policy to prevent such access. In addition to the
+   common REST functionality of create, read, update, delete, patch, and query,
+   the REST API also supports patch by query. See the <span class="olink"><em class="citetitle">REST
+   API Reference</em></span> appendix for details.</p><p>OpenIDM requires authentication to access the REST API. Authentication
+   configuration is shown in
+   <code class="filename">openidm/conf/authentication.json</code>. The default
+   authorization filter script is
+   <code class="filename">openidm/script/router-authz.js</code>.</p></div></div></div></body></html>

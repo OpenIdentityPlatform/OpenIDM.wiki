@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Appendix D. Synchronization Reference</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="appendix"><div class="titlepage"><div><div><h1 class="title"><a id="appendix-synchronization"/>Appendix D. Synchronization Reference</h1></div></div></div><a id="d0e14242" class="indexterm"/><p>The synchronization engine is one of the core services of OpenIDM. You 
+ configure the synchronization service through a <code class="literal">mappings</code> 
+ property that specifies mappings between objects that are managed by the 
+ synchronization engine.</p><pre class="programlisting">{
+  "mappings": [ <em class="replaceable"><code>object-mapping object</code></em>, ... ]
+}</pre><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sync-object-mapping"/>D.1. Object-Mapping Objects</h1></div></div></div><p>An object-mapping object specifies the configuration for a mapping of
+  source objects to target objects.</p><pre class="programlisting"> {
+  "name"            : <em class="replaceable"><code>string</code></em>,
+  "source"          : <em class="replaceable"><code>string</code></em>,
+  "target"          : <em class="replaceable"><code>string</code></em>,
+  "links"           : <em class="replaceable"><code>string</code></em>,
+  "validSource"     : <em class="replaceable"><code>script object</code></em>,
+  "validTarget"     : <em class="replaceable"><code>script object</code></em>,
+  "correlationQuery": <em class="replaceable"><code>script object</code></em>,
+  "properties"      : [ <em class="replaceable"><code>property object</code></em>, ... ],
+  "policies"        : [ <em class="replaceable"><code>policy object</code></em>, ... ],
+  "onCreate"        : <em class="replaceable"><code>script object</code></em>,
+  "onUpdate"        : <em class="replaceable"><code>script object</code></em>,
+  "onLink"          : <em class="replaceable"><code>script object</code></em>,
+  "onUnlink"        : <em class="replaceable"><code>script object</code></em>
+}</pre><div class="variablelist"><a id="mapping-object-properties"/><p class="title"><strong>Mapping Object Properties</strong></p><dl class="variablelist"><dt><span class="term">name</span></dt><dd><p>string, required</p><p>Uniquely names the object mapping. Used in the link object
+      identifier.</p></dd><dt><span class="term">source</span></dt><dd><p>string, required</p><p>Specifies the path of the source object set. Example:
+      <code class="literal">"managed/user"</code>.</p></dd><dt><span class="term">target</span></dt><dd><p>string, required</p><p>Specifies the path of the target object set. Example:
+      <code class="literal">"system/ldap/account"</code>.</p></dd><dt><span class="term">links</span></dt><dd><p>string, optional</p><p>Enables reuse of the links created in another mapping. 
+      Example: <code class="literal">"systemLdapAccounts_managedUser"</code> reuses the 
+      links created by a previous mapping whose <code class="literal">name</code> is 
+      <code class="literal">"systemLdapAccounts_managedUser"</code>.</p></dd><dt><span class="term">validSource</span></dt><dd><p>script object, optional</p><p>A script that determines if a source object is valid to be
+      mapped. The script yields a boolean value: <code class="literal">true</code>
+      indicates the source object is valid; <code class="literal">false</code> can be
+      used to defer mapping until some condition is met. In the root scope,
+      the source object is provided in the <code class="literal">"source"</code>
+      property. If the script is not specified, then all source objects are
+      considered valid.</p></dd><dt><span class="term">validTarget</span></dt><dd><p>script object, optional</p><p>A script used during the target phase of reconciliation that 
+     determines if a target object is valid to be mapped. The script yields 
+     a boolean value: <code class="literal">true</code> indicates that the target object 
+     is valid; <code class="literal">false</code> indicates that the target object should 
+     not be included in reconciliation. In the root scope, the target object is
+      provided in the <code class="literal">"target"</code> property. If the script is
+      not specified, then all target objects are considered valid for
+      mapping.</p></dd><dt><span class="term">correlationQuery</span></dt><dd><p>script object, optional</p><p>A script that yields a query object to query the target object
+      set when a source object has no linked target. The syntax for writing 
+      the query depends on the target system of the correlation. See the 
+      section on <span class="olink"> 
+      <em class="citetitle">Correlation Queries</em></span> for examples of some 
+      common targets. The source object is provided in the 
+      <code class="literal">"source"</code> property in the script scope.</p></dd><dt><span class="term">properties</span></dt><dd><p>array of property-mapping objects, optional</p><p>Specifies mappings between source object properties and target
+      object properties, with optional transformation scripts.</p></dd><dt><span class="term">policies</span></dt><dd><p>array of policy objects, optional</p><p>Specifies a set of link conditions and associated actions to
+      take in response.</p></dd><dt><span class="term">onCreate</span></dt><dd><p>script object, optional</p><p>A script to execute when a target object is to be created,
+      after property mappings have been applied. In the root scope, the
+      source object is provided in the <code class="literal">"source"</code> property,
+      projected target object in the <code class="literal">"target"</code> property and
+      the link situation that led to the create operation in
+      <code class="literal">"situation"</code>. The <code class="literal">_id</code> property in
+      the target object can be modified, allowing the mapping to select an
+      identifier; if not set then the identifier is expected to be set by
+      the target object set. If the script throws an exception, then
+      target object creation is aborted.</p></dd><dt><span class="term">onUpdate</span></dt><dd><p>script object, optional</p><p>A script to execute when a target object is to be updated,
+      after property mappings have been applied. In the root scope, the
+      source object is provided in the <code class="literal">"source"</code> property,
+      projected target object in the <code class="literal">"target"</code> property,
+      link situation that led to the update operation in
+      <code class="literal">"situation"</code>. If the script throws an exception,
+      then target object update is aborted.</p></dd><dt><span class="term">onLink</span></dt><dd><p>script object, optional</p><p>A script to execute when a source object is to be linked to a target object,
+      after property mappings have been applied. In the root scope, the
+      source object is provided in the <code class="literal">"source"</code> property,
+      projected target object in the <code class="literal">"target"</code> property. If the script throws an exception,
+      then target object linking is aborted.</p></dd><dt><span class="term">onUnlink</span></dt><dd><p>script object, optional</p><p>A script to execute when a source and a target object are to be 
+     unlinked, after property mappings have been applied. In the root scope, 
+     the source object is provided in the <code class="literal">"source"</code> property,
+      projected target object in the <code class="literal">"target"</code> property. If 
+      the script throws an exception, then target object unlinking is aborted.
+      </p></dd><dt><span class="term">result</span></dt><dd><p>script object, optional</p><p>A script to execute on each mapping event, independent of the nature
+      of the operation. In the root scope, the source object is provided in the
+      <code class="literal">"source"</code> property, projected target object in the
+      <code class="literal">"target"</code> property. If the script throws an exception,
+      then target object unlinking is aborted.</p><p>The "result" script is executed only during reconciliation 
+      operations!</p></dd></dl></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="sync-property-objects"/>D.1.1. Property Objects</h2></div></div></div><p>A property object specifies how the value of a target property is
+   determined.</p><pre class="programlisting"> {
+  "target" : <em class="replaceable"><code>string</code></em>,
+  "source" : <em class="replaceable"><code>string</code></em>,
+  "transform" : <em class="replaceable"><code>script object</code></em>,
+  "condition" : <em class="replaceable"><code>script object</code></em>,
+  "default": <em class="replaceable"><code>value</code></em>
+}</pre><div class="variablelist"><a id="sync-property-object-properties"/><p class="title"><strong>Property Object Properties</strong></p><dl class="variablelist"><dt><span class="term">target</span></dt><dd><p>string, required</p><p>Specifies the path of the property in the target object to map
+       to.</p></dd><dt><span class="term">source</span></dt><dd><p>string, optional</p><p>Specifies the path of the property in the source object to map
+        from. If not specified, then the target property value is derived
+        from the script or default value.</p></dd><dt><span class="term">transform</span></dt><dd><p>script object, optional</p><p>A script to determine the target property value. The root
+        scope contains the value of the source in the
+        <code class="literal">"source"</code> property, if specified. If the 
+        <code class="literal">"source"</code> property has a value of 
+        <code class="literal">""</code>, then the entire source object of the mapping is 
+        contained in the root scope. The resulting value yielded by the script 
+        is stored in the target property.</p></dd><dt><span class="term">condition</span></dt><dd><p>script object, optional</p><p>A script to determine whether the mapping should be executed or 
+       not. The condition has an <code class="literal">"object"</code> property available
+       in root scope, which (if specified) contains the full source object. For
+       example <code class="literal">"source": "(object.email != null)"</code>. The
+       script is considered to return a boolean value.</p></dd><dt><span class="term">default</span></dt><dd><p>any value, optional</p><p>Specifies the value to assign to the target property if a
+        non-null value is not established by <code class="literal">"source"</code> or
+        <code class="literal">"transform"</code>. If not specified, the default value is
+        <code class="literal">null</code>.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="sync-policy-objects"/>D.1.2. Policy Objects</h2></div></div></div><p>A policy object specifies a link condition and the associated actions
+   to take in response.</p><pre class="programlisting">{
+  "situation"  : <em class="replaceable"><code>string</code></em>,
+  "action"     : <em class="replaceable"><code>string</code></em> or <em class="replaceable"><code>script object</code></em>
+  "postAction" : optional, <em class="replaceable"><code>script object</code></em>
+}</pre><div class="variablelist"><a id="sync-policy-object-properties"/><p class="title"><strong>Policy Object Properties</strong></p><dl class="variablelist"><dt><span class="term">situation</span></dt><dd><p>string, required</p><p>Specifies the situation for which an associated action is to be
+      defined.</p></dd><dt><span class="term">action</span></dt><dd><p>string or script object, required</p><p>Specifies the action to perform. If a script is specified, the
+       script is executed and is expected to yield a string containing the
+       action to perform.</p></dd><dt><span class="term">postAction</span></dt><dd><p>script object, optional</p><p>Specifies the action to perform after the previously specified 
+      action has completed.</p></dd></dl></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="sync-script-objects"/>D.1.2.1. Script Object</h3></div></div></div><p>Script objects take the following form.</p><pre class="programlisting">{
+  "type"  : "text/javascript",
+  "source": <em class="replaceable"><code>string</code></em>
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">type</span></dt><dd><p>string, required</p><p>Specifies the type of script to be executed. Currently, OpenIDM
+        supports only <code class="literal">"text/javascript"</code>.</p></dd><dt><span class="term">source</span></dt><dd><p>string, required</p><p>Specifies the source code of the script to be executed.</p></dd></dl></div></div></div></div></div></body></html>

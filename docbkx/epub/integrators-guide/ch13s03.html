@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>13.3. Roles</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-roles"/>13.3. Roles</h1></div></div></div><a id="d0e9579" class="indexterm"/><a id="d0e9584" class="indexterm"/><div class="variablelist"><p>OpenIDM sets up the following roles by default:</p><dl class="variablelist"><dt><span class="term">openidm-reg</span></dt><dd><p>Role for users accessing OpenIDM with the default anonymous
+     account</p></dd><dt><span class="term">openidm-admin</span></dt><dd><p>OpenIDM administrator role</p></dd><dt><span class="term">openidm-authorized</span></dt><dd><p>Default role for any user authenticated with a user name and
+     password</p></dd><dt><span class="term">openidm-cert</span></dt><dd><p>Default role for any user authenticated with mutual SSL
+     authentication</p></dd></dl></div><p>A user's roles are fetched <span class="emphasis"><em>after</em></span> authentication.
+  If no roles are defined in the user profile, the
+  <code class="literal">defaultUserRoles</code> are applied. You can configure
+  the default roles that are assigned to successfully authenticated users by
+  setting the <code class="literal">defaultUserRoles</code> property in
+  <code class="filename">openidm/conf/authentication.json</code>, which
+  takes a list. The default value is <code class="literal">openidm-authorized</code>.
+  </p><pre class="programlisting">
+{
+    "queryId": "credential-query",
+    "queryOnResource": "managed/user",
+    "defaultUserRoles": [
+        <span class="strong"><strong>"openidm-authorized"</strong></span>
+    ]
+}</pre><p>A managed user who does not have a role of <code class="literal">openidm-authorized</code>
+   can authenticate but is unable to access certain system resources,
+   according to the access control configured in the <code class="filename">access.js</code>
+   file. Requests on a resource for which access is denied return a 403 error.
+   For more information, see the following section covering
+   <a class="xref" href="ch13s04.html" title="13.4. Authorization">Section 13.4, “Authorization”</a>.</p></div></body></html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.9. Sample 5 - Synchronization of Two Resources</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample5"/>3.9. Sample 5 - Synchronization of Two Resources</h1></div></div></div><a id="d0e1740" class="indexterm"/><p>Sample 5 demonstrates the flow of data from one external resource to
+  another. The resources are called LDAP and AD, but in the sample both
+  directory-like resources are simulated with XML files.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample5"/>3.9.1. Install the Sample</h2></div></div></div><p>No external configuration is required for this sample. Prepare 
+   OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>, then start up 
+   OpenIDM with the configuration of sample 5.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample5</pre><p>The XML files that are used are located in the
+   <code class="filename">openidm/samples/sample5/data/</code> folder. When you start
+   OpenIDM with the sample 5 configuration, it creates
+   <code class="filename">xml_AD_Data.xml</code>, which does not contain users until
+   you run reconciliation.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample5"/>3.9.2. Run the Sample</h2></div></div></div><p>Run reconciliation between OpenIDM and the pseudo-LDAP resource.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemLdapAccounts_managedUser"</pre><p>This command creates a user in the repository and also in the pseudo
+   AD resource, represented by the
+   <code class="filename">samples/sample5/data/xml_AD_Data.xml</code> file.</p></div></div></body></html>

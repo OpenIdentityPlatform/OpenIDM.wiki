@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 16. Using Audit Logs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-auditing"/>Chapter 16. Using Audit Logs</h1></div></div></div><a id="d0e11384" class="indexterm"/><p>OpenIDM auditing can publish and log all relevant system activity to
+ the targets you specify. Auditing can include data from reconciliation as
+ a basis for reporting, access details, and activity logs that capture
+ operations on internal (managed) objects and external (system) objects.
+ Auditing provides the data for all the relevant reports, including orphan
+ account reports.</p><p>The auditing interface allows you to push auditing data to files and
+ to the OpenIDM repository.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="audit-log-types"/>16.1. Audit Log Types</h1></div></div></div><div class="variablelist"><p>This section describes the types of audit log OpenIDM provides.</p><dl class="variablelist"><dt><span class="term">Access Log</span></dt><dd><p>OpenIDM writes messages concerning access to the REST API in this
+     log.</p><p>Default file: <code class="filename">openidm/audit/access.csv</code></p></dd><dt><span class="term">Activity Log</span></dt><dd><p>OpenIDM logs operations on internal (managed) and external (system)
+     objects to this log type.</p><p>Entries in the activity log contain identifiers both for the
+     reconciliation or synchronization action that triggered the activity,
+     and also for the original caller and the relationships between related
+     actions.</p><p>Default file: <code class="filename">openidm/audit/activity.csv</code></p></dd><dt><span class="term">Reconciliation Log</span></dt><dd><p>OpenIDM logs the results of a reconciliation run, including
+     situations and the resulting actions taken to this log type. The activity
+     log contains details about the actions, where log entries display parent
+     activity identifiers,
+     <code class="literal">recon/<em class="replaceable"><code>reconID</code></em></code>.</p><p>Default file: <code class="filename">openidm/audit/recon.csv</code></p></dd></dl></div><p>Where an action happens in the context of a higher level business
+  function, the log entry points to a parent activity for the context.
+  The relationships are hierarchical. For example, a synchronization operation
+  could result from scheduled reconciliation for an object type. OpenIDM also
+  logs the top level root activity with each entry, making it possible to
+  query related activities.</p></div></div></body></html>

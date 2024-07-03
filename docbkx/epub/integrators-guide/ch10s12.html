@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.12. Scheduling Synchronization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="scheduling-synchronization"/>10.12. Scheduling Synchronization</h1></div></div></div><a id="d0e7886" class="indexterm"/><a id="d0e7889" class="indexterm"/><a id="d0e7894" class="indexterm"/><a id="d0e7899" class="indexterm"/><p>You can schedule synchronization operations, such as LiveSync and
+  reconciliation, using <span class="command"><strong>cron</strong></span>-like syntax.</p><p>This section describes scheduling for reconciliation and LiveSync,
+  however, you can also use OpenIDM's scheduler service to schedule any other
+  event by supplying a link to a script file, in which that event is defined.
+  For information about scheduling other events, and for a deeper understanding
+  of the OpenIDM scheduler service, see
+  <span class="olink"><em class="citetitle">Scheduling Tasks
+  and Events</em></span>.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuring-sync-schedule"/>10.12.1. Configuring Scheduled Synchronization</h2></div></div></div><p>Each scheduled reconciliation and LiveSync task requires a schedule
+  configuration file in <code class="filename">opendidm/conf</code>. By convention,
+  files are named <code class="filename">openidm/conf/schedule-<em class="replaceable"><code>schedule-name
+  </code></em>.json</code>, where <em class="replaceable"><code>schedule-name</code></em>
+  is a logical name for the scheduled synchronization operation, such as
+  <code class="literal">reconcile_systemXmlAccounts_managedUser</code>.</p><p>Schedule configuration files have the following format:</p><pre class="programlisting">
+{
+ "enabled"       : true,
+ "persisted"     : false,
+ "type"          : "cron",
+ "startTime"     : "<em class="replaceable"><code>(optional) time</code></em>",
+ "endTime"       : "<em class="replaceable"><code>(optional) time</code></em>",
+ "schedule"      : "<em class="replaceable"><code>cron expression</code></em>",
+ "misfirePolicy" : "<em class="replaceable"><code>optional, string</code></em>",
+ "timeZone"      : "<em class="replaceable"><code>(optional) time zone</code></em>",
+ "invokeService" : "<em class="replaceable"><code>service identifier</code></em>",
+ "invokeContext" : "<em class="replaceable"><code>service specific context info</code></em>"
+}</pre><p>For an explanation of each of these properties, see
+  <span class="olink"><em class="citetitle">Scheduling Tasks
+  and Events</em></span>.</p><p>To schedule a reconciliation or LiveSync task, set the
+  <code class="literal">invokeService</code> property to either <code class="literal">"sync"</code>
+  (for reconciliation) or <code class="literal">"provisioner"</code> for LiveSync.</p><p>The value of the <code class="literal">invokeContext</code> property depends on
+  the type of scheduled event. For reconciliation, the properties are set as
+  follows:</p><pre class="programlisting">
+{
+    "invokeService": "sync",
+    "invokeContext": {
+        "action": "reconcile",
+        "mapping": "systemLdapAccount_managedUser"
+    }
+}</pre><p>The <code class="literal">"mapping"</code> is either referenced by its name in
+  the <code class="filename">openidm/conf/sync.json</code> file, or defined inline by
+  using the <code class="literal">"mapping"</code> property, as shown in the example in
+  <span class="olink"><em class="citetitle">Alternative
+  Mappings</em></span>.</p><p>For LiveSync, the properties are set as follows:</p><pre class="programlisting">
+{
+    "invokeService": "provisioner",
+    "invokeContext": {
+        "action": "liveSync",
+        "source": "system/OpenDJ/__ACCOUNT__"
+    }
+}</pre><p>The <code class="literal">"source"</code> property follows OpenIDM's convention
+  for a pointer to an external resource object and takes the form
+  <code class="literal">system/<em class="replaceable"><code>resource-name</code></em>/<em class="replaceable"><code>
+  object-type</code></em></code>.
+    </p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="alternative-mapping"/>10.12.2. Alternative Mappings</h2></div></div></div><a id="d0e8022" class="indexterm"/><p>Mappings for synchronization are usually stored in
+  <code class="filename">openidm/conf/sync.json</code> for reconciliation, LiveSync,
+  and for pushing changes made to managed objects to external resources.
+  You can, however, provide alternative mappings for scheduled reconciliation
+  by adding the mapping to the schedule configuration instead of referencing
+  a mapping in <code class="filename">sync.json</code>.</p><pre class="programlisting">
+{
+    "enabled": true,
+    "type": "cron",
+    "schedule": "0 08 16 * * ?",
+    "invokeService": "sync",
+    "invokeContext": {
+        "action": "reconcile",
+        <span class="bold"><strong>"mapping": {
+            "name": "CSV_XML",
+            "source": "system/Ldap/account",
+            "target": "managed/user",
+            "properties": [
+                {
+                    "source": "firstname",
+                    "target": "firstname"
+                },
+                ...
+            ],
+            "policies": [...]
+        }</strong></span>
+    }
+}</pre></div></div></body></html>

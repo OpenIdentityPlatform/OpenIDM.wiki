@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.2. Changing the Default Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="changing-configuration"/>5.2. Changing the Default Configuration</h1></div></div></div><div class="itemizedlist"><p>When you change OpenIDM's configuration objects, take the following
+         points into account.</p><ul class="itemizedlist"><li class="listitem"><p>OpenIDM's authoritative configuration source is the internal
+             repository. JSON files provide a view of the configuration objects,
+             but do not represent the authoritative source.</p><p>OpenIDM updates JSON files after making configuration changes,
+             whether those changes are made through REST access to configuration
+             objects, or through edits to the JSON files.</p></li><li class="listitem"><p>OpenIDM recognizes changes to JSON files when it is running. OpenIDM
+             <span class="emphasis"><em>must</em></span> be running when you delete configuration
+             objects, even if you do so by editing the JSON files.</p></li><li class="listitem"><p>Avoid editing configuration objects directly in the internal
+               repository. Rather edit the configuration over the REST API, or
+               in the configuration JSON files to ensure consistent behavior
+               and that operations are logged.</p></li><li class="listitem"><p>OpenIDM stores its configuration in the internal database by
+               default. If you remove an OpenIDM instance and do not specifically
+               drop the repository, the configuration remains in effect for a
+               new OpenIDM instance that uses that repository. For testing or
+               evaluation purposes, you can disable this <span class="emphasis"><em>persistent
+               configuration</em></span> in the <code class="filename">conf/system.properties</code>
+               file by uncommenting the following line:</p><pre class="programlisting">
+# openidm.config.repo.enabled=false
+             </pre><p>Disabling persistent configuration means that OpenIDM will
+                 store its configuration in memory only. You should not disable
+                 persistent configuration in a production environment.</p></li></ul></div></div></body></html>

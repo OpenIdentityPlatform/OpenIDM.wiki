@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>14.4. Use Message Level Security</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="security-messages"/>14.4. Use Message Level Security</h1></div></div></div><a id="d0e10058" class="indexterm"/><p>OpenIDM supports message level security, forcing authentication before
+  granting access. Authentication works by means of a filter-based mechanism
+  that lets you use either an HTTP Basic like mechanism or OpenIDM-specific 
+  headers, setting a cookie in the response that you can use for subsequent 
+  authentication. If you attempt to access OpenIDM URLs without the appropriate 
+  headers or session cookie, OpenIDM returns HTTP 401 Unauthorized, or HTTP 403
+  Forbidden, depending on the situation. If you use a session cookie, you must
+  include an additional header that indicates the origin of the request.</p><p>The following examples show successful authentications.</p><pre class="screen">$ curl
+ --dump-header /dev/stdout
+ --user openidm-admin:openidm-admin
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+
+HTTP/1.1 200 OK
+Set-Cookie: JSESSIONID=2l0zobpuk6st1b2m7gvhg5zas;Path=/
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Content-Type: application/json; charset=UTF-8
+Date: Wed, 18 Jan 2012 10:36:19 GMT
+Accept-Ranges: bytes
+Server: Restlet-Framework/2.0.9
+Transfer-Encoding: chunked
+
+{"query-time-ms":1,"result":[{"_id":"ajensen"},{"_id":"bjensen"}]}
+
+$ curl
+ --dump-header /dev/stdout
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+
+HTTP/1.1 200 OK
+Set-Cookie: JSESSIONID=ixnekr105coj11ji67xcluux8;Path=/
+Expires: Thu, 01 Jan 1970 00:00:00 GMT
+Content-Type: application/json; charset=UTF-8
+Date: Wed, 18 Jan 2012 10:36:40 GMT
+Accept-Ranges: bytes
+Server: Restlet-Framework/2.0.9
+Transfer-Encoding: chunked
+
+{"query-time-ms":0,"result":[{"_id":"ajensen"},{"_id":"bjensen"}]}
+
+$ curl
+ --dump-header /dev/stdout
+ --header "Cookie: JSESSIONID=ixnekr105coj11ji67xcluux8"
+ --header "X-Requested-With: OpenIDM Plugin"
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Wed, 18 Jan 2012 10:37:20 GMT
+Accept-Ranges: bytes
+Server: Restlet-Framework/2.0.9
+Transfer-Encoding: chunked
+
+{"query-time-ms":1,"result":[{"_id":"ajensen"},{"_id":"bjensen"}]}</pre><p>Notice that the last example uses the cookie OpenIDM set in the
+  response to the previous request, and includes the
+  <code class="literal">X-Requested-With</code> header to indicate the origin of the
+  request. The value of the header can be any string, but should be informative
+  for logging purposes. If you do not include the
+  <code class="literal">X-Requested-With</code> header, OpenIDM returns HTTP 403
+  Forbidden.</p><p>You can also request one-time authentication without a session.</p><pre class="screen">$ curl
+ --dump-header /dev/stdout
+ --header "X-OpenIDM-NoSession: true"
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=UTF-8
+Date: Wed, 18 Jan 2012 10:52:27 GMT
+Accept-Ranges: bytes
+Server: Restlet-Framework/2.0.9
+Transfer-Encoding: chunked
+
+{"query-time-ms":1,"result":[{"_id":"ajensen"},{"_id":"bjensen"}]}</pre><p>To log out and destroy the session, send the specific OpenIDM
+  header.</p><pre class="screen">$ curl
+ --dump-header /dev/stdout
+ --header "Cookie: JSESSIONID=ixnekr105coj11ji67xcluux8"
+ --header "X-Requested-With: OpenIDM Plugin"
+ --header "X-OpenIDM-Logout: true"
+ "http://localhost:8080/openidm/"
+
+HTTP/1.1 204 No Content</pre><p>OpenIDM creates the <code class="literal">openidm-admin</code> user with password
+  <code class="literal">openidm-admin</code> by default. This internal user is stored in
+  OpenIDM's repository.</p><pre class="screen">mysql&gt; select objectid,roles from internaluser;
++---------------+----------------------------------+
+| objectid      | roles                            |
++---------------+----------------------------------+
+| anonymous     | openidm-reg                      |
+| openidm-admin | openidm-admin,openidm-authorized |
++---------------+----------------------------------+
+2 rows in set (0.00 sec)</pre><a id="d0e10098" class="indexterm"/><p>OpenIDM uses the internal table for authentication, and also to set
+  the roles for RBAC authorization of an authenticated user. The router
+  service, described in the <span class="olink"><em class="citetitle">Router
+  Service Reference</em></span> appendix, enables you to apply filters
+  as shown in <code class="filename">openidm/conf/router.json</code> and the associated
+  script, <code class="filename">openidm/script/router-authz.js</code>. See the chapter
+  on <span class="olink"><em class="citetitle">Managing Authentication,
+  Authorization &amp; RBAC</em></span> for details.</p></div></body></html>

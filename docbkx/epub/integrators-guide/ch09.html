@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 9. Connecting to External Resources</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-resource-conf"/>Chapter 9. Connecting to External Resources</h1></div></div></div><a id="d0e3525" class="indexterm"/><a id="d0e3528" class="indexterm"/><a id="d0e3531" class="indexterm"/><p>This chapter describes how to connect to external resources such
+ as LDAP, Active Directory, flat files, and others. Configurations shown
+ here are simplified to show essential aspects. Not all resources support
+ all OpenIDM operations, however the resources shown here support
+ most of the CRUD operations, and also reconciliation and LiveSync.</p><p>In OpenIDM, <em class="firstterm">resources</em> are external systems,
+ databases, directory servers, and other sources of identity data to be managed
+ and audited by the identity management system. OpenIDM connects to resources
+ through the identity connector framework, <a class="link" href="http://openicf.forgerock.org/" target="_blank">OpenICF</a>. OpenICF aims to
+ avoid the need to install agents to access resources, instead using the
+ resources' native protocols. For example, OpenICF connects to database
+ resources using the database's Java connection libraries or JDBC driver.
+ It connects to directory servers over JNDI. It connects to UNIX systems
+ by using <span class="command"><strong>ssh</strong></span>.</p><p>Connectors are configured through files named
+ <code class="filename">openidm/conf/provisioner.openicf-<em class="replaceable"><code>name</code></em></code>
+ where <em class="replaceable"><code>name</code></em> corresponds to the name of the
+ connector. <span class="emphasis"><em>Do not include dash characters ( <code class="literal">-</code> )
+ in the connector <em class="replaceable"><code>name</code></em>.</em></span> A number of 
+ sample connectors are available in the <code class="filename">openidm/samples/provisioners
+ </code> directory. To use these connectors, edit the configuration files 
+ as required, and copy them to the <code class="filename">openidm/conf</code> directory.
+ </p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-openicf"/>9.1. About OpenIDM &amp; OpenICF</h1></div></div></div><p>The following figure shows how OpenIDM can connect to resources
+  through an OpenICF server. In most cases, the OpenICF server runs as part
+  of OpenIDM.</p><div class="mediaobject" style="text-align: center"><a id="figure-openicfarch"/><img src="images/OpenICFArch.png" style="text-align: middle" height="360" alt="OpenICF architecture"/></div><p>OpenICF provides a common service provider interface to allow identity
+  services access to the resources that contain user information. OpenICF uses
+  a connection server that can run as a local connector server inside OpenIDM,
+  or as a remote connector server that is a standalone process.</p><p>A remote connector server is required when access libraries that cannot 
+  be included as part of the OpenIDM process are needed. If a resource, such as 
+  Microsoft ADSI, does not provide a connection library that can be included 
+  inside the Java Virtual Machine, then OpenICF can use the native .dll with a 
+  remote .NET connector server. (OpenICF connects to ADSI through a remote 
+  connector server implemented as a .NET service.)</p><div class="tip" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Tip</h3><p>Not only .NET connector servers but also Java connector servers can be 
+   run as standalone, remote services. Run them as remote services for 
+   scalability, or to have the service run in the cloud.</p><p>By default, and for convenience, OpenIDM includes a Java connector
+   server that runs as a <code class="literal">"#LOCAL"</code> service.</p></div></div></div></body></html>

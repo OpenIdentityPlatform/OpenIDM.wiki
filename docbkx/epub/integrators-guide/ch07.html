@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 7. Using Policies to Validate Data</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-policies"/>Chapter 7. Using Policies to Validate Data</h1></div></div></div><a id="d0e3141" class="indexterm"/><p>OpenIDM provides an extensible policy service that enables you to 
+  apply specific validation requirements to various components and properties. 
+  The policy service provides a REST interface for reading policy requirements 
+  and validating the properties of components against configured policies. 
+  Objects and properties are validated automatically when they are created, 
+  updated, or patched. Policies can be applied to user passwords, but also to 
+  any kind of managed object.</p><p>The policy service enables you to do the following:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Read the configured policy requirements of a specific component.
+     </p></li><li class="listitem"><p>Read the configured policy requirements of all components.</p></li><li class="listitem"><p>Validate a component object against the configured policies.</p></li><li class="listitem"><p>Validate the properties of a component against the configured 
+     policies.</p></li></ul></div><p>A default policy applies to all managed objects. You can configure the 
+  default policy to suit your requirements, or you can extend the policy 
+  service by supplying your own scripted policies.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configuring-default-policy"/>7.1. Configuring the Default Policy</h1></div></div></div><p>The default policy is configured in two files:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>A policy script file 
+        (<code class="filename">openidm/bin/defaults/script/policy.js</code>) which 
+        defines each policy and specifies how policy validation is performed.
+        </p></li><li class="listitem"><p>A policy configuration file 
+        (<code class="filename">openidm/conf/policy.json</code>) which specifies which 
+        policies are applicable to each resource.
+        </p></li></ul></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="policy-script-file"/>7.1.1. Policy Script File</h2></div></div></div><p>The policy script file defines policy configuration in two parts:
+      </p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>A policy configuration object, which defines each 
+        element of the policy.</p></li><li class="listitem"><p>A policy implementation function, which describes the 
+        requirements that are enforced by that policy.</p></li></ul></div><p>Together, the configuration object and the implementation function 
+      determine whether an object is valid in terms of the policy. The following 
+      extract from the policy script file configures a policy that specifies 
+      that the value of a property must contain a certain number of capital 
+      letters.</p><pre class="programlisting">
+...
+            {   "policyId" : "at-least-X-capitals",
+                "clientValidation": true,
+                "policyExec" : "atLeastXCapitalLetters", 
+                "policyRequirements" : ["AT_LEAST_X_CAPITAL_LETTERS"]
+            },
+...
+
+function atLeastXCapitalLetters(fullObject, value, params, property) {
+    var reg = /[(A-Z)]/g;
+    if (typeof value !== "string" || !value.length || value.match(reg) 
+        === null || value.match(reg).length &lt; params.numCaps) {
+        return [ { 
+                   "policyRequirement" : "AT_LEAST_X_CAPITAL_LETTERS", 
+                   "params" : {
+                     "numCaps": params.numCaps
+                   } 
+                  } 
+               ];
+    }
+    return [];
+}     
+...     
+      </pre><p>To enforce user passwords that contain at least one capital letter, 
+      the previous policy ID is applied to the appropriate resource and the 
+      required number of capital letters is defined in the policy configuration 
+      file, as described in <a class="xref" href="ch07.html#policy-config-file" title="7.1.2. Policy Configuration File">Section 7.1.2, “Policy Configuration File”</a>.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="policy-config-object"/>7.1.1.1. Policy Configuration Object</h3></div></div></div><p>Each element of the policy is defined in a policy configuration 
+        object. The structure of a policy configuration object is as follows:
+        </p><pre class="programlisting">
+{   "policyId" : "minimum-length",
+    "clientValidation": true,
+    "policyExec" : "propertyMinLength",
+    "policyRequirements" : ["MIN_LENGTH"]
+}
+      </pre><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">"policyId"</code> - a unique ID that enables the 
+        policy to be referenced by component objects.</td></tr><tr><td><code class="literal">"clientValidation"</code> - indicates whether the 
+        policy decision can be made on the client. When 
+        <code class="literal">"clientValidation": true</code>, the source code for the 
+        policy decision function is returned when the client requests the 
+        requirements for a property.</td></tr><tr><td><code class="literal">"policyExec"</code> - the name of the function that 
+        contains the policy implementation. For more information, see 
+        <a class="xref" href="ch07.html#policy-function" title="7.1.1.2. Policy Implementation Function">Section 7.1.1.2, “Policy Implementation Function”</a>.</td></tr><tr><td><code class="literal">"policyRequirements"</code> - an array containing 
+        the policy requirement ID of each requirement that is associated with 
+        the policy. Typically, a policy will validate only one requirement, 
+        but it can validate more than one.</td></tr></table></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a id="policy-function"/>7.1.1.2. Policy Implementation Function</h3></div></div></div><p>Each policy ID has a corresponding policy implementation 
+        function that performs the validation. Functions take the following 
+        form:</p><pre class="programlisting">
+function &lt;name&gt;(fullObject, value, params, propName) {	
+	&lt;implementation_logic&gt;
+}
+        </pre><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">fullObject</code> is the full resource object 
+          that is supplied with the request.</td></tr><tr><td><code class="literal">value</code> is the value of the property that 
+          is being validated.</td></tr><tr><td><code class="literal">params</code> refers to the 
+          <code class="literal">"params"</code> array that is specified in the property's 
+          policy configuration.</td></tr><tr><td><code class="literal">propName</code> is the name of the property that 
+          is being validated.</td></tr></table><p>The following example shows the implementation function for the 
+        <code class="literal">"required"</code> policy.</p><pre class="programlisting">
+function required(fullObject, value, params, propName) {
+    if (value === undefined) {
+        return [ { "policyRequirement" : "REQUIRED" } ];
+    }
+    return [];
+}          
+        </pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="policy-config-file"/>7.1.2. Policy Configuration File</h2></div></div></div><p>The policy configuration file includes a pointer to the policy 
+      script, and the configured policies for each component resource. The 
+      following extract of the default policy configuration file shows how 
+      the <code class="literal">at-least-X-capitals</code> policy is applied to user 
+      passwords, with a default value of <code class="literal">1</code>.</p><pre class="programlisting">
+{
+    "type" : "text/javascript",
+    "file" : "bin/defaults/script/policy.js",
+    "resources" : [
+        {
+            "resource" : "managed/user/*",
+            "properties" : [
+...
+                {
+                    "name" : "password",
+                    "policies" : [
+                        {
+                            "policyId" : "required"
+                        },
+                        {
+                            "policyId" : "not-empty"
+                        },
+                        {
+                            "policyId" : "at-least-X-capitals",
+                            "params" : {
+                                "numCaps" : 1
+                            }
+                        },
+                ...
+           }
+       ]
+}     
+      </pre><p>The configuration file includes the following properties:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">"type"</code> - specifies the type of policy 
+          service. Currently, only <code class="literal">"text/javascript"</code> is 
+          supported.</p></li><li class="listitem"><p><code class="literal">"file"</code> - provides the path to the policy 
+          script file, relative to the OpenIDM installation directory.</p></li><li class="listitem"><p><code class="literal">"resources"</code> provides an array of resource 
+          objects, in JSON format, that are subject to the policy service. 
+          Resource objects are identified by the <code class="literal">"resource"</code> 
+          parameter, which indicates the URI and supports wildcard syntax. For 
+          example, <code class="literal">"managed/user/*"</code> indicates that the 
+          policy applies to all objects under <code class="literal">/managed/user</code>. 
+          Each resource has the following properties:</p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="literal">"name"</code> - the name of the property to 
+              which the policy is applied.</td></tr><tr><td><code class="literal">"policyID"</code> - the ID of the policy that 
+              is applied to that property.</td></tr><tr><td><code class="literal">"params"</code> - any specific parameters 
+              that apply to that policy ID.</td></tr></table></li></ul></div><p>You can specify that a particular policy does not apply to users 
+      with specific OpenIDM roles by setting the <code class="literal">"exceptRoles"</code> 
+      parameter of the policy ID. For example, the following extract from  
+      <code class="filename">policy.json</code> specifies that the reauthorization 
+      required policy definition does not apply to users with roles 
+      <code class="literal">openidm-admin</code>, or <code class="literal">opendim-reg</code>.
+      </p><pre class="programlisting">
+...      
+    {
+        "policyId" : "re-auth-required",
+        "params" : {
+            "exceptRoles" : [
+                "openidm-admin",
+                "openidm-reg"
+            ]
+        }
+    }      
+...      
+      </pre></div></div></div></body></html>

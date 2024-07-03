@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>19.3. The scr list Command Shows Sync Service As Unsatisfied</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sync-service-unsatisfied"/>19.3. The scr list Command Shows Sync Service As Unsatisfied</h1></div></div></div><p>You might encounter this message in the logs.</p><pre class="programlisting">
+WARNING: Loading configuration file /path/to/openidm/conf/sync.json failed
+org.forgerock.openidm.config.InvalidException:
+ Configuration for org.forgerock.openidm.sync could not be parsed and may not
+     be valid JSON : Unexpected character ('}' (code 125)): expected a value
+     at [Source: java.io.StringReader@3951f910; line: 24, column: 6]
+ at org.forgerock.openidm.config.crypto.ConfigCrypto.parse...
+ at org.forgerock.openidm.config.crypto.ConfigCrypto.encrypt...
+ at org.forgerock.openidm.config.installer.JSONConfigInstaller.setConfig...</pre><p>This indicates a syntax error in
+  <code class="filename">openidm/conf/sync.json</code>. After fixing your configuration,
+  change to the <code class="filename">/path/to/openidm/</code> directory, and use the
+  <span class="command"><strong>cli.sh validate</strong></span> command to check that your configuration
+  files are valid.</p><pre class="screen">$ cd /path/to/openidm ; ./cli.sh validate
+Using boot properties at /path/to/openidm/conf/boot/boot.properties
+...................................................................
+[Validating] Load JSON configuration files from:
+[Validating]  /path/to/openidm/conf
+[Validating] audit.json .................................. SUCCESS
+[Validating] authentication.json ......................... SUCCESS
+[Validating] managed.json ................................ SUCCESS
+[Validating] provisioner.openicf-xml.json ................ SUCCESS
+[Validating] repo.orientdb.json .......................... SUCCESS
+[Validating] router.json ................................. SUCCESS
+[Validating] scheduler-reconcile_systemXmlAccounts_managedUser.json  SUCCESS
+[Validating] sync.json ................................... SUCCESS</pre></div></body></html>

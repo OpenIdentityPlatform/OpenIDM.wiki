@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.8. Changing the UI Path</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="ui-path"/>4.8. Changing the UI Path</h1></div></div></div><p>By default, the UI is registered at a specific URL
+        (<code class="literal"><em class="replaceable"><code>base-context</code></em>/openidmui</code>).
+        To override the default URL and specify your own path, edit the
+        <code class="filename">openidm/conf/ui.context-enduser.json</code>
+        file, setting the <code class="literal">urlContextRoot</code> property to the
+        new URL. For example, to change the path to
+        <code class="literal"><em class="replaceable"><code>base-context</code></em>/exampleui</code>,
+        edit the file as follows:</p><pre class="screen">"urlContextRoot" : "/exampleui",</pre></div></body></html>

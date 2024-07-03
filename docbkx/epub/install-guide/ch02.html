@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2. First OpenIDM Sample</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-sample"/>Chapter 2. First OpenIDM Sample</h1></div></div></div><a id="d0e594" class="indexterm"/><a id="d0e597" class="indexterm"/><a id="d0e602" class="indexterm"/><p>This chapter provides an overview of the first sample and how it is
+ configured. To see a listing and an overview of the rest of the samples
+ provided, see the README found in <code class="filename">openidm/samples</code> and in
+ the chapter <span class="olink"><em class="citetitle">More OpenIDM
+ Samples</em></span>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="before-you-begin-sample"/>2.1. Before You Begin</h1></div></div></div><p>Install OpenIDM as described in the chapter on <span class="olink"><em class="citetitle">Installing
+  OpenIDM Services</em></span>.</p><p>OpenIDM comes with an internal noSQL database, OrientDB, for use as
+  the internal repository out of the box. This makes it easy to get started
+  with OpenIDM. OrientDB is not yet supported for production use, however,
+  so use a supported JDBC database when moving to production.</p><p>If you want to query the internal noSQL database, you can download 
+  OrientDB (version ) from <a class="link" href="http://code.google.com/p/orient/downloads/list">http://code.google.com/p/orient/downloads/list</a>.
+  You will find the shell console in the <code class="filename">bin</code> directory. 
+  Start OrientDB console using either <span class="command"><strong>console.sh</strong></span> or 
+  <span class="command"><strong>console.bat</strong></span>, and then connect to the running OpenIDM with 
+  the <span class="command"><strong>connect</strong></span> command.</p><pre class="screen">$ /path/to/orientdb-/bin/console.sh
+&gt;
+&gt; connect remote:localhost/openidm admin admin
+
+Connecting to database [remote:localhost/openidm] with user 'admin'...OK
+
+&gt;</pre><div class="variablelist"><p>When you have connected to the database, you might find the following
+   commands useful.</p><dl class="variablelist"><dt><span class="term"><span class="command"><strong>info</strong></span></span></dt><dd><p>Shows classes and records</p></dd><dt><span class="term"><span class="command"><strong>select * from managed_user</strong></span></span></dt><dd><p>Shows all users in the OpenIDM repository</p></dd><dt><span class="term"><span class="command"><strong>select * from audit_activity</strong></span></span></dt><dd><p>Shows all activity audit records</p><p>This table is created when there is some activity.</p></dd><dt><span class="term"><span class="command"><strong>select * from audit_recon</strong></span></span></dt><dd><p>Shows all reconciliation audit records</p><p>This table is created when you run reconciliation.</p></dd></dl></div><p>You can also use OrientDB Studio to query the default OrientDB 
+  repository. After you have installed and started OpenIDM, point your browser 
+  to <a class="link" href="http://localhost:2480/studio/">http://localhost:2480/studio/</a>. The default database
+  is <code class="literal">openidm</code> and the default user and password are
+  <code class="literal">admin</code> and <code class="literal">admin</code>. Click Connect to
+  connect to the repository. For more information about OrientDB Studio, see the
+  <a class="link" href="http://code.google.com/p/orient/wiki/OrientDB_Studio">
+  OrientDB Studio documentation</a>.</p></div></div></body></html>

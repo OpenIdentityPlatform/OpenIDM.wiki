@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.3. Obtaining Information About an OpenIDM Instance</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="info-service"/>2.3. Obtaining Information About an OpenIDM Instance</h1></div></div></div><p>OpenIDM includes a customizable information service that provides 
+  detailed information about a running OpenIDM instance. The information can 
+  be accessed over the REST interface, under the context  
+  <code class="literal">http://localhost:8080/openidm/info</code>.</p><p>By default, OpenIDM provides the following information:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>Basic information about the health of the system.</p><p>This information can be accessed over REST at 
+      <code class="literal">http://localhost:8080/openidm/info/ping</code>. For example:
+      </p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/info/ping"
+
+ {"state":"ACTIVE_READY","shortDesc":"OpenIDM ready"}
+      </pre><p>The information is provided by the script 
+      <code class="filename">openidm/bin/defaults/script/info/ping.js</code>.</p></li><li class="listitem"><p>Information about the current OpenIDM session.</p><p>This information can be accessed over REST at 
+      <code class="literal">http://localhost:8080/openidm/info/login</code>. For example:
+      </p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/info/login"
+
+ {
+  "username":"openidm-admin",
+  "userid":{
+     "id":"openidm-admin",
+     "component":"internal/user"
+  }
+ }      </pre><p>The information is provided by the script 
+      <code class="filename">openidm/bin/defaults/script/info/login.js</code>.</p></li></ul></div><p>You can extend or override the default information that is provided by 
+  creating your own script file and its corresponding configuration file in 
+  <code class="filename">openidm/conf/info-<em class="replaceable"><code>name</code></em>.json</code>. 
+  Custom script files can be located anywhere, although a best practice is to 
+  place them in <code class="filename">openidm/script/info</code>. A sample customized 
+  script file for extending the default ping service is provided in 
+  <code class="filename">openidm/samples/infoservice/script/info/customping.js</code>. 
+  The corresponding configuration file is provided in 
+  <code class="filename">openidm/samples/infoservice/conf/info-customping.json</code>.</p><p>The configuration file has the following syntax:</p><pre class="programlisting">
+{
+    "infocontext" : "ping",
+    "type" : "text/javascript",
+    "file" : "script/info/customping.js"
+} 
+  </pre><p>The parameters in the configuration file are as follows:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">"infocontext"</code> specifies the relative name of 
+      the info endpoint under the info context. The information can be accessed 
+      over REST at this endpoint, for example, setting 
+      <code class="literal">"infocontext"</code> to <code class="literal">"mycontext/myendpoint"</code> 
+      would make the information accessible over REST at 
+      <code class="literal">http://localhost:8080/openidm/info/mycontext/myendpoint</code>.
+      </p></li><li class="listitem"><p><code class="literal">"type"</code> specifies the type of the information 
+      source. Currently, only Javascript is supported, so the type must be 
+      <code class="literal">"text/javascript"</code>.</p></li><li class="listitem"><p><code class="literal">"file"</code> specifies the path to the Javascript 
+      file, if you do not provide a <code class="literal">"source"</code> parameter.</p></li><li class="listitem"><p><code class="literal">"source"</code> specifies the actual Javascript, if 
+      you have not provided a <code class="literal">"file"</code> parameter.</p></li></ul></div><p>Additional properties can be passed to the script in this configuration 
+  file (
+  <code class="filename">openidm/samples/infoservice/conf/info-<em class="replaceable"><code>name</code></em>.json</code>).
+  </p><p>Script files in <code class="filename">openidm/samples/infoservice/script/info/</code> 
+  have access to the following objects:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">request</code> - the request details, including the 
+      method called and any parameters passed.</p></li><li class="listitem"><p><code class="literal">healthinfo</code> - the current health status of the 
+      system.</p></li><li class="listitem"><p><code class="literal">openidm</code> - access to the JSON resource API.</p></li><li class="listitem"><p>Any additional properties that are defined in the configuration 
+      file (
+      <code class="filename">openidm/samples/infoservice/conf/info-<em class="replaceable"><code>name</code></em>.json</code>.)
+      </p></li></ul></div></div></body></html>

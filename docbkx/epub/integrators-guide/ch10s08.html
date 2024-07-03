@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.8. Configuring Case Sensitivity for Data Stores</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="case-sensitivity"/>10.8. Configuring Case Sensitivity for Data Stores</h1></div></div></div><p>By default, OpenIDM is case-sensitive, which means that case is taken
+   into account when comparing IDs during reconciliation. For data stores that
+   are case-insensitive, such as OpenDJ, IDs and links that are created by a
+   reconciliation process may be stored with a different case to the way in
+   which they are stored in the OpenIDM repository. Such a situation can cause
+   problems during a reconciliation operation, as the links for these IDs may
+   not match.</p><p>For such data stores, you can configure OpenIDM to ignore case during
+   reconciliation operations. With case sensitivity turned off in OpenIDM, for
+   those specific mappings, comparisons are done without regard to case.</p><p>To specify that data stores are not case-sensitive, set the
+   <code class="literal">"sourceIdsCaseSensitive"</code> or <code class="literal">"targetIdsCaseSensitive"</code>
+   property to <code class="literal">false</code> in the mapping for those links. For
+   example, if the LDAP data store is case-insensitive, set the mapping from
+   the LDAP store to the managed user repository as follows:</p><pre class="programlisting">
+"mappings" : [
+{
+"name" : "systemLdapAccounts_managedUser",
+"source" : "system/ldap/account",
+"sourceIdsCaseSensitive" : false,
+"target" : "managed/user",
+"properties" : [
+...
+   </pre><p>If a mapping inherits links by using the <code class="literal">"links"</code>
+   property, it is not necessary to set case sensitivity, because the mapping
+   uses the setting of the referred links.</p><p>Note that configuring OpenIDM to be case-insensitive when comparing
+   links does not make the OpenICF provisioner case-insensitive when it requests
+   data. For example, if a user entry is stored with the ID <code class="literal">testuser</code>
+   and you make a request for <code class="literal">http://localhost:8080/openidm/managed/TESTuser</code>,
+   most provisioners will filter out the match because of the difference in case,
+   and will indicate that the record is not found. To prevent the provisioner from
+   performing this secondary filtering, set the <code class="literal">enableFilteredResultsHandler</code>
+   property to <code class="literal">false</code> in the provisioner configuration. For example:</p><pre class="screen">"resultsHandlerConfig" :
+{
+    "enableFilteredResultsHandler":false,
+},
+   </pre><div class="caution" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Caution</h3><p>Do not disable the filtered results handler for the CSV file
+     connector. The CSV file connector does not perform filtering so if you
+     disable the filtered results handler for this connector, the full CSV
+     file will be returned for every request.</p></div></div></body></html>

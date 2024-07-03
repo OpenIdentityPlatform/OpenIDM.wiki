@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>12.2. Password Synchronization</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="password-sync"/>12.2. Password Synchronization</h1></div></div></div><a id="d0e9080" class="indexterm"/><p>Password synchronization intercepts user password changes, and ensures
+  uniform password changes across resources that store the password. Following
+  password synchronization, the user authenticates using the same password on
+  each resource. No centralized directory or authentication server is required
+  for performing authentication. Password synchronization reduces the number of
+  passwords users need to remember, so they can use fewer, stronger
+  passwords.</p><p>OpenIDM can propagate passwords to the resources storing a user's
+  password. OpenIDM can intercept and synchronize passwords changed natively
+  on OpenDJ and Active Directory. See the example in
+  <code class="filename">samples/misc/managed.json</code> where you installed OpenIDM
+  for a sample password synchronization configuration.</p><p>Before using the sample, you must set up OpenDJ and Active Directory,
+  and adjust the password attributes, set in the sample as
+  <code class="literal">ldapPassword</code> for OpenDJ, <code class="literal">adPassword</code>
+  for Active Directory, and <code class="literal">password</code> for the internal
+  OpenIDM password. Also, either set up password policy enforcement on OpenDJ
+  or Active Directory rather than OpenIDM, or ensure that all password policies
+  enforced are identical to prevent password updates on one resource from being
+  rejected by OpenIDM or by another resource.</p><p>Also set up password synchronization plugins for OpenDJ and for Active
+  Directory. The password synchronization plugins help by intercepting password
+  changes on the resource before the passwords are stored in encrypted
+  form. The plugins then send intercepted password values to OpenIDM over an
+  encrypted channel.</p><div class="procedure"><a id="install-opendj-password-sync-plugin"/><p class="title"><strong>Procedure 12.1. To Install the OpenDJ Password Synchronization Plugin</strong></p><a id="d0e9108" class="indexterm"/><p>Before you start, make sure you configure OpenDJ to communicate over
+   LDAPS as described in the <a class="link" href="http://opendj.forgerock.org/doc/admin-guide/#chap-listeners" target="_blank">OpenDJ documentation</a>.</p><p>The following steps install the plugin in OpenDJ directory server
+   running on the same host as OpenIDM. If you run OpenDJ on a different host
+   use the fully qualified domain name rather than <code class="literal">localhost</code>,
+   and use your certificates rather than the example.</p><ol class="procedure"><li class="step"><p>Import the self-signed OpenIDM certificate into the trust store for
+    OpenDJ.</p><pre class="screen">$ cd /path/to/OpenDJ/config
+$ keytool
+ -import
+ -alias openidm-localhost
+ -keystore truststore
+ -storepass `cat keystore.pin`
+ -file /path/to/openidm/samples/security/openidm-localhost-cert.txt
+Owner: CN=localhost, O=OpenIDM Self-Signed Certificate
+Issuer: CN=localhost, O=OpenIDM Self-Signed Certificate
+Serial number: 4e4bc38e
+Valid from: Wed Aug 17 15:35:10 CEST 2011 until: Tue Aug 17 15:35:10 CEST 2021
+Certificate fingerprints:
+  MD5:  B8:B3:B4:4C:F3:22:89:19:C6:55:98:C5:DF:47:DF:06
+  SHA1: DB:BB:F1:14:55:A0:53:80:9D:62:E7:39:FB:83:15:DA:60:63:79:D1
+  Signature algorithm name: SHA1withRSA
+  Version: 3
+Trust this certificate? [no]:  yes
+Certificate was added to keystore</pre></li><li class="step"><p>Download the OpenDJ password synchronization plugin, OPENIDM
+    AGENTS-OPENDJ, from the OpenIDM download page under the ForgeRock
+    <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Open Stack download page</a>.</p></li><li class="step"><p>Unzip the module delivery.</p><pre class="screen">$ unzip ~/Downloads/opendj-accountchange-handler-.zip
+   creating: opendj/
+   creating: opendj/config/
+   creating: opendj/config/schema/
+...</pre></li><li class="step"><p>Copy files to the directory where OpenDJ is installed.</p><pre class="screen">$ cd opendj
+$ cp -r * /path/to/OpenDJ/</pre></li><li class="step"><p>Restart OpenDJ to load the additional schema from the module.</p><pre class="screen">$ cd /path/to/OpenDJ/bin
+$ ./stop-ds --restart</pre></li><li class="step"><p>Add the configuration provided to OpenDJ's configuration.</p><pre class="screen">$ ./ldapmodify
+ --port 1389
+ --hostname `hostname`
+ --bindDN "cn=Directory Manager"
+ --bindPassword "password"
+ --defaultAdd
+ --filename ../config/openidm-pwsync-plugin-config.ldif
+Processing ADD request for cn=OpenIDM Notification Handler,
+ cn=Account Status Notification Handlers,cn=config
+ADD operation successful for DN cn=OpenIDM Notification Handler
+ ,cn=Account Status Notification Handlers,cn=config</pre></li><li class="step"><p>Restart OpenDJ.</p><pre class="screen">$ ./stop-ds --restart
+...
+[16/Jan/2012:15:55:47 +0100] category=EXTENSIONS severity=INFORMATION
+ msgID=1049147 msg=Loaded extension from file '/path/to/OpenDJ/lib/extensions
+ /opendj-accountchange-handler-.jar' (build &lt;unknown&gt;,
+ revision &lt;unknown&gt;)
+...
+[16/Jan/2012:15:55:51 +0100] category=CORE severity=NOTICE msgID=458891 msg=The
+ Directory Server has sent an alert notification generated by class
+ org.opends.server.core.DirectoryServer (alert type
+ org.opends.server.DirectoryServerStarted, alert ID 458887):
+ The Directory Server has started successfully</pre></li><li class="step"><p>Enable the plugin for the appropriate password policy.</p><p>The following command enables the plugin for the default password
+    policy.</p><pre class="screen">$ ./dsconfig
+ set-password-policy-prop
+ --port 4444
+ --hostname `hostname`
+ --bindDN "cn=Directory Manager"
+ --bindPassword password
+ --policy-name "Default Password Policy"
+ --set account-status-notification-handler:"OpenIDM Notification Handler"
+ --trustStorePath ../config/admin-truststore
+ --no-prompt</pre></li></ol></div><div class="procedure"><a id="install-ad-password-sync-plugin"/><p class="title"><strong>Procedure 12.2. To Install the Active Directory Password Synchronization Plugin</strong></p><a id="d0e9179" class="indexterm"/><p>Use the Active Directory password synchronization plugin to synchronize
+   passwords between OpenIDM and Active Directory (on systems running at least
+   Microsoft Windows 2008).</p><p>Install the plugin on Active Directory primary domain controllers
+   (PDCs) to intercept password changes, and send the password values to OpenIDM
+   over an encrypted channel. You must have Administrator privileges to install
+   the plugin. In a clustered Active Directory environment, you must also
+   install the plugin on all PDCs.</p><ol class="procedure"><li class="step"><p>Download the Active Directory password synchronization plugin,
+    AD CONNECTOR, from the OpenIDM download page under the ForgeRock
+    <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Open Stack download page</a>.</p></li><li class="step"><p>Unzip the plugin, and double-click <code class="filename">setup.exe</code> to
+    launch the installation wizard.</p></li><li class="step"><p>Complete the installation with the help of the following hints.</p><div class="variablelist"><dl class="variablelist"><dt><span class="term">CDDL license agreement</span></dt><dd><p>You must accept the agreement to proceed with the
+       installation.</p></dd><dt><span class="term">OpenIDM URL</span></dt><dd><p>URL where OpenIDM is deployed such as
+       <code class="literal">https://openidm.example.com:8444/openidm</code> for
+       SSL mutual authentication</p></dd><dt><span class="term">Private Key alias</span></dt><dd><p>Alias used for the OpenIDM certificate also stored in the
+       <code class="filename">keystore.jceks</code> file, such as
+       <code class="literal">openidm-localhost</code> used for evaluation</p></dd><dt><span class="term">Private Key password</span></dt><dd><p>Password to access the PFX keystore file, such as
+       <code class="literal">changeit</code> for evaluation. PFX files contain
+       encrypted private keys, certificates used for authentication and
+       encryption.</p></dd><dt><span class="term">Directory poll interval (seconds)</span></dt><dd><p>Number of seconds between calls to check that Active Directory
+       is available, such as 60</p></dd><dt><span class="term">Query ID parameter</span></dt><dd><p>Query identifier configured in OpenIDM the
+       <code class="filename">openidm/conf/repo.*.json</code> file. Use
+       <code class="literal">for-userName</code> for evaluation.</p></dd><dt><span class="term">OpenIDM user password attribute </span></dt><dd><p>Password attribute for the <code class="literal">managed/user</code> object
+       to which OpenIDM applies password changes</p></dd><dt><span class="term">OpenIDM user search attribute</span></dt><dd><p>The <code class="literal">sAMAccountName</code> value holder attribute name
+       in the query definition. For example,
+       <code class="literal">"SELECT * FROM ${unquoted:_resource} WHERE userName = ${uid}"</code>.
+       Use <code class="literal">uid</code> for the evaluation.</p></dd><dt><span class="term">Select Certificate File</span></dt><dd><p>The PKCS 12 format PFX file containing the certificate used to
+       encrypt communications with OpenIDM. Use
+       <code class="filename">openidm/samples/security/openidm-localhost.p12</code> for
+       evaluation.</p></dd><dt><span class="term">Select Output Directory</span></dt><dd><p>Select a secure directory where the password changes are queued.
+       The queue contains the encrypted passwords. Yet, the server has to
+       prevent access to this folder except access by the <code class="literal">Password
+       Sync service</code>. The path name cannot include spaces.</p></dd><dt><span class="term">Select Log Directory</span></dt><dd><p>The plugin stores logs in the location you select. The path name
+       cannot include spaces.</p></dd><dt><span class="term">Select Destination Location</span></dt><dd><p>Setup installs the plugin in the location you select, by default
+       <code class="filename">C:\Program Files\OpenIDM Password Sync</code>.</p></dd></dl></div></li><li class="step"><p>After running the installation wizard, restart the computer.</p></li><li class="step"><p>If you must change any settings after installation, access settings
+    using the Registry Editor under HKEY_LOCAL_MACHINE &gt; SOFTWARE &gt;
+    ForgeRock &gt; OpenIDM &gt; PasswordSync.</p></li></ol></div><div class="procedure"><a id="setup-openidm-for-password-sync"/><p class="title"><strong>Procedure 12.3. To Set Up OpenIDM to Handle Password Changes</strong></p><p>Follow these steps to configure OpenIDM to access password changes
+   from the directory server.</p><ol class="procedure"><li class="step"><p>Add the directory server certificate to the OpenIDM trust store so
+    that OpenIDM knows to trust the directory server during mutual
+    authentication.</p><p>The following commands show how to do this with the default OpenDJ
+    and OpenIDM settings.</p><pre class="screen">$ cd /path/to/OpenDJ/config/
+$ keytool
+ -keystore keystore
+ -storepass `cat keystore.pin`
+ -export
+ -alias server-cert
+ &gt; /tmp/opendj.crt
+$ cd /path/to/openidm/security/
+$ keytool
+ -import
+ -alias opendj-server-cert
+ -file /tmp/opendj.crt
+ -keystore truststore
+ -storepass changeit
+ -trustcacerts
+Owner: CN=localhost.localdomain, O=OpenDJ Self-Signed Certificate
+Issuer: CN=localhost.localdomain, O=OpenDJ Self-Signed Certificate
+Serial number: 4f143976
+Valid from: Mon Jan 16 15:51:34 CET 2012 until: Wed Jan 15 15:51:34 CET 2014
+Certificate fingerprints:
+   MD5:  7B:7A:75:FC:5A:F0:65:E5:84:43:6D:10:B9:EA:CC:F0
+   SHA1: D1:C6:C9:8A:EA:09:FD:1E:48:BB:B2:F5:95:41:50:2C:AB:4D:0F:C9
+   Signature algorithm name: SHA1withRSA
+   Version: 3
+Trust this certificate? [no]:  yes
+Certificate was added to keystore</pre></li><li class="step"><p>Add the configuration to managed objects to handle password
+    synchronization.</p><p>You can find an example for synchronization with both OpenDJ and
+    Active Directory in <code class="filename">samples/misc/managed.json</code>,
+    JavaScript lines folded for readability:</p><pre class="programlisting">
+{
+    "objects": [
+        {
+            "name": "user",
+            "properties": [
+                {
+                    "name": "ldapPassword",
+                    "encryption": {
+                        "key": "openidm-sym-default"
+                    }
+                },
+                {
+                    "name": "adPassword",
+                    "encryption": {
+                        "key": "openidm-sym-default"
+                    }
+                },
+                {
+                    "name": "password",
+                    "encryption": {
+                        "key": "openidm-sym-default"
+                    }
+                }
+            ],
+            "onUpdate": {
+                "type": "text/javascript",
+                "source":
+                 "if (newObject.ldapPassword != oldObject.ldapPassword) {
+                     newObject.password = newObject.ldapPassword
+                  } else if (newObject.adPassword != oldObject.adPassword) {
+                      newObject.password = newObject.adPassword
+                  }"
+            }
+        }
+    ]
+}</pre><p>This sample assumes you define the password as
+    <code class="literal">ldapPassword</code> for OpenDJ, and
+    <code class="literal">adPassword</code> for Active Directory.</p></li><li class="step"><p>When you change a password in OpenDJ, you will notice that the value 
+    changes in OpenIDM.</p><pre class="screen">$ tail -f openidm/audit/activity.csv | grep bjensen
+...userName=bjensen, ... password={$crypto={...data=tEsy7ZXo6nZtEqzW/uVE/A==...
+...userName=bjensen, ... password={$crypto={...data=BReT79lnQEPcvfQG3ibLpg==...</pre><p>Be aware that the plugin is patching the password value of the 
+    managed user in OpenIDM. The target <code class="literal">password</code> property 
+    must exist for the patch to work. After the password has been updated in 
+    OpenIDM, automatic synchronization is launched and the password is updated 
+    in Active Directory.</p></li></ol></div></div></body></html>

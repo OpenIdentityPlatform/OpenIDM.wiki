@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.3. Running Reconciliation</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sample-running-reconciliation"/>2.3. Running Reconciliation</h1></div></div></div><p>Start OpenIDM with the configuration for sample 1.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample1
+  </pre><p>Reconcile the objects in the resources, either by setting 
+  <code class="literal">"enabled" : true</code> in the schedule configuration file 
+  (<code class="filename">conf/schedule-reconcile_systemXmlAccounts_managedUser.json.json</code>) 
+  and then waiting until the scheduled reconciliation happens, or by using the
+  REST interface, as follows:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemXmlfileAccounts_managedUser"</pre><p>Successful reconciliation returns a reconciliation run ID, similar
+ to the following:</p><pre class="screen">{"_id":"2d87c817-3d00-4776-a705-7de2c65937d8"}</pre><p>To see what happened, look at the CSV format log file,
+  <code class="filename">openidm/audit/recon.csv</code>.</p></div></body></html>

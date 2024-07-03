@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.3. Configuring an OpenIDM System for Production</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configuring-for-production"/>5.3. Configuring an OpenIDM System for Production</h1></div></div></div><p>Out of the box, OpenIDM is configured to make it easy to install and
+            evaluate. Specific configuration changes are required before you deploy
+            OpenIDM in a production environment.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuring-production-repo"/>5.3.1. Configuring a Production Repository</h2></div></div></div><p>By default, OpenIDM uses OrientDB for its internal repository
+                so that you do not have to install a database in order to evaluate
+                OpenIDM. Before you use OpenIDM in production, you must replace
+                OrientDB with a supported repository.</p><p>For more information, see <span class="olink"><em class="citetitle">Installing a Repository for Production</em></span> in
+                the <em class="citetitle">Installation Guide</em>.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="disabling-auto-config-updates"/>5.3.2. Disabling Automatic Configuration Updates</h2></div></div></div><p>By default, OpenIDM polls the JSON files in the
+                <code class="literal">conf</code> directory periodically for any changes to
+                the configuration. In a production system, it is recommended that
+                you disable automatic polling for updates to prevent untested
+                configuration changes from disrupting your identity service.</p><p>To disable automatic polling for configuration changes, edit the
+                <code class="filename">conf/system.properties</code> file by uncommenting the
+                following line:</p><pre class="programlisting"># openidm.fileinstall.enabled=false</pre><p>Before you disable automatic polling, you must have started the
+                OpenIDM instance at least once to ensure that the configuration has
+                been loaded into the database.
+            </p><p>Note that scripts are loaded each time the configuration calls the
+                script. Modifications to scripts are therefore not applied
+                dynamically. If you modify a script, you must either modify the
+                configuration that calls the script, or restart the component that
+                uses the modified script. You do not need to restart OpenIDM for
+                script modifications to take effect.
+            </p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="disabling-file-based-config"/>5.3.3. Disabling the File-Based Configuration View</h2></div></div></div><p>To control configuration changes to the OpenIDM system, you
+            disable the file-based configuration view and have OpenIDM read its
+            configuration only from the repository. To disable the file-based
+            configuration view, edit the <code class="filename">conf/system.properties</code>
+            file to uncomment the following line:
+            <code class="literal"># openidm.fileinstall.enabled=false</code>. </p></div></div></body></html>

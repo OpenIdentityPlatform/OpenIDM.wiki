@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>19.5. System Not Available</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="system-not-available"/>19.5. System Not Available</h1></div></div></div><p>OpenIDM throws the following error as a result of a reconciliation
+  where the source systems configuration can not be found.</p><pre class="programlisting">
+{
+    "error": "Conflict",
+    "description": "Internal Server Error:
+        org.forgerock.openidm.sync.SynchronizationException:
+        org.forgerock.openidm.objset.ObjectSetException:
+        System: system/HR/account is not available.:
+        org.forgerock.openidm.objset.ObjectSetException:
+        System: system/HR/account is not available.:
+        System: system/HR/account is not available."
+}</pre><p>This error occurs when the <code class="literal">"name"</code> property value
+  in <code class="filename">provisioner.<em class="replaceable"><code>resource</code></em>.json</code>
+  is changed from <code class="literal">HR</code> to something else.</p><p> The same error also occurs when a provisioner configuration fails to
+  load due to misconfiguration, or when the path to the data file for a
+  CSV or XML connector is incorrectly set.</p></div></body></html>

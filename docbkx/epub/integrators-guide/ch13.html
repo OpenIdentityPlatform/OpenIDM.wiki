@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 13. Managing Authentication, Authorization and RBAC</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-auth"/>Chapter 13. Managing Authentication, Authorization and RBAC</h1></div></div></div><a id="d0e9370" class="indexterm"/><a id="d0e9373" class="indexterm"/><p>OpenIDM provides a simple, yet flexible authentication and authorization 
+ mechanism based on REST interface URLs and on roles stored in the repository.
+ </p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-users"/>13.1. OpenIDM Users</h1></div></div></div><a id="d0e9381" class="indexterm"/><a id="d0e9386" class="indexterm"/><p>OpenIDM distinguishes between internal users and managed users.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="internal-users"/>13.1.1. Internal Users</h2></div></div></div><p>Two internal users are created by default - <code class="literal">anonymous</code> 
+   and <code class="literal">openidm-admin</code>. These accounts are separated from 
+   other user accounts to protect them from any reconciliation or 
+   synchronization processes.</p><p>OpenIDM stores internal users and their role membership in a table
+   in the repository called <code class="literal">internaluser</code> when implemented
+   in MySQL, and in the <code class="literal">internal_user</code> table for an OrientDB 
+   repository. You can add or remove internal users over the REST interface 
+   (at <code class="literal">http://localhost:8080/openidm/repo/internal/user</code>) or 
+   directly in the repository.
+   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">anonymous</span></dt><dd><p>This user serves to access OpenIDM anonymously, for users
+     who do not have their own accounts. The anonymous user is primarily
+     intended to allow self-registration.</p><p>OpenIDM stores the anonymous user's password,
+     <code class="literal">anonymous</code>, in clear text in the repository internal
+     user table. The password is not considered to be secret.</p></dd><dt><span class="term">openidm-admin</span></dt><dd><p>This user serves as the super administrator. After
+     installation, the <code class="literal">openidm-admin</code> user has full access,
+     and provides a fallback mechanism in case other users are locked out. Do 
+     not use <code class="literal">openidm-admin</code> for normal tasks. Under normal 
+     circumstances, no real user is associated with the 
+     <code class="literal">openidm-admin</code> user account, so audit log records that 
+     pertain to <code class="literal">openidm-admin</code> do not reflect the actions of 
+     any real person.</p><p>OpenIDM encrypts the password, <code class="literal">openidm-admin</code>, by
+     default. Change the password immediately after installation. For
+     instructions, see <span class="olink"><em class="citetitle">To Replace the Default User and Password</em></span>.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="managed-users"/>13.1.2. Managed Users</h2></div></div></div><a id="d0e9457" class="indexterm"/><p>External users that OpenIDM manages are referred to as managed users.
+   When implemented in MySQL, OpenIDM stores managed users in the managed 
+   objects table of the repository, named <code class="literal">managedobjects</code>. 
+   A second MySQL table, <code class="literal">managedobjectproperties</code>, serves as 
+   the index table. When implemented in OrientDB, managed objects are stored in 
+   the table <code class="literal">managed_user</code>.</p><p>By default, the attribute names for managed user login and password
+   are <code class="literal">userName</code> and <code class="literal">password</code>,
+   respectively.</p></div></div></div></body></html>

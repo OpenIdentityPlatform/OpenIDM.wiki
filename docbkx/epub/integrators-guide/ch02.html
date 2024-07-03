@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 2. Starting and Stopping OpenIDM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-services"/>Chapter 2. Starting and Stopping OpenIDM</h1></div></div></div><p>This chapter covers the scripts provided for starting and stopping 
+ OpenIDM, and describes how to verify the <span class="emphasis"><em>health</em></span> of a 
+ system, that is, that all requirements are met for a successful system 
+ startup.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="starting-and-stopping"/>2.1. To Start and Stop OpenIDM</h1></div></div></div><a id="d0e523" class="indexterm"/><a id="d0e526" class="indexterm"/><p>By default you start and stop OpenIDM in interactive mode.</p><div class="itemizedlist"><p>To start OpenIDM interactively, open a terminal or command window,
+   change to the <code class="filename">openidm</code> directory, and run the startup
+   script:</p><ul class="itemizedlist"><li class="listitem"><p><span class="command"><strong>startup.sh</strong></span> (UNIX)</p></li><li class="listitem"><p><span class="command"><strong>startup.bat</strong></span> (Windows)</p></li></ul></div><p>The startup script starts OpenIDM, and opens an OSGi console with a
+  <code class="literal">-&gt;</code> prompt where you can issue console commands.</p><p>To stop OpenIDM interactively in the OSGi console, enter the
+  <span class="command"><strong>shutdown</strong></span> command.</p><pre class="screen">-&gt; shutdown</pre><div class="orderedlist"><p>You can also start OpenIDM as a background process on UNIX, Linux, and
+   Mac OS X. Follow these steps <span class="emphasis"><em>before starting OpenIDM for the first
+   time</em></span>.</p><ol class="orderedlist"><li class="listitem"><p>If you have already started OpenIDM, then shut down OpenIDM and
+    remove the Felix cache files under <code class="filename">openidm/felix-cache/</code>.
+    </p><pre class="screen">-&gt; shutdown
+...
+$ rm -rf felix-cache/*</pre></li><li class="listitem"><p>Disable <code class="literal">ConsoleHandler</code> logging before starting
+    OpenIDM by editing <code class="filename">openidm/conf/logging.properties</code>
+    to set <code class="literal">java.util.logging.ConsoleHandler.level = OFF</code>,
+    and to comment out other references to <code class="literal">ConsoleHandler</code>,
+    as shown in the following excerpt.</p><pre class="programlisting">
+# ConsoleHandler: A simple handler for writing formatted records to System.err
+#handlers=java.util.logging.FileHandler, java.util.logging.ConsoleHandler
+handlers=java.util.logging.FileHandler
+...
+# --- ConsoleHandler ---
+# Default: java.util.logging.ConsoleHandler.level = INFO
+java.util.logging.ConsoleHandler.level = OFF
+#java.util.logging.ConsoleHandler.formatter = ...
+#java.util.logging.ConsoleHandler.filter=...</pre></li><li class="listitem"><p>Remove the text-based OSGi console bundle,
+    <code class="filename">bundle/org.apache.felix.shell.tui-<em class="replaceable"><code>version</code></em>.jar</code>.</p></li><li class="listitem"><p>Start OpenIDM in the background.</p><pre class="screen">$ ./startup.sh &amp;
+</pre><p>Alternatively, use the <span class="command"><strong>nohup</strong></span> command to keep
+    OpenIDM running after you log out.</p><pre class="screen">$ nohup ./startup.sh &amp;
+[2] 394
+$ appending output to nohup.out
+$</pre></li></ol></div><p>To stop OpenIDM running as a background process, use the
+  <span class="command"><strong>shutdown.sh</strong></span> script.</p><pre class="screen">$ ./shutdown.sh
+./shutdown.sh
+Stopping OpenIDM (454)</pre></div></div></body></html>

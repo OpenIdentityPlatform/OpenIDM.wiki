@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>C.2. Configuration Objects</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configuration-objects-reference"/>C.2. Configuration Objects</h1></div></div></div><p>OpenIDM provides an extensible configuration to allow you to leverage
+  regular configuration mechanisms.</p><p>Unlike native OpenIDM configuration, which OpenIDM interprets
+  automatically and can start new services, OpenIDM stores custom configuration
+  objects and makes them available to your code through the API.</p><p>See the chapter on <span class="olink"><em class="citetitle">Configuration Options</em></span> for an introduction
+  to standard configuration objects.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-when-to-use"/>C.2.1. When To Use Custom Configuration Objects</h2></div></div></div><p>Configuration objects are ideal for metadata and settings that need
+   not be included in the data to reconcile. In other words, use configuration
+   objects for data that does not require audit log, and does not serve
+   directly as a target or source for mappings.</p><p>Although you can set and manipulate configuration objects both
+   programmatically and also manually, configuration objects are expected to
+   change slowly, perhaps through a mix of both manual file updates and also
+   programmatic updates. To store temporary values that can change frequently
+   and that you do not expect to be updated by configuration file changes,
+   custom repository objects can be more appropriate.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-naming"/>C.2.2. Custom Configuration Object Naming Conventions</h2></div></div></div><p>By convention custom configuration objects are added under the
+   reserved context, <code class="literal">config/custom</code>.</p><p>You can choose any name under
+   <code class="literal">config/<em class="replaceable"><code>context</code></em></code>. Be sure,
+   however, to choose a value for <em class="replaceable"><code>context</code></em> that
+   does not clash with future OpenIDM configuration names.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-file-mapping"/>C.2.3. Mapping Configuration Objects To Configuration Files</h2></div></div></div><p>If you have not disabled the file based view for configuration, you
+   can view and edit all configuration including custom configuration in
+   <code class="filename">openidm/conf/*.json</code> files. The configuration maps to a
+   file named
+   <code class="filename"><em class="replaceable"><code>context</code></em>-<em class="replaceable"><code>config-name</code></em>.json</code>,
+   where <em class="replaceable"><code>context</code></em> for custom configuration objects
+   is <code class="literal">custom</code> by convention, and
+   <em class="replaceable"><code>config-name</code></em> is the configuration object name.
+   A configuration object named <code class="literal">escalation</code> thus maps to a
+   file named <code class="filename">conf/custom-escalation.json</code>.</p><p>OpenIDM detects and automatically picks up changes to the file.</p><p>OpenIDM also applies changes made through APIs to the file.</p><p>By default, OpenIDM stores configuration objects in the repository.
+   The file view is an added convenience aimed to help you in the development
+   phase of your project.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-formats"/>C.2.4. Configuration Objects File &amp; REST Payload Formats</h2></div></div></div><p>By default, OpenIDM maps configuration objects to JSON
+   representations.</p><p>OpenIDM represents objects internally in plain, native types like
+   maps, lists, strings, numbers, booleans, null. OpenIDM constrains the
+   object model to simple types so that mapping objects to external
+   representations is trivial.</p><p>The following example shows a representation of a configuration
+   object with a look-up map.</p><pre class="programlisting">{
+    "CODE123" : "ALERT",
+    "CODE889" : "IGNORE"
+}</pre><p>In the JSON representation, maps are represented with braces
+   (<code class="literal">{ }</code>), and lists are represented with brackets
+   (<code class="literal">[ ]</code>). Objects can be arbitrarily complex, as in the
+   following example.</p><pre class="programlisting">{
+    "CODE123" : {
+        "email" : ["sample@sample.com", "john.doe@somedomain.com"],
+        "sms" : ["555666777"]
+    }
+    "CODE889" : "IGNORE"
+}</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-access-rest"/>C.2.5. Accessing Configuration Objects Through the REST API</h2></div></div></div><p>You can list all available configuration objects, including system
+   and custom configurations, using an HTTP GET on
+   <code class="literal">/openidm/config</code>.</p><p>The <code class="literal">_id</code> property in the configuration object
+   provides the link to the configuration details with an HTTP GET on
+   <code class="literal">/openidm/config/<em class="replaceable"><code>id-value</code></em></code>.
+   By convention, the <em class="replaceable"><code>id-value</code></em> for a custom
+   configuration object called <code class="literal">escalation</code> is
+   <code class="literal">custom/escalation</code>.</p><p>OpenIDM supports REST mappings for create, read, update, and delete
+   of configuration objects. Currently OpenIDM does not support patch and
+   custom query operations for configuration objects.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-access-programmatic"/>C.2.6. Accessing Configuration Objects Programmatically</h2></div></div></div><p>You can address configuration objects as resources using the URL or
+   URI <code class="literal">config/</code> prefix both internally and also through
+   the REST interface. The resource API provides script object functions for
+   create, read, update, and delete operations.</p><p>OpenIDM supports concurrency through a multi version concurrency
+   control mechanism. In other words, each time an object changes, OpenIDM
+   assigns it a new revision.</p><p>Objects can be arbitrarily complex as long as they use supported
+   types, such as maps, lists, numbers, strings, and booleans.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-programmatic-create"/>C.2.7. Creating Objects</h2></div></div></div><p>The following script example creates an object type.</p><pre class="programlisting">
+openidm.create("config/custom/myconfig", mymap)</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-programmatic-update"/>C.2.8. Updating Objects</h2></div></div></div><p>The following script example updates a custom configuration object
+    type.</p><pre class="programlisting">openidm.update("config/custom/myconfig", mymap)</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-programmatic-delete"/>C.2.9. Deleting Objects</h2></div></div></div><p>The following script example deletes a custom configuration object
+    type.</p><pre class="programlisting">openidm.delete("config/custom/myconfig")</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="configuration-objects-programmatic-read"/>C.2.10. Reading Objects</h2></div></div></div><p>The following script example reads an object type.</p><pre class="programlisting">
+val = openidm.read("config/custom/myconfig")</pre></div></div></body></html>

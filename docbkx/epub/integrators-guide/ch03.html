@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 3. OpenIDM Command-Line Interface</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-cli"/>Chapter 3. OpenIDM Command-Line Interface</h1></div></div></div><p>OpenIDM includes a basic command-line interface that provides a number 
+ of utilities for managing the OpenIDM instance.</p><p>All of the utilities are subcommands of the <code class="literal">cli.sh</code> 
+ (UNIX) or <code class="literal">cli.bat</code> (Windows) scripts. To use the utilities, 
+ you can either run them as subcommands, or launch the <span class="command"><strong>cli</strong></span> 
+ script first, and then run the utility. For example, to run the 
+ <span class="command"><strong>encrypt</strong></span> utility on a UNIX system:</p><pre class="screen">$ cd /path/to/openidm
+$ ./cli.sh
+Using boot properties at /openidm/conf/boot/boot.properties
+openidm# encrypt ....
+ </pre><p>or</p><pre class="screen">$ cd /path/to/openidm
+$ ./cli.sh encrypt ...
+ </pre><p>By default, the command-line utilities run with the properties defined 
+ in <code class="filename">/path/to/openidm/conf/boot/boot.properties</code>.</p><p>The startup and shutdown scripts are not discussed in this chapter. For 
+ information about these scripts, see <span class="olink"><em class="citetitle">Starting and 
+ Stopping OpenIDM</em></span>.</p><p>The following sections describe the subcommands and their use. Examples 
+ assume that you are running the commands on a UNIX system. For Windows 
+ systems, use <span class="command"><strong>cli.bat</strong></span> instead of <span class="command"><strong>cli.sh</strong></span>.
+ </p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cli-configexport"/>3.1. configexport</h1></div></div></div><p>The <span class="command"><strong>configexport</strong></span> subcommand exports all 
+  configuration objects to a specified location, enabling you to reuse a 
+  system configuration in another environment. For example, you can test a 
+  configuration in a development environment, then export it and import it 
+  into a production environment. This subcommand also enables you to inspect 
+  the active configuration of an OpenIDM instance.</p><p>OpenIDM must be running when you execute this command.</p><p>Usage is as follows:</p><pre class="screen">
+$ ./cli.sh configexport /<em class="replaceable"><code>export-location</code></em>
+  </pre><p>For example:</p><pre class="screen">$ ./cli.sh configexport /tmp/conf</pre><p>Configuration objects are exported, as <code class="filename">.json</code> files, 
+  to the specified directory. Configuration files that are present in this 
+  directory are renamed as backup files, with a timestamp, for example, 
+  <code class="filename">audit.json.2012-12-19T12-00-28.bkp</code>, and are not 
+  overwritten. The following configuration objects are exported:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>The internal repository configuration (<code class="filename">repo.orientdb.json
+      </code> or <code class="filename">repo.jdbc.json</code>)</p></li><li class="listitem"><p>The log configuration (<code class="filename">audit.json</code>)</p></li><li class="listitem"><p>The authentication configuration (<code class="filename">authentication.json
+      </code>)</p></li><li class="listitem"><p>The managed object configuration (<code class="filename">managed.json</code>)
+      </p></li><li class="listitem"><p>The connector configuration (<code class="filename">provisioner.openicf-*.json
+      </code>)</p></li><li class="listitem"><p>The router service configuration (<code class="filename">router.json</code>)
+      </p></li><li class="listitem"><p>The scheduler service configuration (<code class="filename">scheduler.json</code>)
+      </p></li><li class="listitem"><p>Any configured schedules (<code class="filename">schedule-*.json</code>)
+      </p></li><li class="listitem"><p>The synchronization mapping configuration (<code class="filename">sync.json
+      </code>)</p></li><li class="listitem"><p>If workflows are defined, the configuration of the workflow engine 
+      (<code class="filename">workflow.json</code>) and the workflow access 
+      configuration (<code class="filename">process-access.json</code>)</p></li><li class="listitem"><p>Any configuration files related to the user interface 
+     (<code class="filename">ui-*.json</code>)</p></li><li class="listitem"><p>The configuration of any custom endpoints 
+      (<code class="filename">endpoint-*.json</code>)</p></li><li class="listitem"><p>The policy configuration (<code class="filename">policy.json</code>)</p></li></ul></div></div></div></body></html>

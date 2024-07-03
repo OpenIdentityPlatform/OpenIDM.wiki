@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 15. Integrating Business Processes and Workflows</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-workflow"/>Chapter 15. Integrating Business Processes and Workflows</h1></div></div></div><a id="d0e10360" class="indexterm"/><a id="d0e10363" class="indexterm"/><p>Key to any identity management solution is the ability to provide
+ workflow-driven provisioning activities, whether for self-service actions
+ such as requests for entitlements, roles or resources, running sunrise or
+ sunset processes, handling approvals with escalations, or performing
+ maintenance.</p><p>OpenIDM provides an embedded workflow and business process engine
+ based on Activiti and the Business Process Model and Notation (BPMN) 2.0
+ standard.</p><p>More information about Activiti and the Activiti project can be found
+ at <a class="link" href="http://www.activiti.org" target="_blank">http://www.activiti.org</a>.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="about-bmpm-2-activiti"/>15.1. BPMN 2.0 and the Activiti Tools</h1></div></div></div><p>Business Process Model and Notation 2.0 is the result of consensus
+  among Business Process Management (BPM) system vendors. The <a class="link" href="http://omg.org/" target="_blank">Object Management Group</a>
+  (OMG) has developed and maintained the <a class="link" href="http://www.omg.org/spec/BPMN/" target="_blank">BPMN</a> standard since
+  2004.</p><p>The first version of the BPMN specification focused only on graphical
+  notation, and quickly became popular with the business analyst audience.
+  BPMN 1.x defines how constructs such as human tasks, executable scripts, and
+  automated decisions are visualized in a vendor-neutral, standard way. The
+  second version of BPMN extends that focus to include execution semantics,
+  and a common exchange format. Thus, BPMN 2.0 process definition models
+  can be exchanged not only between different graphical editors, but can also
+  be executed as is on any BPMN 2.0-compliant engine, such as the engine
+  embedded in OpenIDM.</p><p>Using BPMN 2.0, you can add artifacts describing workflow and business
+  process behavior to OpenIDM for provisioning and other purposes. For example,
+  you can craft the actual artifacts defining business processes and workflow
+  in a text editor, or using a special Eclipse plugin. The Eclipse plugin 
+  provides visual design capabilities, simplifying packaging and deployment of 
+  the artifact to OpenIDM. See the <a class="link" href="http://docs.codehaus.org/display/ACT/Activiti+BPMN+2.0+Eclipse+Plugin" target="_blank">Activiti BPMN 2.0 Eclipse Plugin</a> documentation for
+  instructions on installing Activiti Eclipse BPMN 2.0 Designer.</p><p>Also, read the Activiti <em class="citetitle">User Guide</em> section
+  covering <a class="link" href="http://www.activiti.org/userguide/#bpmnConstructs" target="_blank"><em class="citetitle">BPMN 2.0 Constructs</em></a>, which
+  describes in detail the graphical notations and XML representations for
+  events, flows, gateways, tasks, and process constructs.</p></div></div></body></html>

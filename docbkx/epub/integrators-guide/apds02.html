@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>D.2. Links</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sync-links"/>D.2. Links</h1></div></div></div><p>To maintain links between source and target objects in mappings,
+  OpenIDM stores an object set in the repository. The object set identifier
+  follows this scheme.</p><pre class="literallayout">links/<em class="replaceable"><code>mapping</code></em></pre><p>Here, <em class="replaceable"><code>mapping</code></em> represents the name of the
+  mapping for which links are managed.</p><p>Link entries have the following structure.</p><pre class="programlisting">{
+   "_id":<em class="replaceable"><code>string</code></em>,
+   "_rev":<em class="replaceable"><code>string</code></em>,
+   "linkType":<em class="replaceable"><code>string</code></em>,
+   "firstId":<em class="replaceable"><code>string</code></em>
+   "secondId":<em class="replaceable"><code>string</code></em>,
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">_id</span></dt><dd><p>string</p><p>The identifier of the link object.</p></dd><dt><span class="term">_rev</span></dt><dd><p>string, required</p><p>The value of link object's revision.</p></dd><dt><span class="term">linkType</span></dt><dd><p>string, required</p><p>The type of the link. Usually then name of the mapping which 
+     created the link.</p></dd><dt><span class="term">firstId</span></dt><dd><p>string, required</p><p>The identifier of the first of the two linked objects.</p></dd><dt><span class="term">secondId</span></dt><dd><p>string</p><p>The identifier of the second of the two linked objects.</p></dd></dl></div></div></body></html>

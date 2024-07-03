@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>OpenIDM Glossary</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="glossary"><div class="titlepage"><div><div><h1 class="title"><a id="openidm-glossary"/>OpenIDM Glossary</h1></div></div></div><dl><dt><span class="glossterm">JSON</span></dt><dd class="glossdef"><p>JavaScript Object Notation, a lightweight data interchange format 
+  based on a subset of JavaScript syntax. For more information, see the 
+  <a class="link" href="http://www.json.org" target="_blank">JSON</a> site.</p></dd><dt><span class="glossterm">managed object</span></dt><dd class="glossdef"><p>An object that represents the identity-related data managed by OpenIDM. 
+  Managed objects are configurable, JSON-based data structures that OpenIDM 
+  stores in its pluggable repository. The default configuration of a managed 
+  object is that of a user, but you can define any kind of managed object, for 
+  example, groups or roles.</p></dd><dt><span class="glossterm">mapping</span></dt><dd class="glossdef"><p>A policy that is defined between a source object and a target object 
+  during reconciliation or synchronization. A mapping can also define a trigger 
+  for validation, customization, filtering, and transformation of source and 
+  target objects.</p></dd><dt><span class="glossterm">OSGi</span></dt><dd class="glossdef"><p>A module system and service platform for the Java programming language 
+  that implements a complete and dynamic component model. For a good 
+  introduction, see the <a class="link" href="http://www.osgi.org/About/WhyOSGi" target="_blank">OSGi</a> site. OpenIDM 
+  services are designed to run in any OSGi container, but OpenIDM currently 
+  runs in <a class="link" href="http://felix.apache.org/site/index.html" target="_blank">Apache Felix</a>.</p></dd><dt><span class="glossterm">reconciliation</span></dt><dd class="glossdef"><p>During reconciliation, comparisons are made between managed objects 
+  and objects on source or target systems. Reconciliation can result in one 
+  or more specified actions, including, but not limited to, synchronization.
+  </p></dd><dt><span class="glossterm">resource</span></dt><dd class="glossdef"><p>An external system, database, directory server, or other source of 
+  identity data to be managed and audited by the identity management system.
+  </p></dd><dt><a id="gloss-rest"/><span class="glossterm">REST</span></dt><dd class="glossdef"><p>Representational State Transfer. A software architecture style for 
+  exposing resources, using the technologies and protocols of the World Wide Web. 
+  REST describes how distributed data objects, or resources, can be defined and 
+  addressed.
+  </p></dd><dt><span class="glossterm">source object</span></dt><dd class="glossdef"><p>In the context of reconciliation, a source object is a data object on 
+  the source system, that OpenIDM scans before attempting to find a 
+  corresponding object on the target system. Depending on the defined mapping, 
+  OpenIDM then adjusts the object on the target system (target object).</p></dd><dt><span class="glossterm">synchronization</span></dt><dd class="glossdef"><p>The synchronization process creates, updates, or deletes objects on a 
+  target system, based on the defined mappings from the source system. 
+  Synchronization can be scheduled or on demand.</p></dd><dt><span class="glossterm">system object</span></dt><dd class="glossdef"><p>A pluggable representation of an object on an external system. For 
+  example, a user entry that is stored in an external LDAP directory is 
+  represented as a system object in OpenIDM for the period during which 
+  OpenIDM requires access to that entry.System objects follow the same 
+  RESTful resource-based design principles as managed objects.</p></dd><dt><span class="glossterm">target object</span></dt><dd class="glossdef"><p>In the context of reconciliation, a target object is a data object on 
+  the target system, that OpenIDM scans after locating its corresponding object 
+  on the source system. Depending on the defined mapping, OpenIDM then adjusts 
+  the target object to match the corresponding source object.</p></dd></dl></div></body></html>

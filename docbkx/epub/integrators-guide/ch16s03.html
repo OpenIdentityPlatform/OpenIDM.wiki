@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>16.3. Audit Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="audit-configuration"/>16.3. Audit Configuration</h1></div></div></div><p>OpenIDM exposes the audit logging configuration under
+  <code class="literal">http://localhost:8080/openidm/config/audit</code>
+  for the REST API, and in the file <code class="filename">conf/audit.json</code> where
+  you installed OpenIDM. The default <code class="filename">conf/audit.json</code> file
+  contains the following object.</p><pre class="programlisting">{
+    "eventTypes" : {
+        "activity" : {
+            "filter" : {
+                "actions" : [
+                    "create",
+                    "update",
+                    "delete",
+                    "patch",
+                    "action"
+                ]
+            },
+            "watchedFields" : [ ],
+            "passwordFields" : [ "password" ]
+        },
+        "recon" : { }
+    },
+    "logTo" : [
+        {
+            "logType" : "csv",
+            "location" : "audit",
+            "recordDelimiter" : ";"
+        },
+        {
+            "logType" : "repository",
+            "useForQueries" : true
+        }
+    ],
+    "exceptionFormatter" : {
+        "type" : "text/javascript",
+        "file" : "bin/defaults/script/audit/stacktraceFormatter.js"
+    }
+}</pre><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="audit-eventtypes"/>16.3.1. Event Types</h2></div></div></div><p>The <code class="literal">eventTypes</code> configuration specifies what events
+   OpenIDM writes to audit logs. OpenIDM supports two
+   <code class="literal">eventTypes</code>: <code class="literal">activity</code> for the activity
+   log, and <code class="literal">recon</code> for the reconciliation log. The filter
+   for actions under activity logging shows the actions on managed or system
+   objects for which OpenIDM writes to the activity log.</p><div class="variablelist"><p>The <code class="literal">filter</code> <code class="literal">actions</code> list enables 
+    you to configure the conditions that result in actions being written to the 
+    activity log.</p><dl class="variablelist"><dt><span class="term"><code class="literal">read</code></span></dt><dd><p>When an object is read by using its identifier.</p></dd><dt><span class="term"><code class="literal">create</code></span></dt><dd><p>When an object is created.</p></dd><dt><span class="term"><code class="literal">update</code></span></dt><dd><p>When an object is updated.</p></dd><dt><span class="term"><code class="literal">delete</code></span></dt><dd><p>When an object is deleted.</p></dd><dt><span class="term"><code class="literal">patch</code></span></dt><dd><p>When an object is partially modified.</p></dd><dt><span class="term"><code class="literal">query</code></span></dt><dd><p>When a query is performed on an object.</p></dd><dt><span class="term"><code class="literal">action</code></span></dt><dd><p>When an action is performed on an object.</p></dd></dl></div><p>You can optionally add a <code class="literal">filter</code> 
+   <code class="literal">triggers</code> list that specifies the actions that are logged 
+   for a particular trigger. For example, the following addition to the 
+   <code class="filename">audit.json</code> file specifies that only 
+   <code class="literal">create</code> and <code class="literal">update</code> actions are logged 
+   for an activity that was triggered by a <code class="literal">recon</code>.</p><pre class="programlisting">
+   ...
+            "filter" : {
+                "actions" : [
+                    "create",
+                    "update",
+                    "delete",
+                    "patch",
+                    "action"
+                ],
+                "triggers" : {
+                    "recon" : [
+                        "create",
+                        "update"
+                    ]
+                }
+            },
+            "watchedFields" : [ ],   
+   ...
+   </pre><p>If a trigger is provided, but no actions are specified, nothing is 
+   logged for that trigger. If a trigger is omitted, all actions are logged 
+   for that trigger. In the current OpenIDM release, only the 
+   <code class="literal">recon</code> trigger is implemented. For a list of reconciliation 
+   actions that can be logged, see <span class="olink"><em class="citetitle">Synchronization 
+   Actions</em></span>.</p><p>The <code class="literal">watchedFields</code> parameter enables you to specify 
+   a list of fields that should be "watched" for changes. When the value of one 
+   of the fields in this list changes, the change is logged in the audit log, 
+   under the column <code class="literal">"changedFields"</code>. Fields are listed in 
+   comma-separated format, for example:</p><pre class="screen">"watchedFields" : [ "email", "address" ]</pre><p>The <code class="literal">passwordFields</code> parameter enables you to specify 
+   a list of fields that are considered passwords. This parameter functions much 
+   like the <code class="literal">watchedFields</code> parameter in that changes to these 
+   field values are logged in the audit log, under the column 
+   <code class="literal">"changedFields"</code>. In addition, when a password field is 
+   changed, the boolean <code class="literal">"passwordChanged"</code> flag is set to 
+   <code class="literal">true</code> in the audit log. Fields are listed in 
+   comma-separated format, for example:</p><pre class="screen">"passwordFields" : [ "password", "username" ]</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="audit-logto"/>16.3.2. Log To List</h2></div></div></div><div class="variablelist"><p>The <code class="literal">logTo</code> list enables you to specify the
+    format of the log, where it is written, and various parameters for each
+    log type.</p><dl class="variablelist"><dt><span class="term"><code class="literal">logType</code></span></dt><dd><p>The format of the audit log. The log type can be one
+            of the following:</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p><code class="literal">csv</code> - write to a comma-separated
+                    variable format file.</p><p>The <code class="literal">"location"</code> property indicates
+                    the name of the directory in which the file should be written,
+                    relative to the directory in which you installed OpenIDM.</p><p>Audit file names are fixed, <code class="filename">access.csv</code>,
+                    <code class="filename">activity.csv</code>, and <code class="filename">recon.csv</code>.
+                    </p><p>The <code class="literal">"recordDelimiter"</code> property
+                    enables you to specify the separator between each record.
+                    </p></li><li class="listitem"><p><code class="literal">repository</code> - write to the OpenIDM
+                    database repository.</p><p>OpenIDM stores entries under the
+                    <code class="literal">/openidm/repo/audit/</code> context. Such entries
+                    appear as <code class="literal">audit/access/<em class="replaceable"><code>_id</code></em></code>,
+                    <code class="literal">audit/activity/<em class="replaceable"><code>_id</code></em></code>, and
+                    <code class="literal">audit/recon/<em class="replaceable"><code>_id</code></em></code>,
+                    where the <em class="replaceable"><code>_id</code></em> is the UUID of the
+                    entry, such as <code class="literal">0419d364-1b3d-4e4f-b769-555c3ca098b0</code>.
+                    </p><p>In the OrientDB repository, OpenIDM stores log records in the
+                    <code class="literal">audit_access</code>, <code class="literal">audit_activity</code>,
+                    and <code class="literal">audit_recon</code> tables.</p><p>In a JDBC repository, OpenIDM stores records in the
+                    <code class="literal">auditaccess</code>, <code class="literal">auditactivity</code>,
+                    and <code class="literal">auditrecon</code> tables.</p><p>The <code class="literal">"useForQueries"</code> boolean property
+                    indicates whether the repository logger should be used to service
+                    reads and query requests. The value is <code class="literal">true</code>
+                    by default. If <code class="literal">"useForQueries"</code> is set to
+                    <code class="literal">false</code>, the CSV file is used to service read
+                    and query requests.</p></li></ul></div></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="audit-exception-formatter"/>16.3.3. Exception Formatter</h2></div></div></div><p>The <code class="literal">exceptionFormatter</code> property specifies
+      the name and type of file that handles the formatting and display of
+      exceptions thrown by the audit logger. Currently,
+      <code class="literal">"text/javascript"</code> is the only supported type.</p><p>The <code class="literal">"file"</code> property provides the path to the
+      script file that performs the formatting. The default exception formatter
+      is <code class="literal">"bin/defaults/script/audit/stacktraceFormatter.js"</code>.</p></div></div></body></html>

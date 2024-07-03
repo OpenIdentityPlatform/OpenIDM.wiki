@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 6. Accessing Data Objects</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-data"/>Chapter 6. Accessing Data Objects</h1></div></div></div><a id="d0e2760" class="indexterm"/><p>OpenIDM supports a variety of objects that can be addressed via
+        a URL or URI. You can access data objects by using scripts (through the
+        Resource API) or by using direct HTTP calls (through the REST API).</p><p>The following sections describe these two methods of accessing data
+        objects, and provide information on constructing and calling data queries.
+    </p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="data-scripts"/>6.1. Accessing Data Objects by Using Scripts</h1></div></div></div><a id="d0e2772" class="indexterm"/><p>OpenIDM's uniform programming model means that all objects
+            are queried and manipulated in the same way, using the Resource API.
+            The URL or URI that is used to identify the target object for an
+            operation depends on the object type. For an explanation of object
+            types, see the <span class="olink">
+            <em class="citetitle">Data Models and Objects Reference</em></span>.
+            For more information about scripts and the objects available to
+            scripts, see the <span class="olink">
+                <em class="citetitle">Scripting Reference</em></span>.</p><p>You can use the Resource API to obtain managed objects,
+            configuration objects, and repository objects, as follows:</p><pre class="programlisting">
+val = openidm.read("managed/organization/mysampleorg")
+val = openidm.read("config/custom/mylookuptable")
+val = openidm.read("repo/custom/mylookuptable")</pre><p>For information about constructing an object ID, see <span class="olink">
+            <em class="citetitle">URI Scheme</em></span> in the
+            <em class="citetitle">REST API Reference</em>.</p><p>You can update entire objects with the <code class="literal">update()</code>
+            function, as follows.</p><pre class="programlisting">
+openidm.update("managed/organization/mysampleorg", mymap)
+openidm.update("config/custom/mylookuptable", mymap)
+openidm.update("repo/custom/mylookuptable", mymap)</pre><p>For managed objects, you can partially update an object with the
+            <code class="literal">patch()</code> function.</p><pre class="programlisting">
+openidm.patch("managed/organization/mysampleorg", rev, value)
+        </pre><p>The <code class="literal">create()</code>, <code class="literal">delete()</code>, and
+            <code class="literal">query()</code> functions work the same way.</p></div></div></body></html>

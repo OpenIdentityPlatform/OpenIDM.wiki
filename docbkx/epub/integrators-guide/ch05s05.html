@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.5. Using Property Value Substitution in the Configuration</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="using-property-substitution"/>5.5. Using Property Value Substitution in the Configuration</h1></div></div></div><p>In an environment where you have more than one OpenIDM instance, you 
+  might require a configuration that is similar, but not identical, across the 
+  different OpenIDM hosts. OpenIDM supports variable replacement in its 
+  configuration which means that you can modify the effective configuration 
+  according to the requirements of a specific environment or OpenIDM instance.</p><div class="itemizedlist"><p>Property substitution enables you to achieve the following:</p><ul class="itemizedlist"><li class="listitem"><p>Define a configuration that is specific to a single OpenIDM 
+   instance, for example, setting the location of the keystore on a particular 
+   host.</p></li><li class="listitem"><p>Define a configuration whose parameters vary between different 
+   environments, for example, the URLs and passwords for test, development, 
+   and production environments.</p></li><li class="listitem"><p>Disable certain capabilities on specific nodes. For example, 
+   you might want to disable the workflow engine on specific instances.</p></li></ul></div><p>When OpenIDM starts up, it combines the system configuration, which 
+  might contain specific environment variables, with the defined OpenIDM 
+  configuration properties. This combination makes up the effective configuration 
+  for that OpenIDM instance. By varying the environment properties, you can 
+  change specific configuration items that vary between OpenIDM instances or 
+  environments.</p><p>Property references are contained within the construct 
+  <code class="literal">&amp;{ }</code>. When such references are found, OpenIDM replaces 
+  them with the appropriate property value, defined in the 
+  <code class="filename">boot.properties</code> file.</p><div class="example"><a id="d0e2465"/><p class="title"><strong>Example 5.1. </strong></p><div class="example-contents"><p>The following example defines two separate OpenIDM environments - 
+   a development environment and a production environment. You can specify the 
+   environment at startup time and, depending on the environment, the database 
+   URL is set accordingly.</p><p>The environments are defined by adding the following lines to the 
+   <code class="filename">conf/boot.properties</code> file:</p><pre class="programlisting">
+   PROD.location=production
+   DEV.location=development
+   </pre><p>The database URL is then specified as follows in the 
+   <code class="filename">repo.orientdb.json</code> file:</p><pre class="programlisting">
+    {
+    "dbUrl" : "local:./db/&amp;{&amp;{environment}.location}-openidm",
+    "user" : "admin",
+    "poolMinSize" : 5,
+    "poolMaxSize" : 20,
+    ...
+    }
+   </pre><p>The effective database URL is determined by setting the 
+   <code class="literal">OPENIDM_OPTS</code> environment variable when you start OpenIDM. 
+   To use the production environment, start OpenIDM as follows:</p><pre class="screen">
+   $ export OPENIDM_OPTS="-Xmx1024m -Denvironment=PROD"
+   $ ./startup.sh
+   </pre><p>To use the development environment, start OpenIDM as follows:</p><pre class="screen">
+   $ export OPENIDM_OPTS="-Xmx1024m -Denvironment=DEV"
+   $ ./startup.sh
+   </pre></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="property-substitution-system"/>5.5.1. Using Property Value Substitution With System Properties</h2></div></div></div><p>You can use property value substitution in conjunction with the system 
+  properties, to modify the configuration according to the system on which 
+  the OpenIDM instance runs.</p><div class="example"><a id="d0e2502"/><p class="title"><strong>Example 5.2. </strong></p><div class="example-contents"><p>The following example modifies the <code class="literal">audit.json</code> file so 
+   that the log file is written to the user's directory. The 
+   <code class="literal">user.home</code> property is a default Java System property.</p><pre class="programlisting">{
+    "logTo" : [
+        {
+            "logType" : "csv",
+            "location" : "&amp;{user.home}/audit",
+            "recordDelimiter" : ";"
+        }
+    ]
+}
+   </pre></div></div><p>You can define <span class="emphasis"><em>nested</em></span> properties (that is a property 
+ definition within another property definition) and you can combine system 
+ properties and boot properties.</p><div class="example"><a id="d0e2519"/><p class="title"><strong>Example 5.3. </strong></p><div class="example-contents"><p>The following example uses the <code class="literal">user.country</code> property, 
+   a default Java System property. The example defines specific LDAP ports, 
+   depending on the country (identified by the country code) in the 
+   <code class="literal">boot.properties</code> file. The value of the LDAP port (set in 
+   the <code class="literal">provisioner.openicf-ldap.json</code> file) depends on the 
+   value of the <code class="literal">user.country</code> System property.</p><p>The port numbers are defined in the <code class="literal">boot.properties</code> 
+   file as follows:</p><pre class="programlisting">
+   openidm.NO.ldap.port=2389
+   openidm.EN.ldap.port=3389
+   openidm.US.ldap.port=1389</pre><p>The following extract from the 
+   <code class="literal">provisioner.openicf-ldap.json</code> file shows how the value of 
+   the LDAP port is eventually determined, based on the System property:</p><pre class="programlisting">
+   "configurationProperties" :
+   {
+      "credentials" : "Passw0rd",
+      "port" : "&amp;{openidm.&amp;{user.country}.ldap.port}",
+      "principal" : "cn=Directory Manager",
+      "baseContexts" :
+         [
+            "dc=example,dc=com"
+         ],
+      "host" : "localhost"
+   }
+   </pre></div></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="property-substitution-limitations"/>5.5.2. Limitations of Property Value Substitution</h2></div></div></div><div class="itemizedlist"><p>Note the following limitations when you use property value 
+   substitution:</p><ul class="itemizedlist"><li class="listitem"><p>You cannot reference complex objects or properties with syntaxes 
+ other than String. Property values are resolved from the 
+ <code class="literal">boot.properties</code> file or from the System properties and the 
+ value of these properties is always in String format.</p><p>Property substitution of boolean values is currently only supported in 
+ stringified format, that is, resulting in <code class="literal">"true"</code> or 
+ <code class="literal">"false"</code>.
+ </p></li><li class="listitem"><p>Substitution of encrypted property values is currently not 
+ supported.</p></li></ul></div></div></div></body></html>

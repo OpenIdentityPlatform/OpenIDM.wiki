@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.13. Sample 9 - Asynchronous Reconciliation Using Workflows</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample9"/>3.13. Sample 9 - Asynchronous Reconciliation Using Workflows</h1></div></div></div><a id="d0e2134" class="indexterm"/><p>Sample 9 demonstrates asynchronous reconciliation using workflows. 
+  Reconciliation generates an approval request for each ABSENT user. The 
+  configuration for this action is defined in the <code class="filename">conf/sync.json</code> 
+  file, which specifies that an <code class="literal">ABSENT</code> condition should 
+  launch the <code class="literal">managedUserApproval</code> workflow:</p><pre class="programlisting">
+...
+                {
+                    "situation" : "ABSENT",
+                    "action" : {
+                        "workflowName" : "managedUserApproval",
+                        "type" : "text/javascript",
+                        "file" : "bin/defaults/script/workflow/workflow.js"
+                    }
+                },
+ ...
+  </pre><p>When the request is approved by an administrator, the absent users are 
+  created by an asynchronous reconciliation process.</p><p>Prepare a fresh installation of OpenIDM before trying this
+  sample.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample9"/>3.13.1. Install the Sample</h2></div></div></div><p>Prepare OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>, 
+     then start OpenIDM with the configuration for sample 9.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample9</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample9"/>3.13.2. Running the Sample</h2></div></div></div><div class="orderedlist"><ol class="orderedlist"><li class="listitem"><p>Run reconciliation over the REST interface.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemXmlfileAccounts_managedUser"
+         </pre><p>Successful reconciliation returns an "_id" object.</p><p>The reconciliation starts an approval workflow for each ABSENT 
+         user. These approval workflows (named <code class="literal">managedUserApproval</code>) 
+         wait for the request to be approved by an administrator.</p></li><li class="listitem"><p>Query the invoked workflow task instances over REST.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/workflow/taskinstance?_queryId=query-all-ids"
+         </pre><p>The request returns a workflow process ID.</p><pre class="screen">
+{
+  "result": [
+    {
+      "name": "Evaluate request",
+      "_id": "13"
+    }
+  ]
+}
+        </pre></li><li class="listitem"><p>Approve the requests over REST, by setting the 
+         <code class="literal">"requestApproved"</code> parameter for the specified task 
+         instance to <code class="literal">"true"</code>.</p><p>On UNIX:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ --data '{"requestApproved": "true"}'
+ "http://localhost:8080/openidm/workflow/taskinstance/13?_action=complete"        
+         </pre><p>On Windows:</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ --data "{\"requestApproved\": \"true\"}"  
+ "http://localhost:8080/openidm/workflow/taskinstance/13?_action=complete"        
+         </pre><p>A successful call returns the following:</p><pre class="screen">{"Task action performed":"complete"}</pre></li><li class="listitem"><p>Once the request has been approved, an asynchronous 
+         reconciliation operation runs, which creates the users whose accounts 
+         were approved in the previous step.</p><p>List the users that were created by the asynchronous 
+         reconciliation.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user?_queryId=query-all-ids"
+         </pre><p>One user is returned.</p><pre class="screen">
+ {
+  "conversion-time-ms": 0,
+  "result": [
+    {
+      "_rev": "0",
+      "_id": "1"
+    }
+  ],
+  "query-time-ms": 1
+}     
+         </pre></li></ol></div></div></div></body></html>

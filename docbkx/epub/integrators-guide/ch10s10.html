@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.10. Correlation Queries</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="correlation"/>10.10. Correlation Queries</h1></div></div></div><a id="d0e7705" class="indexterm"/><a id="d0e7710" class="indexterm"/><p>Every time OpenIDM creates an object through synchronization, it
+  creates a link between the source and target objects. OpenIDM then uses the
+  link to determine the object's situation during later synchronization
+  operations.</p><p>Initial, bulk synchronization operations can involve correlating
+  many objects that exist both on source and target systems. In this case,
+  OpenIDM uses correlation queries to find target objects that already exist,
+  and that correspond to source objects. For the target objects that match
+  a correlation query, OpenIDM needs only to create a link, rather than a
+  new target object.</p><p>Correlation queries run against target resources. The query syntax
+  therefore depends on the target system, and is either specific to the data
+  store underlying the OpenIDM repository, or to OpenICF query capabilities.
+  </p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="correlation-query-managed-object"/>10.10.1. Managed Object as Correlation Query Target</h2></div></div></div><p>Queries on managed objects in the repository must be defined in the
+   configuration file for the repository, which is either
+   <code class="filename">openidm/conf/repo.orientdb.json</code>, or
+   <code class="filename">openidm/conf/repo.jdbc.json</code>.</p><p>The following example shows a correlation query defined in
+   <code class="filename">openidm/conf/repo.orientdb.json</code>.</p><pre class="programlisting">
+"for-userName" : "SELECT * FROM ${unquoted:_resource} WHERE userName = ${uid}"
+</pre><p>By default, a <code class="literal">${value}</code> token replacement is
+   assumed to be a quoted string. If the value is not a quoted string, use the
+   <code class="literal">unquoted:</code> prefix, as shown above.</p><p>The following correlation query example shows the JavaScript to call
+   the query defined for OrientDB. The <code class="literal">_queryId</code> property
+   value matches the name of the query specified in
+   <code class="filename">openidm/conf/repo.orientdb.json</code>,
+   <code class="literal">for-userName</code>. The <code class="literal">source.name</code> value
+   replaces <code class="literal">${uid}</code> in the query. OpenIDM replaces
+   <code class="literal">${unquoted:_resource}</code> in the query with the name of the
+   table that holds managed objects.</p><pre class="programlisting">
+{
+  "correlationQuery": {
+    "type": "text/javascript",
+    "source":
+      "var query = {'_queryId' : 'for-userName', 'uid' : source.name}; query;"
+  }
+}</pre><p>The query can return zero or more objects, so the situation OpenIDM
+   assigns to the source object depends on the number of target objects
+   returned.</p><p>With a JDBC-based repository, the query defined in
+   <code class="filename">openidm/conf/repo.jdbc.json</code> is more complex due
+   to how the tables are indexed. The correlation query you define in
+   <code class="filename">openidm/conf/sync.json</code> is the same, however.</p></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="correlation-query-system-object"/>10.10.2. System Object as Correlation Query Target</h2></div></div></div><p>Correlation queries on system objects access the connector. The
+   connector then executes the query on the external resource.</p><p>Your correlation query JavaScript must return a map holding a generic
+   query with the following elements.</p><div class="itemizedlist"><ul class="itemizedlist"><li class="listitem"><p>A condition such as "Equals"</p></li><li class="listitem"><p>The naming attribute to compare on the system object. In the example
+     that follows, the naming attribute is <code class="literal">uid</code>.</p></li><li class="listitem"><p>The value from the source object to use in the search filter. You
+     set this as the value of the <code class="literal">value</code> property, which
+     takes an array. In the example that follows, the value to use in the
+     search filter is <code class="literal">source.userName</code>.</p></li></ul></div><pre class="programlisting">
+varmap={"query": {"Equals": {"field": "uid", "values": [ source.userName ]}}};
+map;</pre></div></div></body></html>

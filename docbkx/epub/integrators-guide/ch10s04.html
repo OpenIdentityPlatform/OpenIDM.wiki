@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>10.4. Flexible Data Model</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sync-flexible-data"/>10.4. Flexible Data Model</h1></div></div></div><a id="d0e6263" class="indexterm"/><p>Identity management software tends to favor either a meta-directory
+  data model, where all data are mirrored in a central repository, or a
+  virtual data model, where only a minimum set of attributes are stored
+  centrally, and most are loaded on demand from the external resources
+  in which they are stored. The meta-directory model offers fast access at
+  the risk of getting out-of-date data. The virtual model guarantees fresh
+  data, but pays for that guarantee in terms of performance.</p><p>OpenIDM leaves the data model choice up to you. You determine the right
+  trade offs for a particular deployment. OpenIDM does not hard code any
+  particular schema or set of attributes stored in the repository. Instead,
+  you define how external system objects map onto managed objects, and OpenIDM
+  dynamically updates the repository to store the managed object attributes
+  that you configure.</p><p>You can, for example, choose to follow the data model defined in the
+  Simple Cloud Identity Management (<a class="link" href="http://www.simplecloud.info/specs/draft-scim-core-schema-00.html" target="_blank">SCIM</a>) specification. The following object represents a SCIM
+  user.</p><pre class="programlisting">
+{
+    "userName": "james1",
+    "familyName": "Berg",
+    "givenName": "James",
+    "email": [
+        "james1@example.com"
+    ],
+    "description": "Created by OpenIDM REST.",
+    "password": "asdfkj23",
+    "displayName": "James Berg",
+    "phoneNumber": "12345",
+    "employeeNumber": "12345",
+    "userType": "Contractor",
+    "title": "Vice President",
+    "active": true
+}</pre><div class="note" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Note</h3><p>Avoid using the dash character ( <code class="literal">-</code> ) in property
+   names, like <code class="literal">last-name</code>, as dashes in names make
+   JavaScript syntax more complex. If you cannot avoid the dash, then write
+   <code class="literal">source['last-name']</code> instead of
+   <code class="literal">source.last-name</code> in java script.</p></div></div></body></html>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.4. Viewing Users and Logs</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sample-viewing-users-logs"/>2.4. Viewing Users and Logs</h1></div></div></div><p>After reconciliation runs, you can use the REST interface to display
+  all users in the local repository. Use a REST client to perform an HTTP 
+  GET on the following URL:
+  <code class="literal">http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids</code> 
+  with the headers <code class="literal">"X-OpenIDM-Username: openidm-admin"</code> and 
+  <code class="literal">"X-OpenIDM-Password: openidm-admin"</code>.
+  </p><p>OpenIDM returns a JSON file. Depending on your browser, it can display
+  the JSON or download it as a file. Alternatively, you can use the following
+  <a class="link" href="http://curl.haxx.se/"><span class="command"><strong>curl</strong></span></a>
+  command to get the JSON file.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"
+
+{
+ "query-time-ms":1,
+ "result":[
+  {
+   "_id":"joe",
+   "_rev":"0"
+  },{
+   "_id":"bjensen",
+   "_rev":"0"
+  },{
+   "_id":"scarter",
+   "_rev":"0"
+  }
+  ],
+ "conversion-time-ms":0
+ }
+</pre><p>If you created user <code class="literal">joe</code> as described previously in
+  this guide, you see IDs for three users. The second and third users,
+  <code class="literal">bjensen</code> and <code class="literal">scarter</code>, were created 
+  during the reconcililation. Now try a RESTful GET of user 
+  <code class="literal">bjensen</code> by appending the user ID to the managed user URL 
+  (<code class="literal">http://localhost:8080/openidm/managed/user/</code>).</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/bjensen"
+
+{
+  "stateProvince": "",
+  "userName": "bjensen@example.com",
+  "roles": "openidm-authorized",
+  "description": "Created By XML1",
+  "givenName": "Barbara",
+  "address2": "",
+  "lastPasswordAttempt": "Mon Dec 17 2012 11:56:56 GMT+0200 (SAST)",
+  "address1": "",
+  "familyName": "Jensen",
+  "passwordAttempts": "0",
+  "_rev": "0",
+  "_id": "bjensen",
+  "securityQuestion": "1",
+  "country": "",
+  "city": "",
+  "lastPasswordSet": "",
+  "postalCode": "",
+  "phoneNumber": "1234567",
+  "email": "bjensen@example.com",
+  "accountStatus": "active"
+}</pre><p>In the OrientDB console, connect to the database, and then query the
+  users and audit logs. The following shows edited excerpts from a console
+  session querying OrientDB. To make it easier to view the records, the first 
+  query only requests three specific fields.</p><pre class="screen" width="90">&gt; connect remote:localhost/openidm admin admin
+Connecting to database [remote:localhost/openidm] with user 'admin'...OK
+
+&gt; select familyName,email,description from managed_user
+
+---+---------+--------------------+--------------------+--------------------
+  #| RID     |familyName          |email               |description         
+---+---------+--------------------+--------------------+--------------------
+  0|    #-2:0|smith               |[1]                 |My first user       
+  1|    #-2:1|Jensen              |bjensen@example.com |Created By XML1     
+  2|    #-2:2|Carter              |scarter@example.com |Created By XML1     
+---+---------+--------------------+--------------------+--------------------
+
+3 item(s) found. Query executed in 0.0040 sec(s).
+
+&gt; select * from audit_activity
+
+---+---------+---------------+-------------------+-------------------------+...
+  #| RID     |rev            |status             |timestamp                |...
+---+---------+---------------+-------------------+-------------------------+...
+  0|    #-2:0|0              |SUCCESS            |2012-10-26T12:05:50.923Z |...
+  1|    #-2:1|0              |SUCCESS            |2012-10-26T12:05:50.966Z |...
+  2|    #-2:2|0              |SUCCESS            |2012-10-26T12:05:51.530Z |...
+  3|    #-2:3|0              |SUCCESS            |2012-10-26T12:05:51.605Z |...
+  ...
+ 18 item(s) found. Query executed in 0.0090 sec(s). 
+
+&gt; select * from audit_recon
+
+---+---------+--------------------+-----------+------------------------+---------...
+  #| RID     |reconId             |status     |timestamp               |message  ...      
+---+---------+--------------------+-----------+------------------------+---------...
+  0|    #22:0|48650107-66ef-48f...|SUCCESS    |2012-10-26T12:05:50.701Z|Reconcili...
+  1|    #22:1|48650107-66ef-48f...|SUCCESS    |2012-10-26T12:05:52.160Z|null     ...
+  2|    #22:2|48650107-66ef-48f...|SUCCESS    |2012-10-26T12:05:52.856Z|null     ...
+  3|    #22:3|48650107-66ef-48f...|SUCCESS    |2012-10-26T12:05:52.861Z|SOURCE_IG...
+---+---------+--------------------+-----------+------------------------+---------...
+
+4 item(s) found. Query executed in 0.0070 sec(s).
+</pre><p>This information is also available in the CSV format audit logs located 
+  in the <code class="filename">openidm/audit</code> directory.</p><pre class="screen">$ ls /path/to/openidm/audit/
+access.csv activity.csv recon.csv</pre></div></body></html>

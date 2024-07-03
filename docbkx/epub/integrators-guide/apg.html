@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Appendix G. Router Service Reference</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="appendix"><div class="titlepage"><div><div><h1 class="title"><a id="appendix-router"/>Appendix G. Router Service Reference</h1></div></div></div><a id="d0e16263" class="indexterm"/><p>The OpenIDM router service provides the uniform interface to all
+  objects in OpenIDM: managed objects, system objects, configuration
+  objects, and so on.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="router-configuration"/>G.1. Configuration</h1></div></div></div><p>The router object as shown in <code class="filename">conf/router.json</code>
+  defines an array of filter objects.</p><pre class="programlisting">
+{
+  "filters": [ <em class="replaceable"><code>filter object</code></em>, ... ]
+}</pre><p>The required filters array defines a list of filters to be processed
+  on each router request. Filters are processed in the order in which they are
+  specified in this array.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="filter-object"/>G.1.1. Filter Objects</h2></div></div></div><p>Filter objects are defined as follows.</p><pre class="programlisting">
+{
+  "pattern": <em class="replaceable"><code>string</code></em>,
+  "methods": [ <em class="replaceable"><code>string</code></em>, ... ],
+  "condition": <em class="replaceable"><code>script object</code></em>,
+  "onRequest": <em class="replaceable"><code>script object</code></em>,
+  "onResponse": <em class="replaceable"><code>script object</code></em>,
+  "onFailure": <em class="replaceable"><code>script object</code></em>
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">"pattern"</span></dt><dd><p>string, optional</p><p>Specifies a regular expression pattern matching the JSON pointer of
+      the object to trigger scripts. If not specified, all identifiers
+      (including <code class="literal">null</code>) match.</p></dd><dt><span class="term">"methods"</span></dt><dd><p>array of strings, optional</p><p>One or more methods for which the script(s) should be triggered.
+      Supported methods are: <code class="literal">"create"</code>,
+      <code class="literal">"read"</code>, <code class="literal">"update"</code>,
+      <code class="literal">"delete"</code>, <code class="literal">"patch"</code>,
+      <code class="literal">"query"</code>, <code class="literal">"action"</code>. If not specified,
+      all methods are matched.</p></dd><dt><span class="term">"condition"</span></dt><dd><p>script object, optional</p><p>Specifies a script that is called first to determine if the script
+      should be triggered. If the condition yields <code class="literal">"true"</code>,
+      the other script(s) are executed. If no condition is specified, the 
+      script(s) are called unconditionally.</p></dd><dt><span class="term">"onRequest"</span></dt><dd><p>script object, optional</p><p>Specifies a script to execute before the request is dispatched to
+      the resource. If the script throws an exception, the method is not
+      performed, and a client error response is provided.</p></dd><dt><span class="term">"onResponse"</span></dt><dd><p>script object, optional</p><p>Specifies a script to execute after the request is successfully
+      dispatched to the resource and a response is returned. Throwing an
+      exception from this script does not undo the method already
+      performed.</p></dd><dt><span class="term">"onFailure"</span></dt><dd><p>script object, optional</p><p>Specifies a script to execute if the request resulted in an
+      exception being thrown. Throwing an exception from this script does not
+      undo the method already performed.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="script-sequenze"/>G.1.2. Script Execution Sequence</h2></div></div></div><p>All "onRequest" and "onResponse" scripts are executed in sequence. 
+    First, the "onRequest" scripts are executed from the top down, then the 
+    "onResponse" scripts are executed from the bottom up.</p><pre class="screen">
+client -&gt; filter 1 onRequest -&gt; filter 2 onRequest -&gt; resource
+client &lt;- filter 1 onResponse &lt;- filter 2 onResponse &lt;- resource
+    </pre><p>The following sample <code class="filename">router.json</code> file shows the 
+    order in which the scripts would be executed:</p><pre class="programlisting">
+{
+    "filters" : [
+        {
+            "onRequest" : {
+                "type" : "text/javascript",
+                "file" : "script/router-authz.js"
+            }
+        },
+        {
+            "pattern" : "^managed/user/.*",
+            "methods" : [
+                "read"
+            ],
+            "onRequest" : {
+                "type" : "text/javascript",
+                "source" : "java.lang.System.out.println('requestFilter 1');"
+            }
+        },
+        {
+            "pattern" : "^managed/user/.*",
+            "methods" : [
+                "read"
+            ],
+            "onResponse" : {
+                "type" : "text/javascript",
+                "source" : "java.lang.System.out.println('responseFilter 1');"
+            }
+        },
+        {
+            "pattern" : "^managed/user/.*",
+            "methods" : [
+                "read"
+            ],
+            "onRequest" : {
+                "type" : "text/javascript",
+                "source" : "java.lang.System.out.println('requestFilter 2');"
+            }
+        },
+        {
+            "pattern" : "^managed/user/.*",
+            "methods" : [
+                "read"
+            ],
+            "onResponse" : {
+                "type" : "text/javascript",
+                "source" : "java.lang.System.out.println('responseFilter 2');"
+            }
+        }
+    ]
+}    
+    </pre><p>Will produce a log like:</p><pre class="screen">
+requestFilter 1
+requestFilter 2
+responseFilter 2
+responseFilter 1    
+    </pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="filter-script-scope"/>G.1.3. Script Scope</h2></div></div></div><p>Scripts are provided with the following scope.</p><pre class="programlisting">
+{
+  "openidm": openidm-functions object,
+  "request": resource-request object,
+  "response": resource-response object,
+  "exception": exception object
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">"openidm"</span></dt><dd><p><span class="olink">openidm-functions</span>
+      object</p><p>Provides access to OpenIDM resources.</p></dd><dt><span class="term">"request"</span></dt><dd><p><a class="link" href="https://wikis.forgerock.org/confluence/display/json/resource-request" target="_blank">resource-request</a> object</p><p>The resource-request context, which has one or more parent contexts.
+      Provided in the scope of <code class="literal">"condition"</code>,
+      <code class="literal">"onRequest"</code>, <code class="literal">"onResponse"</code> and
+      <code class="literal">"onFailure"</code> scripts.</p></dd><dt><span class="term">"response"</span></dt><dd><p><span class="olink">openidm-functions</span>
+      object</p><p>The response to the resource-request. Only provided in the scope of
+      the <code class="literal">"onResponse"</code> script.</p></dd><dt><span class="term">"exception"</span></dt><dd><p>exception object</p><p>The exception value that was thrown as a result of processing the
+      request. Only provided in the scope of the
+      <code class="literal">"onFailure"</code> script.</p></dd></dl></div><p>An exception object is defined as follows.</p><pre class="programlisting">
+{
+  "error": integer,
+  "reason": string,
+  "message": string,
+  "detail": string
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">"error"</span></dt><dd><p>integer</p><p>The numeric code of the exception.</p></dd><dt><span class="term">"reason"</span></dt><dd><p>string</p><p>The short reason phrase of the exception.</p></dd><dt><span class="term">"message"</span></dt><dd><p>string</p><p>A brief message describing the exception.</p></dd><dt><span class="term">"detail"</span></dt><dd><p>(optional), string</p><p>A detailed description of the exception, in structured JSON format, 
+      suitable for programmatic evaluation.</p></dd></dl></div></div></div></div></body></html>

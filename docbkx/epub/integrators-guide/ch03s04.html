@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.4. encrypt</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="cli-encrypt"/>3.4. encrypt</h1></div></div></div><p>The <span class="command"><strong>encrypt</strong></span> subcommand encrypts an input string, or 
+  JSON object, provided at the command line. This subcommand can be used to 
+  encrypt passwords, or other sensitive data, to be stored in the OpenIDM 
+  repository. The encrypted value is output to standard output and provides 
+  details of the cryptography key that is used to encrypt the data.</p><p>Usage is as follows:</p><pre class="screen">
+$ ./cli.sh encrypt [-j] <em class="replaceable"><code>string</code></em>
+  </pre><p>The <code class="literal">-j</code> option specifies that the string to be 
+  encrypted is a JSON object. If you do not enter the string as part of the 
+  command, the command prompts for the string to be encrypted. If you enter 
+  the string as part of the command, any special characters, for example 
+  quotation marks, must be escaped.</p><p>The following example encrypts a normal string value:</p><pre class="screen">
+$ ./cli.sh encrypt mypassword
+Using boot properties at /openidm/conf/boot/boot.properties
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Activating cryptography service of type: JCEKS provider:
+      location: security/keystore.jceks
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-sym-default
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-localhost
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-local-openidm-forgerock-org
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: CryptoService is initialized with 3 keys.
+-----BEGIN ENCRYPTED VALUE-----
+{
+  "$crypto" : {
+    "value" : {
+      "iv" : "M2913T5ZADlC2ip2imeOyg==",
+      "data" : "DZAAAM1nKjQM1qpLwh3BgA==",
+      "cipher" : "AES/CBC/PKCS5Padding",
+      "key" : "openidm-sym-default"
+    },
+    "type" : "x-simple-encryption"
+  }
+}
+------END ENCRYPTED VALUE------
+  </pre><p>The following example encrypts a JSON object. The input string must be 
+  a valid JSON object.</p><pre class="screen">
+$ ./cli.sh encrypt -j {\"password\":\"myPassw0rd\"}
+Using boot properties at /openidm/conf/boot/boot.properties
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Activating cryptography service of type: JCEKS provider:
+      location: security/keystore.jceks
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-sym-default
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-localhost
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-local-openidm-forgerock-org
+Oct 23, 2012 2:00:03 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: CryptoService is initialized with 3 keys.
+-----BEGIN ENCRYPTED VALUE-----
+{
+  "$crypto" : {
+    "value" : {
+      "iv" : "M2913T5ZADlC2ip2imeOyg==",
+      "data" : "DZAAAM1nKjQM1qpLwh3BgA==",
+      "cipher" : "AES/CBC/PKCS5Padding",
+      "key" : "openidm-sym-default"
+    },
+    "type" : "x-simple-encryption"
+  }
+}
+------END ENCRYPTED VALUE------
+  </pre><p>The following example prompts for a JSON object to be encrypted. In 
+  this case, you need not escape the special characters.</p><pre class="screen" width="85">
+$ ./cli.sh encrypt -j 
+Using boot properties at /openidm/conf/boot/boot.properties
+Enter the Json value
+
+&gt; Press ctrl-D to finish input
+Start data input:
+{"password":"myPassw0rd"}
+^D
+Oct 23, 2012 2:37:56 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Activating cryptography service of type: JCEKS provider:
+      location: security/keystore.jceks
+Oct 23, 2012 2:37:56 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-sym-default
+Oct 23, 2012 2:37:56 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-localhost
+Oct 23, 2012 2:37:56 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: Available cryptography key: openidm-local-openidm-forgerock-org
+Oct 23, 2012 2:37:56 PM org.forgerock.openidm.crypto.impl.CryptoServiceImpl activate
+INFO: CryptoService is initialized with 3 keys.
+-----BEGIN ENCRYPTED VALUE-----
+{
+  "$crypto" : {
+    "value" : {
+      "iv" : "6e0RK8/4F1EK5FzSZHwNYQ==",
+      "data" : "gwHSdDTmzmUXeD6Gtfn6JFC8cAUiksiAGfvzTsdnAqQ=",
+      "cipher" : "AES/CBC/PKCS5Padding",
+      "key" : "openidm-sym-default"
+    },
+    "type" : "x-simple-encryption"
+  }
+}
+------END ENCRYPTED VALUE------
+  </pre></div></body></html>

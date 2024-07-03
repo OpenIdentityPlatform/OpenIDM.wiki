@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>3.8. Sample 4 - CSV File</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="more-sample4"/>3.8. Sample 4 - CSV File</h1></div></div></div><a id="d0e1689" class="indexterm"/><p>Sample 4 deals with a comma-separated value file as the external
+  resource. The file name is part of the sample configuration. Therefore you
+  do not need to manage any other external resources.</p><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="install-sample4"/>3.8.1. Install the Sample</h2></div></div></div><p>No external configuration is required for this sample. Prepare 
+   OpenIDM as described in <a class="xref" href="ch03.html#preparing-openidm" title="3.1.2. Preparing OpenIDM">Section 3.1.2, “Preparing OpenIDM”</a>, then start up 
+   OpenIDM with the configuration of sample 4.</p><pre class="screen">$ cd /path/to/openidm
+$ ./startup.sh -p samples/sample4</pre></div><div class="section"><div class="titlepage"><div><div><h2 class="title"><a id="run-sample4"/>3.8.2. Run the Sample</h2></div></div></div><p>The <code class="filename">sample4/data/hr.csv</code> file contains two example
+   users. The first line of the file sets the attribute names. Running
+   reconciliation creates two users in the OpenIDM repository</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemHrAccounts_managedUser"</pre><p>Check the results of reconciliation with the following command.</p><pre class="screen">
+$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids"</pre><p>The result should resemble the following JSON object, but all on one
+   line.</p><pre class="programlisting">
+{
+    "query-time-ms": 1,
+    "result": [
+        {
+            "_id": "VDART",
+            "_rev": "0"
+        },
+        {
+            "_id": "DDOE",
+            "_rev": "0"
+        }
+    ],
+    "conversion-time-ms": 0
+ }</pre><p>To view the JSON for one of the users, get the user by
+   the value of the <code class="literal">_id</code>.</p><pre class="screen">
+$ curl
+ --header "X-OpenIDM-Username-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/managed/user/DDOE"
+
+{
+  "password": "Z29vZA==",
+  "employeeNumber": "123456",
+  "givenName": "Darth",
+  "userName": "DDOE",
+  "familyName": "Doe",
+  "email": "doe@forgerock.org",
+  "_rev": "0",
+  "_id": "DDOE"
+}</pre></div></div></body></html>

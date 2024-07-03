@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>4.2. Minor Changes to Existing Functionality</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="minor-changes"/>4.2. Minor Changes to Existing Functionality</h1></div></div></div><p>
+    The following change will have a minor impact on existing deployments.
+   </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Change to additional policy specification</span></dt><dd><p>
+         With the resolution of <a class="link" href="https://bugster.forgerock.org/jira/browse/OPENIDM-1256" target="_blank">OPENIDM-1256</a>, the way in which additional
+         policy files are referenced in the <code class="filename">policy.json</code>
+         configuration file has changed.
+        </p><p>
+         In previous OpenIDM versions, the path to additional policy files was
+         relative to the root of the OpenIDM installation directory. In OpenIDM
+         ${docTargetVersion}, the path to additional files is relative to the
+         <span class="emphasis"><em>project</em></span> directory (if you start the server using
+         the <code class="literal">-p</code> option).
+        </p><p>
+         For example, if you had started OpenIDM with the configuration for
+         Sample 1 in a previous version, you would have specified an additional
+         policy file as follows:
+        </p><pre class="programlisting">{
+    "type" : "text/javascript",
+    "file" : "bin/defaults/script/policy.js",
+    "additionalFiles" : [
+        "samples/sample1/script/password-policy.js"
+    ],
+    "resources" : [
+...
+}
+        </pre><p>
+         In OpenIDM ${docTargetVersion}, you would specify the additional file
+         as follows:
+        </p><pre class="programlisting">{
+    "type" : "text/javascript",
+    "file" : "bin/defaults/script/policy.js",
+    "additionalFiles" : [
+        "script/password-policy.js"
+    ],
+    "resources" : [
+...
+}
+        </pre></dd></dl></div></div></body></html>

@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html><head>
+
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+   <title>Chapter&nbsp;9.&nbsp;Connecting to External Resources</title><link rel="stylesheet" type="text/css" href="coredoc.css"><link rel="stylesheet" type="text/css" href="css/coredoc.css"><link rel="stylesheet" type="text/css" href="sh/css/shCore.css"><link rel="stylesheet" type="text/css" href="sh/css/shCoreEclipse.css"><link rel="stylesheet" type="text/css" href="sh/css/shThemeEclipse.css"><script src="http://code.jquery.com/jquery-1.11.0.min.js" type="text/javascript"></script><script src="uses-jquery.js" type="text/javascript"></script><script src="sh/js/shCore.js" type="text/javascript"></script><script src="sh/js/shBrushAci.js" type="text/javascript"></script><script src="sh/js/shBrushBash.js" type="text/javascript"></script><script src="sh/js/shBrushCsv.js" type="text/javascript"></script><script src="sh/js/shBrushHttp.js" type="text/javascript"></script><script src="sh/js/shBrushJava.js" type="text/javascript"></script><script src="sh/js/shBrushJScript.js" type="text/javascript"></script><script src="sh/js/shBrushLDIF.js" type="text/javascript"></script><script src="sh/js/shBrushPlain.js" type="text/javascript"></script><script src="sh/js/shBrushProperties.js" type="text/javascript"></script><script src="sh/js/shBrushXml.js" type="text/javascript"></script><script src="sh/js/shAll.js" type="text/javascript"></script><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"><link rel="home" href="index.html" title="OpenIDM Integrator's Guide"><link rel="up" href="index.html" title="OpenIDM Integrator's Guide"><link rel="prev" href="chap-logs.html" title="Chapter&nbsp;8.&nbsp;Configuring Server Logs"><link rel="next" href="chap-synchronization.html" title="Chapter&nbsp;10.&nbsp;Configuring Synchronization"><link rel="copyright" href="legalnotice.html" title="Legal Notice"><link rel="shortcut icon" href="https://assets-cdn.github.com/favicon.ico">
+</head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Chapter&nbsp;9.&nbsp;Connecting to External Resources</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="chap-logs.html">Prev</a>&nbsp;</td><th width="60%" align="center">&nbsp;</th><td width="20%" align="right">&nbsp;<a accesskey="n" href="chap-synchronization.html">Next</a></td></tr></table><hr></div><div lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a name="chap-resource-conf"></a>Chapter&nbsp;9.&nbsp;Connecting to External Resources</h1></div></div></div><div class="toc"><div class="toc-title">Table of Contents</div><dl class="toc"><dt><span class="section"><a href="chap-resource-conf.html#openidm-openicf">9.1. About OpenIDM &amp; OpenICF</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#connector-info-provider-conf">9.2. Accessing Remote Connectors</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#openicf-provisioner-conf">9.3. Configuring Connectors</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#connector-examples">9.4. Connector Configuration Examples</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#connector-wiz">9.5. Creating Default Connector Configurations</a></span></dt></dl></div><a class="indexterm" name="d0e3525"></a><a class="indexterm" name="d0e3528"></a><a class="indexterm" name="d0e3531"></a><p>This chapter describes how to connect to external resources such
+ as LDAP, Active Directory, flat files, and others. Configurations shown
+ here are simplified to show essential aspects. Not all resources support
+ all OpenIDM operations, however the resources shown here support
+ most of the CRUD operations, and also reconciliation and LiveSync.</p><p>In OpenIDM, <em class="firstterm">resources</em> are external systems,
+ databases, directory servers, and other sources of identity data to be managed
+ and audited by the identity management system. OpenIDM connects to resources
+ through the identity connector framework, <a class="link" href="http://openicf.forgerock.org/" target="_blank">OpenICF</a>. OpenICF aims to
+ avoid the need to install agents to access resources, instead using the
+ resources' native protocols. For example, OpenICF connects to database
+ resources using the database's Java connection libraries or JDBC driver.
+ It connects to directory servers over JNDI. It connects to UNIX systems
+ by using <span class="command"><strong>ssh</strong></span>.</p><p>Connectors are configured through files named
+ <code class="filename">openidm/conf/provisioner.openicf-<em class="replaceable"><code>name</code></em></code>
+ where <em class="replaceable"><code>name</code></em> corresponds to the name of the
+ connector. <span class="emphasis"><em>Do not include dash characters ( <code class="literal">-</code> )
+ in the connector <em class="replaceable"><code>name</code></em>.</em></span> A number of 
+ sample connectors are available in the <code class="filename">openidm/samples/provisioners
+ </code> directory. To use these connectors, edit the configuration files 
+ as required, and copy them to the <code class="filename">openidm/conf</code> directory.
+ </p><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="openidm-openicf"></a>9.1.&nbsp;About OpenIDM &amp; OpenICF</h2></div></div></div><p>The following figure shows how OpenIDM can connect to resources
+  through an OpenICF server. In most cases, the OpenICF server runs as part
+  of OpenIDM.</p><div class="mediaobject" align="center"><a name="figure-openicfarch"></a><table border="0" summary="manufactured viewport for HTML img" style="cellpadding: 0; cellspacing: 0;" width="100%"><tr><td align="center"><img src="images/OpenICFArch.png" align="middle" height="360" alt="OpenICF architecture"></td></tr></table><div class="longdesc-link" align="right"><br clear="all"><span class="longdesc-link">[<a href="figure-openicfarch.html" target="longdesc">D</a>]</span></div></div><p>OpenICF provides a common service provider interface to allow identity
+  services access to the resources that contain user information. OpenICF uses
+  a connection server that can run as a local connector server inside OpenIDM,
+  or as a remote connector server that is a standalone process.</p><p>A remote connector server is required when access libraries that cannot 
+  be included as part of the OpenIDM process are needed. If a resource, such as 
+  Microsoft ADSI, does not provide a connection library that can be included 
+  inside the Java Virtual Machine, then OpenICF can use the native .dll with a 
+  remote .NET connector server. (OpenICF connects to ADSI through a remote 
+  connector server implemented as a .NET service.)</p><div class="tip"><h3 class="title">Tip</h3><p>Not only .NET connector servers but also Java connector servers can be 
+   run as standalone, remote services. Run them as remote services for 
+   scalability, or to have the service run in the cloud.</p><p>By default, and for convenience, OpenIDM includes a Java connector
+   server that runs as a <code class="literal">"#LOCAL"</code> service.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="connector-info-provider-conf"></a>9.2.&nbsp;Accessing Remote Connectors</h2></div></div></div><a class="indexterm" name="d0e3600"></a><p>When you configure remote connectors, you must use the connector info 
+  provider service to connect through remote connector servers. The configuration is
+  stored in the configuration file,
+  <code class="filename">openidm/conf/provisioner.openicf.connectorinfoprovider.json</code>.
+  A sample can be found under <code class="filename">openidm/samples/provisioners/</code>. 
+  To use the file, edit it as required, and then copy it to the 
+  <code class="filename">openidm/conf</code> directory.</p><p>The connector info provider service takes the following configuration:</p><pre class="brush: plain;">
+{
+  "connectorsLocation"     : string,
+  "remoteConnectorServers" : [remoteConnectorServer objects]
+}</pre><div class="variablelist"><div class="variablelist-title">Connector Info Provider Properties</div><dl class="variablelist"><dt><span class="term">connectorsLocation</span></dt><dd><p>string, optional</p><p>Specifies the directory where the OpenICF connectors are located. The
+     default location is <code class="filename">openidm/connectors</code>.
+     </p></dd><dt><span class="term"><a class="link" href="chap-resource-conf.html#remote-connector-server-object-properties" title="Remote Connector Server Properties">remoteConnectorServers</a></span></dt><dd><p>array of RemoteConnectorServer objects, optional</p><p>A list of remote connector servers managed by this service.</p></dd></dl></div><div class="variablelist"><a name="remote-connector-server-object-properties"></a><div class="variablelist-title">Remote Connector Server Properties</div><p>The following example shows a <code class="literal">remoteConnectorServer</code>
+  object configuration.</p><pre class="brush: plain;">
+{
+  "name"               : "testServer",
+  "host"               : "127.0.0.1",
+  "port"               : 8759,
+  "heartbeatInterval"  : 60,
+  "useSSL"             : false,
+  "timeout"            : 0,
+  "key"                : "changeit",
+  "trustManagers"      :
+    [
+       "X509TrustManager",
+       "BlindTrustManager"
+    ]
+}</pre><p>OpenIDM supports the following remote connector server object
+  properties.</p><dl class="variablelist"><dt><span class="term">name</span></dt><dd><p>string, required</p><p>The name of the remote connector server object. Used to identify the
+    remote connector server in connector reference objects.</p></dd><dt><span class="term">host</span></dt><dd><p>string, required</p><p>Remote host to connect to.</p></dd><dt><span class="term">port</span></dt><dd><p>string, optional</p><p>
+     Remote port to connect to. Default value: 8759</p></dd><dt><span class="term">heartbeatInterval</span></dt><dd><p>integer, optional</p><p>Specifies the interval, in seconds, at which heartbeat packets are 
+    transmitted. If the connector server is unreachable, based on this heartbeat 
+    interval, all services that use the connector server are made unavailable 
+    until the connector server can be reached again. Default value: 60</p></dd><dt><span class="term">useSSL</span></dt><dd><p>boolean, optional</p><p>Specifies whether or not to use SSL to connect. Default value:
+    <code class="literal">false</code></p></dd><dt><span class="term">timeout</span></dt><dd><p>integer, optional</p><p>Specifies the timeout (in milliseconds) to use for the connection.
+    Default value: 0</p></dd><dt><span class="term">key</span></dt><dd><p>string, required</p><p>The secret key to use to authenticate to the remote connector
+    server.</p></dd><dt><span class="term">trustManagers</span></dt><dd><p>not specified</p><p>Not implemented yet. The service uses the default JVM
+    <code class="literal">TrustManager</code>.</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="openicf-provisioner-conf"></a>9.3.&nbsp;Configuring Connectors</h2></div></div></div><p>Connectors are configured through the OpenICF provisioner service. 
+  Each connector configuration is stored in a file in the 
+  <code class="filename">openidm/conf/</code> folder or under the same URL respectively. 
+  Configuration files are named
+  <code class="filename">openidm/conf/provisioner.openicf-<em class="replaceable"><code>name</code></em></code>
+  where <em class="replaceable"><code>name</code></em> corresponds to the name of the
+  connector. <span class="emphasis"><em>Do not include dash characters ( <code class="literal">-</code> )
+  in the connector <em class="replaceable"><code>name</code></em>.</em></span> A number of 
+  sample connectors are available in the <code class="filename">openidm/samples/provisioners
+  </code> directory. To use these connectors, edit the configuration files 
+  as required, and copy them to the <code class="filename">openidm/conf</code> directory.
+  </p><p>The following example shows an OpenICF provisioner service
+  configuration for an XML file resource.</p><pre class="brush: plain;">{
+ "name"                    : "xml",
+ "connectorRef"            : connector-ref-object,
+ "poolConfigOption"        : pool-config-option-object,
+ "operationTimeout"        : operation-timeout-object,
+ "configurationProperties" : configuration-properties-object,
+ "objectTypes"             : object-types-object,
+ "operationOptions"        : operation-options-object
+}</pre><div class="variablelist"><a name="connector-reference"></a><div class="variablelist-title">Connector Reference</div><p>The following example shows a connector reference object.</p><pre class="brush: plain;">
+{
+  "bundleName"       : "org.forgerock.openicf.connectors.file.xml",
+  "bundleVersion"    : "",
+  "connectorName"    : "com.forgerock.openicf.xml.XMLConnector",
+  "connectorHostRef" : "host"
+}</pre><dl class="variablelist"><dt><span class="term">bundleName</span></dt><dd><p>string, required</p><p>The <em class="replaceable"><code>ConnectorBundle-Name</code></em> of the OpenICF
+     connector.</p></dd><dt><span class="term">bundleVersion</span></dt><dd><p>string, required</p><p>The <em class="replaceable"><code>ConnectorBundle-Version</code></em> of the
+     OpenICF connector.</p></dd><dt><span class="term">connectorName</span></dt><dd><p>string, required</p><p>The Connector implementation class name.</p></dd><dt><span class="term">connectorHostRef</span></dt><dd><p>string, optional</p><p>The name of the RemoteConnectorServer object.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>If the connector server is local and the connector .jar is
+       installed in <code class="filename">openidm/bundle/</code> (currently not recommended), then the value
+       must be
+       <code class="literal">"osgi:service/org.forgerock.openicf.framework.api.osgi.ConnectorManager"</code>.</p></li><li class="listitem"><p>If the connector server is local and the connector .jar is
+       installed in <code class="filename">openidm/connectors/</code>, then the value
+       must be <code class="literal">"#LOCAL"</code>. This is currently the default location.</p></li></ul></div></dd></dl></div><div class="variablelist"><a name="pool-configuration-option"></a><div class="variablelist-title">Pool Configuration Option</div><p>The following example shows a pool configuration option object
+   for the connection pool between OpenIDM and the OpenICF connector
+   server.</p><pre class="brush: plain;">
+{
+  "maxObjects"                 : 10,
+  "maxIdle"                    : 10,
+  "maxWait"                    : 150000,
+  "minEvictableIdleTimeMillis" : 120000,
+  "minIdle"                    : 1
+}</pre><dl class="variablelist"><dt><span class="term">maxObjects</span></dt><dd><p>Maximum number of idle and active objects.</p></dd><dt><span class="term">maxIdle</span></dt><dd><p>Maximum number of idle objects</p></dd><dt><span class="term">maxWait</span></dt><dd><p>The maximum time in milliseconds which the pool waits for an object
+     before timing out. Zero means never time out.</p></dd><dt><span class="term">minEvictableIdleTimeMillis</span></dt><dd><p>Maximum time in milliseconds an object can be idle before it is
+     removed. Zero means never time out.</p></dd><dt><span class="term">minIdle</span></dt><dd><p>The minimum number of idle objects.</p></dd></dl></div><div class="variablelist"><a name="operation-timeout"></a><div class="variablelist-title">Operation Timeout</div><p>This configuration sets the timeout per operation type.</p><pre class="brush: plain;">
+{
+  "CREATE"              : -1,
+  "TEST"                : -1,
+  "AUTHENTICATE"        : -1,
+  "SEARCH"              : -1,
+  "VALIDATE"            : -1,
+  "GET"                 : -1,
+  "UPDATE"              : -1,
+  "DELETE"              : -1,
+  "SCRIPT_ON_CONNECTOR" : -1,
+  "SCRIPT_ON_RESOURCE"  : -1,
+  "SYNC"                : -1,
+  "SCHEMA"              : -1
+}</pre><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>operation-name</code></em></span></dt><dd><p>Timeout in milliseconds</p><p>A value of <code class="literal">-1</code> disables the timeout.</p></dd></dl></div><div class="variablelist"><a name="configuration-properties"></a><div class="variablelist-title">Configuration Properties</div><p>This object contains the configuration for the connection between
+   the connection server and the resource, and is therefore resource
+   specific.</p><p>The following example shows a configuration properties object for
+   the default XML sample resource connector.</p><pre class="brush: plain;">
+{
+  "xsdIcfFilePath": "samples/sample1/data/resource-schema-1.xsd",
+  "xsdFilePath": "samples/sample1/data/resource-schema-extension.xsd",
+  "xmlFilePath": "samples/sample1/data/xmlConnectorData.xml"
+ }</pre><dl class="variablelist"><dt><span class="term"><em class="replaceable"><code>property</code></em></span></dt><dd><p>Individual properties depend on the type of connector.</p></dd></dl></div><div class="variablelist"><a name="object-types"></a><div class="variablelist-title">Object Types</div><a class="indexterm" name="d0e3929"></a><p>This configuration object specifies the supported object types. The
+   property name defines the <code class="literal">objectType</code> used in the
+   URI: <code class="literal">system/$<em class="replaceable"><code>systemName</code></em>/$<em class="replaceable"><code>objectType</code></em></code></p><p>The configuration is based on <a class="link" href="http://tools.ietf.org/html/draft-zyp-json-schema-03" target="_blank">JSON
+   Schema</a> with extensions described below.</p><p>Attribute names which start and/or end with <code class="literal">__</code> are
+   resource type specific attributes used by OpenICF for particular
+   purposes, such as <code class="literal">__NAME__</code> as the naming attribute
+   for objects on a resource.</p><pre class="brush: javascript;">
+{
+  "account" :
+  {
+    "$schema" : "http://json-schema.org/draft-03/schema",
+    "id" : "__ACCOUNT__",
+    "type" : "object",
+    "nativeType" : "__ACCOUNT__",
+    "properties" :
+    {
+      "name" :
+      {
+        "type" : "string",
+        "nativeName" : "__NAME__",
+        "nativeType" : "JAVA_TYPE_PRIMITIVE_LONG",
+        "flags" :
+        [
+          "NOT_CREATABLE",
+          "NOT_UPDATEABLE",
+          "NOT_READABLE",
+          "NOT_RETURNED_BY_DEFAULT"
+        ]
+      },
+      "groups" :
+      {
+        "type" : "array",
+        "items" :
+        {
+          "type" : "string",
+          "nativeType" : "string"
+        },
+        "nativeName" : "__GROUPS__",
+        "nativeType" : "string",
+        "flags" :
+        [
+          "NOT_RETURNED_BY_DEFAULT"
+        ]
+      },                
+      "givenName" : {
+         "type" : "string",
+         "nativeName" : "givenName",
+         "nativeType" : "string"
+         },
+    }
+  }
+}</pre><dl class="variablelist"><dt><span class="term">Object Level Extensions</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">nativeType</span></dt><dd><p>string, optional</p><p>The native OpenICF object type.</p></dd></dl></div></dd><dt><span class="term">Property Level Extensions</span></dt><dd><div class="variablelist"><dl class="variablelist"><dt><span class="term">nativeType</span></dt><dd><p>string, optional</p><p>The native OpenICF attribute type.</p></dd><dt><span class="term">nativeName</span></dt><dd><p>string, optional</p><p>The native OpenICF attribute name.</p></dd><dt><span class="term">flags</span></dt><dd><p>string, optional</p><p>The native OpenICF attribute flags. The
+        <em class="replaceable"><code>required</code></em> and
+        <em class="replaceable"><code>multivalued</code></em> flags are defined by the JSON
+        schema.</p><pre class="literallayout"><em class="replaceable"><code>required</code></em> = <code class="literal">"required" : true</code></pre><pre class="literallayout"><em class="replaceable"><code>multivalued</code></em> = <code class="literal">"type" : "array"</code></pre></dd></dl></div></dd></dl></div><div class="note"><h3 class="title">Note</h3><p>Avoid using the dash character ( <code class="literal">-</code> ) in property
+   names, like <code class="literal">last-name</code>, as dashes in names make
+   JavaScript syntax more complex. If you cannot avoid the dash, then write
+   <code class="literal">source['last-name']</code> instead of
+   <code class="literal">source.last-name</code> in the java script scripts.</p></div><div class="variablelist"><a name="operation-options"></a><div class="variablelist-title">Operation Options</div><p>Operation options define how to act on specified operations.
+   You can for example deny operations on specific resources to avoid
+   OpenIDM accidentally updating a read-only resource during a synchronization
+   operation.</p><pre class="brush: javascript;">
+{
+  "SYNC" :
+  {
+    "denied" : true,
+    "onDeny" : "DO_NOTHING",
+    "objectFeatures" :
+    {
+      "__ACCOUNT__" :
+      {
+        "denied" : true,
+        "onDeny" : "THROW_EXCEPTION",
+        "operationOptionInfo" :
+        {
+          "$schema" : "http://json-schema.org/draft-03/schema",
+          "id" : "FIX_ME",
+          "type" : "object",
+          "properties" :
+          {
+            "_OperationOption-float" :
+            {
+               "type" : "number",
+               "nativeType" : "JAVA_TYPE_PRIMITIVE_FLOAT"
+            }
+          }
+        }
+      },
+      "__GROUP__" :
+      {
+        "denied" : false,
+        "onDeny" : "DO_NOTHING"
+      }
+    }
+  }
+}</pre><div class="itemizedlist"><p>The list of operations is as follows.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">AUTHENTICATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/AuthenticationApiOp.html" target="_blank">AuthenticationApiOp</a></p></li><li class="listitem"><p><code class="literal">CREATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/CreateApiOp.html" target="_blank">CreateApiOp</a></p></li><li class="listitem"><p><code class="literal">DELETE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/DeleteApiOp.html" target="_blank">DeleteApiOp</a></p></li><li class="listitem"><p><code class="literal">GET</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/GetApiOp.html" target="_blank">GetApiOp</a></p></li><li class="listitem"><p><code class="literal">RESOLVEUSERNAME</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ResolveUsernameApiOp.html" target="_blank">ResolveUsernameApiOp</a></p></li><li class="listitem"><p><code class="literal">SCHEMA</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/SchemaApiOp.html" target="_blank">SchemaApiOp</a></p></li><li class="listitem"><p><code class="literal">SCRIPT_ON_CONNECTOR</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ScriptOnConnectorApiOp.html" target="_blank">ScriptOnConnectorApiOp</a></p></li><li class="listitem"><p><code class="literal">SCRIPT_ON_RESOURCE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ScriptOnResourceApiOp.html" target="_blank">ScriptOnResourceApiOp</a></p></li><li class="listitem"><p><code class="literal">SEARCH</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/SearchApiOp.html" target="_blank">SearchApiOp</a></p></li><li class="listitem"><p><code class="literal">SYNC</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/SyncApiOp.html" target="_blank">SyncApiOp</a></p></li><li class="listitem"><p><code class="literal">TEST</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/TestApiOp.html" target="_blank">TestApiOp</a></p></li><li class="listitem"><p><code class="literal">UPDATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/UpdateApiOp.html" target="_blank">UpdateApiOp</a></p></li><li class="listitem"><p><code class="literal">VALIDATE</code>: <a class="link" href="http://openicf.forgerock.org/connector-framework/apidocs/org/identityconnectors/framework/api/operations/ValidateApiOp.html" target="_blank">ValidateApiOp</a></p></li></ul></div><dl class="variablelist"><dt><span class="term">denied</span></dt><dd><p>boolean, optional</p><p>This property prevents operation execution if the value is
+     <code class="literal">true</code>.</p></dd><dt><span class="term">onDeny</span></dt><dd><p>string, optional</p><p>If <code class="literal">denied</code> is <code class="literal">true</code>, then the
+     service uses this value. Default value:
+     <code class="literal">DO_NOTHING</code>.</p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p><code class="literal">DO_NOTHING</code>: On operation the service does
+       nothing.</p></li><li class="listitem"><p><code class="literal">THROW_EXCEPTION</code>: On operation the service
+       throws a  <code class="literal">ForbiddenException</code> exception.</p></li></ul></div></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="connector-examples"></a>9.4.&nbsp;Connector Configuration Examples</h2></div></div></div><div class="toc"><dl class="toc"><dt><span class="section"><a href="chap-resource-conf.html#xml-file-connector">9.4.1. XML File Connector</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#ldap-connector">9.4.2. Generic LDAP Connector</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#active-directory-connector">9.4.3. Active Directory Connector</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#csv-file-connector">9.4.4. CSV File Connector</a></span></dt><dt><span class="section"><a href="chap-resource-conf.html#scripted-sql-connector">9.4.5. Scripted SQL Connector</a></span></dt></dl></div><a class="indexterm" name="d0e4182"></a><p>This section explains provisioner configurations for common
+  connectors. Also see <a class="xref" href="chap-resource-conf.html#connector-wiz" title="9.5.&nbsp;Creating Default Connector Configurations">Section&nbsp;9.5, &#8220;Creating Default Connector Configurations&#8221;</a> for instructions
+  on interactively building connector configurations.</p><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="xml-file-connector"></a>9.4.1.&nbsp;XML File Connector</h3></div></div></div><p>The following example shows an excerpt of the provisioner
+   configuration for an XML file connector.</p><pre class="brush: plain;">
+{
+    "connectorRef": {
+        "connectorHostRef": "#LOCAL",
+        "bundleName":
+            "org.forgerock.openicf.connectors.file.file.openicf-xml-connector",
+        "bundleVersion": "",
+        "connectorName": "com.forgerock.openicf.xml.XMLConnector"
+    }
+}</pre><p>The connectorHostRef is optional if the connector server is
+   local.</p><p>The configuration properties for the XML file connector set the
+   relative path to the file containing the identity data, and also the paths
+   to the XML schemas required.</p><pre class="brush: plain;">
+{
+    "configurationProperties": {
+        "xsdIcfFilePath": "samples/sample1/data/resource-schema-1.xsd",
+        "xsdFilePath": "samples/sample1/data/resource-schema-extension.xsd",
+        "xmlFilePath": "samples/sample1/data/xmlConnectorData.xml"
+    }
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">xmlFilePath</span></dt><dd><p>References the XML file containing account entries</p></dd><dt><span class="term">xsdIcfFilePath</span></dt><dd><p>References the XSD file defining schema common to all XML file
+      resources. Do not change the schema defined in this file.</p></dd><dt><span class="term">xsdFilePath</span></dt><dd><p>References custom schema defining attributes specific to your
+      project</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="ldap-connector"></a>9.4.2.&nbsp;Generic LDAP Connector</h3></div></div></div><p>The following excerpt shows the <code class="literal">connectorRef</code>
+   configuration property for connection to an LDAP server. When using the
+   connect .jar provided in <code class="filename">openidm/connectors</code>, and
+   when using a local connector server, the <code class="literal">connectorHostRef</code>
+   property is optional.</p><pre class="brush: plain;">
+{
+    "connectorRef": {
+        "connectorHostRef": "#LOCAL",
+        "connectorName": "org.identityconnectors.ldap.LdapConnector",
+        "bundleName":
+            "org.forgerock.openicf.connectors.ldap-connector",
+        "bundleVersion": ""
+    }
+}</pre><p>The following excerpt shows settings for many connector configuration
+   properties.</p><pre class="brush: javascript;">
+{
+    "accountSynchronizationFilter": null,
+    "passwordAttributeToSynchronize": null,
+    "synchronizePasswords": false,
+    "removeLogEntryObjectClassFromFilter": true,
+    "modifiersNamesToFilterOut": [],
+    "passwordDecryptionKey": null,
+    "credentials": "Passw0rd",
+    "changeLogBlockSize": 100,
+    "baseContextsToSynchronize": [
+        "ou=People,dc=example,dc=com"
+    ],
+    "attributesToSynchronize": [
+        "uid",
+        "sn",
+        "cn",
+        "givenName",
+        "mail",
+        "description"
+    ],
+    "changeNumberAttribute": "changeNumber",
+    "passwordDecryptionInitializationVector": null,
+    "filterWithOrInsteadOfAnd": false,
+    "objectClassesToSynchronize": [
+        "inetOrgPerson"
+    ],
+    "port": 1389,
+    "vlvSortAttribute": "uid",
+    "passwordAttribute": "userPassword",
+    "useBlocks": true,
+    "maintainPosixGroupMembership": false,
+    "failover": [],
+    "ssl": false,
+    "principal": "cn=Directory Manager",
+    "baseContexts": [
+        "dc=example,dc=com"
+    ],
+    "readSchema": true,
+    "accountObjectClasses": [
+        "top",
+        "person",
+        "organizationalPerson",
+        "inetOrgPerson"
+    ],
+    "accountUserNameAttributes": [
+        "uid",
+        "cn"
+    ],
+    "host": "localhost",
+    "groupMemberAttribute": "uniqueMember",
+    "accountSearchFilter": null,
+    "passwordHashAlgorithm": null,
+    "usePagedResultControl": false,
+    "blockSize": 100,
+    "uidAttribute": "entryUUID",
+    "maintainLdapGroupMembership": false,
+    "respectResourcePasswordPolicyChangeAfterReset": false
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">accountSynchronizationFilter</span></dt><dd><p>Used during synchronization actions to filter out LDAP
+      accounts</p></dd><dt><span class="term">accountObjectClasses</span></dt><dd><p>The object classes used when creating new LDAP user objects.
+      When specifying more than one object class, add each object class as its
+      own property. For object classes that inherit from parents other than
+      <code class="literal">top</code>, such as <code class="literal">inetOrgPerson</code>, specify
+      all object classes in the class hierarchy.</p></dd><dt><span class="term">accountSearchFilter</span></dt><dd><p>Search filter that accounts must match</p></dd><dt><span class="term">accountUserNameAttributes</span></dt><dd><p>Attributes holding the account's user name. Used during
+      authentication to find the LDAP entry matching the user name.</p></dd><dt><span class="term">attributesToSynchronize</span></dt><dd><p>List of attributes used during object synchronization. OpenIDM
+      ignores change log updates that do not include any of the specified
+      attributes. If empty, OpenIDM considers all changes.</p></dd><dt><span class="term">baseContexts</span></dt><dd><p>Base DNs for operations on the LDAP server</p></dd><dt><span class="term">baseContextsToSynchronize</span></dt><dd><p>Base DNs for entries taken into account during
+      synchronization</p></dd><dt><span class="term">blockSize</span></dt><dd><p>Block size for simple paged results and VLV index searches,
+      reflecting the maximum number of accounts retrieved at any one time</p></dd><dt><span class="term">changeLogBlockSize</span></dt><dd><p>Block size used when fetching change log entries</p></dd><dt><span class="term">changeNumberAttribute</span></dt><dd><p>Change log attribute containing the last change number</p></dd><dt><span class="term">credentials</span></dt><dd><p>Password to connect to the LDAP server</p></dd><dt><span class="term">failover</span></dt><dd><p>LDAP URLs specifying alternative LDAP servers to connect to if
+      OpenIDM cannot connect to the primary LDAP server specified in the
+      <code class="literal">host</code> and <code class="literal">port</code> properties</p></dd><dt><span class="term">filterWithOrInsteadOfAnd</span></dt><dd><p>In most cases, the filter to fetch change log entries is AND-based.
+      If this property is set, the filter ORs the required change numbers
+      instead.</p></dd><dt><span class="term">groupMemberAttribute</span></dt><dd><p>LDAP attribute holding members for non-POSIX static groups</p></dd><dt><span class="term">host</span></dt><dd><p>Primary LDAP server host name</p></dd><dt><span class="term">maintainLdapGroupMembership</span></dt><dd><p>If <code class="literal">true</code>, OpenIDM modifies group membership when
+      entries are renamed or deleted.</p><p>In the sample LDAP connector configuration file provided with
+      OpenIDM, this property is set to <code class="literal">false</code>. This means
+      that LDAP group membership is not modified when entries are renamed or
+      deleted in OpenIDM. To ensure that entries are removed from LDAP groups
+      when the entries are deleted, set this property to <code class="literal">true</code>
+      or enable referential integrity on the LDAP server. For OpenDJ, see
+      <a class="link" href="http://docs.forgerock.org/en/opendj/2.6.0/admin-guide/index.html#referential-integrity" target="_top">
+      <em class="citetitle">Configuring Referential Integrity</em></a> for more
+      information.</p></dd><dt><span class="term">maintainPosixGroupMembership</span></dt><dd><p>If <code class="literal">true</code>, OpenIDM modifies POSIX group membership
+      when entries are renamed or deleted.</p></dd><dt><span class="term">modifiersNamesToFilterOut</span></dt><dd><p>Use to avoid loops caused by OpenIDM's own changes</p></dd><dt><span class="term">objectClassesToSynchronize</span></dt><dd><p>OpenIDM synchronizes only entries having these object
+      classes.</p></dd><dt><span class="term">passwordAttribute</span></dt><dd><p>Attribute to which OpenIDM writes the predefined PASSWORD
+      attribute</p></dd><dt><span class="term">passwordAttributeToSynchronize</span></dt><dd><p>OpenIDM synchronizes password values on this attribute.</p></dd><dt><span class="term">passwordDecryptionInitializationVector</span></dt><dd><p>Initialization vector used to decrypt passwords when performing
+      password synchronization</p></dd><dt><span class="term">passwordDecryptionKey</span></dt><dd><p>Key used to decrypt passwords when performing password
+      synchronization</p></dd><dt><span class="term">passwordHashAlgorithm</span></dt><dd><p>Hash password values with the specified algorithm if the LDAP
+      server stores them in clear text</p></dd><dt><span class="term">port</span></dt><dd><p>Primary LDAP server port number</p></dd><dt><span class="term">principal</span></dt><dd><p>Bind DN used to connect to the LDAP server</p></dd><dt><span class="term">readSchema</span></dt><dd><p>If <code class="literal">true</code>, read LDAP schema from the LDAP
+      server.</p></dd><dt><span class="term">removeLogEntryObjectClassFromFilter</span></dt><dd><p>If <code class="literal">true</code>, the filter to fetch change log entries
+      does not contain the <code class="literal">changeLogEntry</code> object class, and
+      OpenIDM expects no entries with other object types in the change log.
+      Default: <code class="literal">true</code></p></dd><dt><span class="term">respectResourcePasswordPolicyChangeAfterReset</span></dt><dd><p>If <code class="literal">true</code>, bind with the Password Expired and
+      Password Policy controls, and throw
+      <code class="literal">PasswordExpiredException</code> and other exceptions
+      appropriately.</p></dd><dt><span class="term">ssl</span></dt><dd><p>If <code class="literal">true</code>, the specified port listens for
+      LDAPS connections.</p></dd><dt><span class="term">synchronizePasswords</span></dt><dd><p>If <code class="literal">true</code>, synchronize passwords.</p></dd><dt><span class="term">uidAttribute</span></dt><dd><p>OpenIDM maps <code class="literal">uid</code> to the specified
+      attribute.</p></dd><dt><span class="term">useBlocks</span></dt><dd><p>If <code class="literal">true</code>, use block-based LDAP controls like
+      simple paged results and virtual list view.</p></dd><dt><span class="term">usePagedResultControl</span></dt><dd><p>If <code class="literal">true</code>, use simple paged results rather than
+      virtual list view when both are available.</p></dd><dt><span class="term">vlvSortAttribute</span></dt><dd><p>Attribute used as the sort key for virtual list view</p></dd></dl></div><p>If you use the LDAP connector over SSL, you must set the
+   <code class="literal">ssl</code> property to <code class="literal">true</code> in the provisioner
+   configuration file. You must also specify the path to a truststore in the
+   <code class="filename">system.properties</code> file. A truststore is provided by
+   default at <code class="filename">openidm/security/truststore</code>. Add the
+   following line to the <code class="filename">system.properties</code> file,
+   substituting the path to your own truststore if you do not want to use the
+   default.</p><pre class="brush: plain;">
+# Set the truststore
+javax.net.ssl.trustStore=/path/to/openidm/security/truststore
+   </pre></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="active-directory-connector"></a>9.4.3.&nbsp;Active Directory Connector</h3></div></div></div><p>In contrast to most other connectors, the Active Directory connector
+   is written not in Java, but instead in .NET. OpenICF should connect to
+   Active Directory over ADSI, the native connection protocol for Active
+   Directory. The connector therefore requires a connector server that has
+   access to the ADSI .dll files.</p><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="install-.net-connector"></a>9.4.3.1.&nbsp;Installing and Configuring a .NET Connector</h4></div></div></div><p>A .NET connector server is useful when an application is written
+    in Java, but a connector bundle is written using C#. Because a Java application
+    (for example, a J2EE application) cannot load C# classes, it is necessary to
+    deploy the C# bundles under a .NET connector server. The Java application can
+    communicate with the C# connector server over the network, and the C#
+    connector server acts as a proxy to provide access to the C# bundles that are
+    deployed within the C# connector server, to any authenticated application.
+    </p><div class="note"><h3 class="title">Note</h3><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>The .NET connector server requires version 4.0.30319
+                    of the .NET framework.</p></li><li class="listitem"><p>By default, the connector server outputs log messages to
+                    <code class="filename">C:&gt; </code>. If you do not have permission to
+                    write to the root of the hard drive, an error is generated.
+                    To change the location of the log file, set the
+                    <code class="literal">initializeData</code> parameter in the trace
+                    settings of the configuration file.</p></li></ul></div></div><div class="procedure"><a name="d0e4565"></a><div class="procedure-title">Procedure&nbsp;9.1.&nbsp;Installing the .NET Connector Server</div><ol class="procedure" type="1"><li class="step"><p>Download the OPENICF .NET Connector Server from the OpenIDM download
+     page under the ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Open Stack download page</a>.
+     </p></li><li class="step"><p>Execute ServiceInstall--dotnet.msi.
+     </p></li><li class="step"><p>Complete the wizard.
+     </p></li></ol></div><p>When the wizard has run, the Connector Server is installed as a
+   Windows Service.</p><div class="procedure"><a name="d0e4582"></a><div class="procedure-title">Procedure&nbsp;9.2.&nbsp;Running the .NET Connector Server</div><p>The .NET Connector Server can be started one of two ways.
+    </p><ol class="procedure" type="1"><li class="step"><p>In the Microsoft Service Console, go to <code class="literal">Start</code>, type 
+     <code class="literal">Services</code>, <code class="literal">Services</code>.
+     </p><p>or</p></li><li class="step"><p>In the command prompt, go to <code class="literal">Start</code>, type <code class="literal">cmd</code>,
+     then <code class="literal">cmd</code> again.
+     </p></li><li class="step"><p>Change the directory to the location where the Connector Server was installed.
+     The default location is <code class="literal">Program Files/Identity Connectors/Connector Server</code>.
+     </p></li><li class="step"><p>Enter <code class="literal">cd Program Files (x86)/Identity Connectors/Connector Server</code>.
+     </p></li><li class="step"><p>Start the server with the following command: 
+      </p><div class="screen"><pre>ConnectorServer.exe/run</pre></div><p>.
+     </p></li></ol></div><div class="procedure"><a name="d0e4632"></a><div class="procedure-title">Procedure&nbsp;9.3.&nbsp;Configuring the .NET Connector Server</div><p>After starting the Microsoft Services Console, follow these steps to configure
+     the .NET Connector Server.
+     </p><ol class="procedure" type="1"><li class="step"><p>Check to see if the Connector Server is currently running. If so, stop it. 
+      All configuration changes require that the Connector Server be stopped and
+      restarted after the changes are saved.
+      </p></li><li class="step"><p>At the command prompt (click <code class="literal">Start</code>, <code class="literal">Run</code>,
+      then type <code class="literal">cmd</code>, set the key for the Connector Server by changing
+      to the directory where the Connector Server was installed and executing the
+      following command, using a string value for <code class="literal">newkey</code>:
+      </p><div class="screen"><pre>ConnectorServer.exe /setkey &lt;newkey&gt;</pre></div><p>This key is used by clients connecting to the Connector Server.</p></li><li class="step"><p>Review the <code class="filename">ConnectorServer.exe.config</code> file to verify
+      additional configuration, including the port, address, and SSL settings in
+      the <code class="filename">AppSettings</code>.
+     
+     </p><div class="screen"><pre>&lt;add key="connectorserver.port" value="8759" /&gt;
+&lt;add key="connectorserver.usessl" value="false" /&gt;
+&lt;add key="connectorserver.certificatestorename" value="ConnectorServerSSLCertificate" /&gt;
+&lt;add key="connectorserver.ipaddress" value="0.0.0.0" /&gt;
+</pre></div><p>
+      </p><p>The port can be set by changing the value of <code class="literal">connectorserver.port</code>.
+      The listening socket can be bound to a particular address, or can be left as 0.0.0.0.
+      </p><p>To configure the server to use SSL, set the value of
+      <code class="literal">connectorserver.usessl</code> to <code class="literal">true</code> and set
+      the value of <code class="filename">connectorserver.certifacatestorename</code> to
+      the certificate store name.
+      </p></li><li class="step"><p>Trace settings are also in the configuration file.
+      </p><div class="screen"><pre>&lt;system.diagnostics&gt;
+&lt;trace autoflush="true" indentsize="4"&gt;
+&lt;listeners&gt;
+&lt;remove name="Default" /&gt;
+&lt;add name="myListener" type="System.Diagnostics.TextWriterTraceListener" 
+initializeData="c:\connectorserver2.log" traceOutputOptions="DateTime"&gt;
+&lt;filter type="System.Diagnostics.EventTypeFilter" initializeData="Information" /&gt;
+&lt;/add&gt;
+&lt;/listeners&gt;
+&lt;/trace&gt;
+&lt;/system.diagnostics&gt;
+      </pre></div><p>The Connector Server uses the standard .NET trace mechanism. 
+      For more information about the tracing options, see <a class="link" href="http://msdn.microsoft.com/en-us/library/15t15zda(v=vs.71).aspx" target="_blank">Microsoft's .NET documentation</a> for <code class="literal">System.Diagnostics</code>.
+      </p><div class="note"><h3 class="title">Note</h3><p>The default settings are a good starting point, but for less tracing, 
+       you can change the EventTypeFilter's initializeData to "Warning" or "Error". 
+       For very verbose logging you can set the value to "Verbose" or "All". The 
+       amount of logging performed has a direct effect on the performance of the 
+       Connector Servers, so be careful of the setting.
+       </p></div></li><li class="step"><p>Download the AD Connector from the OpenIDM download page under the
+      ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Open Stack download page</a>.
+      </p></li><li class="step"><p>Unzip the directory in the Connector Server folder.
+      </p></li><li class="step"><p>Start the Connector Server service.
+      </p></li></ol></div><div class="procedure"><a name="d0e4718"></a><div class="procedure-title">Procedure&nbsp;9.4.&nbsp;Configuring the .NET Connector Server with OpenIDM</div><p>When you configure remote connectors, you must use the connector 
+     info provider service to connect through remote connector servers. 
+     The configuration is stored in the configuration file, 
+     <code class="filename">openidm/conf/provisioner.openicf.connectorinfoprovider.json</code>. 
+     A sample can be found under <code class="literal">openidm/samples/provisioners/</code>.
+     </p><ol class="procedure" type="1"><li class="step"><p>Make sure that OpenIDM is running and copy the 
+      <code class="filename">provisioner.openicf.connectorinfoprovider.json</code> to 
+      <code class="literal">/path/to/openidm/conf</code> and edit it as needed.
+      </p><div class="screen"><pre>$ cd path/to/openidm
+$ cp samples/provisioners/provisioner.openicf.connectorinfoprovider.json conf/
+      </pre></div></li><li class="step"><p>Create the connector file <code class="filename">provisioner.openicf-ad.json</code> 
+      in <code class="literal">conf/ directory</code>. The following is an example of what the
+      <code class="literal">name</code>, <code class="literal">bundleVersion</code>, and a few other
+      configuration properties will look like.
+      </p><div class="screen"><pre>
+      {
+"name" : "ad",
+"connectorRef" : {
+"connectorHostRef" : "dotnet",
+"connectorName" : "Org.IdentityConnectors.ActiveDirectory.ActiveDirectoryConnector",
+"bundleName" : "ActiveDirectory.Connector",
+"bundleVersion" : "1.0.0.0"
+},
+"poolConfigOption" : {
+"maxObjects" : 10,
+"maxIdle" : 10,
+"maxWait" : 150000,
+"minEvictableIdleTimeMillis" : 120000,
+"minIdle" : 1
+},
+"operationTimeout" : {
+"SYNC" : -1,
+"TEST" : -1,
+"SEARCH" : -1,
+"RESOLVEUSERNAME" : -1,
+"SCRIPT_ON_CONNECTOR" : -1,
+"VALIDATE" : -1,
+"DELETE" : -1,
+"UPDATE" : -1,
+"AUTHENTICATE" : -1,
+"CREATE" : -1,
+"SCRIPT_ON_RESOURCE" : -1,
+"GET" : -1,
+"SCHEMA" : -1
+},
+"configurationProperties" : {
+"DirectoryAdminName" : "EXAMPLE\\Administrator",
+"DirectoryAdminPassword" : {
+"$crypto" : {
+"value" : {
+"iv" : "QJctjWJi9w2uPLsO2Pucfw==",
+"data" : "Akqzk1PW0m9QP5cfOMIuYw==",
+"cipher" : "AES/CBC/PKCS5Padding",
+"key" : "openidm-sym-default"
+},
+"type" : "x-simple-encryption"
+}
+},
+"ObjectClass" : "User",
+"Container" : "dc=example,dc=com",
+"CreateHomeDirectory" : true,
+"LDAPHostName" : "10.0.0.2",
+"SearchChildDomains" : false,
+"DomainName" : "example",
+"SyncGlobalCatalogServer" : null,
+"SyncDomainController" : null,
+"SearchContext" : ""
+}</pre></div></li><li class="step"><p>Edit the <code class="literal">configurationProperties</code> according to your 
+      setup and make sure that the <code class="literal">bundleVersion</code> is the same
+      version as <code class="filename">ActiveDirectory.Connector.dll</code> in the Windows
+      Connector Server folder. (Right click on the <code class="literal">dll</code>, 
+      <code class="literal">properties</code>, <code class="literal">tab details</code>, and <code class="literal">Product 
+      version</code>.)
+      </p></li><li class="step"><p>Make sure the connector was installed properly using the following command:
+      </p><div class="screen"><pre>scr list
+      </pre></div><p>This should return all of the installed modules, including the following:
+      </p><div class="screen"><pre>
+[  24] [active       ] org.forgerock.openidm.provisioner.openicf</pre></div><div class="note"><h3 class="title">Note</h3><p>The number may differ. Make sure to note the number returned.</p></div><p>Review the content of the connector using the following command, using 
+      the number returned from the previous step:
+      </p><div class="screen"><pre>scr info &lt;your number&gt;</pre></div></li><li class="step"><p>Create the <code class="filename">sync.json</code> file where you define mappings
+      of various attributes and behaviors during reconciliation. The following is a 
+      simple example of a <code class="filename">sync.json</code>.
+      </p><div class="screen"><pre>{ 
+"mappings" : [ 
+{ 
+"name" : "systemADAccounts_managedUser", 
+"source" : "system/ad/account", 
+"target" : "managed/user", 
+"properties" : [ 
+ { 
+   "source" : "sAMAccountName", 
+    "target" : "userName" 
+ }, 
+ { 
+    "source" : "sn", 
+    "target" : "lastname" 
+ }, 
+ { 
+    "source" : "givenName", 
+    "target" : "firstname" 
+    } 
+   ] 
+  }
+ ]
+}</pre></div></li><li class="step"><p>Run the reconciliation with the following command. 
+      </p><div class="screen"><pre>$ curl --header "X-OpenIDM-Username: openidm-admin" --header "X-OpenIDM-Password: 
+openidm-admin" --request POST  "http://localhost:8080/openidm/recon?
+_action=recon&amp;mapping=systemADAccounts_managedUser"</pre></div><p>This will return a reconciliation id similar to the following:
+      </p><div class="screen"><pre>{"_id":"0629d920-e29f-4650-889f-4423632481ad"}</pre></div></li><li class="step"><p>Check the internal repository (OrientDB or MySQL) to make sure that
+      the users were reconciled. For information about connecting to OrientDB,
+      see <a href="../../install-guide/index/chap-sample.html#before-you-begin-sample" class="link">
+      <em class="citetitle">Before You Begin</em></a> in the
+      <em class="citetitle">Installation Guide</em>. For information about using
+      MySQL as a repository, see <a href="../../install-guide/index/chap-repository.html" class="link">
+      <em class="citetitle">Installing a Repository For Production</em></a> in the
+      <em class="citetitle">Installation Guide</em>.
+      </p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="install-standalone-connector"></a>9.4.3.2.&nbsp;Installing a Standalone Java Connector Server</h4></div></div></div><p>It may be necessary to set up a remote Java Connector Server (JSC). This
+    section provides directions for setting up the standalone connecter on
+    Unix/Linux and Windows.
+    </p><div class="procedure"><a name="d0e4848"></a><div class="procedure-title">Procedure&nbsp;9.5.&nbsp;Installing a Standalone Connector Server for Unix/Linux</div><ol class="procedure" type="1"><li class="step"><p>Download the OPENICF JAVA Connector Server from the OpenIDM
+       download page under the ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Open Stack download page</a>.
+       </p></li><li class="step"><p>Run the terminal and unpack it. The following command will unzip the file
+       in the current folder, so make sure to move to the appropriate location prior to
+       running the command.
+       </p><div class="screen"><pre>unzip openicf--java.zip</pre></div></li><li class="step"><p>Change the directory to OpenICF using the following command:
+       </p><div class="screen"><pre>$ cd path/to/openicf</pre></div></li><li class="step"><p>If needed, secure the communication between OpenIDM and JCS. The JCS 
+       uses a property called <code class="literal">secret key</code> to authenticate the connection. 
+       The default secret key value is <code class="literal">changeit</code>. To change the value 
+       of the secret key enter the following, replacing <code class="literal">newkey</code>
+       with the your own string value:
+       </p><div class="screen"><pre>java - cp "./lib/framework/*" org.identityconnectors.framework.server.Main 
+       -setKey -key &lt;newkey&gt; -properties ./conf/ConnectorServer.properties</pre></div><p>
+       </p></li><li class="step"><p>Review the <code class="filename">ConnectorServer.properties</code> in the 
+       <code class="literal">/conf</code> directory, and make changes as necessary. The file 
+       contains setting information, including things like ports, the allowance of 
+       one/all IP addresses, and SSL. The file provides the required information to 
+       update these settings.
+       </p></li><li class="step"><p>Run the JCS.
+       </p><div class="screen"><pre>java -cp "./lib/framework/*"
+org.identityconnectors.framework.server.Main -run -properties 
+./conf/ConnectorServer.properties</pre></div></li><li class="step"><p>If necessary, you can stop the JCS by pressing <code class="literal">^C</code>.
+       </p></li></ol></div><div class="procedure"><a name="d0e4906"></a><div class="procedure-title">Procedure&nbsp;9.6.&nbsp;Installing a Standalone Connector Server for Windows</div><ol class="procedure" type="1"><li class="step"><p>Download the OPENICF JAVA Connector Server from the OpenIDM
+       download page under the ForgeRock <a class="link" href="http://forgerock.com/download-stack/" target="_blank">Open Stack download
+       page</a>.
+       </p></li><li class="step"><p>Unpack the zip file in the desired location, for example 
+       <code class="literal">C:\openicf</code>.
+       </p></li><li class="step"><p>Run the command line (<code class="literal">Start</code>, type <code class="literal">cmd</code>,
+       and <code class="literal">cmd</code>) and change the working directory to 
+       <code class="literal">openicf\bin cd c:\openicf\bin</code>
+       </p></li><li class="step"><p>Change the directory to OpenICF using the following command:
+       </p><div class="screen"><pre>$ cd path/to/openicf</pre></div></li><li class="step"><p>If needed, secure the communication between OpenIDM and JCS. The JCS 
+       uses a property called <code class="literal">secret key</code> to authenticate the connection. 
+       The default secret key value is <code class="literal">changeit</code>. 
+       </p><p>To change the value 
+       of the secret key enter the following, replacing <code class="literal">newkey</code>
+       with the your own string value:
+       </p><div class="screen"><pre>/ConnectorServer.bat /setkey &lt;newkey&gt;</pre></div><p>
+       </p></li><li class="step"><p>Review the <code class="filename">ConnectorServer.properties</code> in the 
+       <code class="literal">/conf</code> directory, and make changes as necessary. The file 
+       contains setting information, including things like ports, the allowance of 
+       one/all IP addresses, and SSL. The file provides the required information to 
+       update these settings.
+       </p></li><li class="step"><p>If you would like the JCS to run as a Windows service, enter the following
+       command.
+       </p><div class="screen"><pre>./ConnecorServer.bat /install (for uninstalling use /uninstall )</pre></div><div class="note"><h3 class="title">Note</h3><p>If you install JCS as a Windows service you can start/stop it by 
+        Microsoft's Service Console (<code class="literal">Start</code>, type <code class="literal">Service</code>,
+        and <code class="literal">Service</code>). The JCS service is called: 
+        <code class="literal">OpenICFConnectorServerJava</code>.
+        </p></div><p>Or</p><p>If you would like to run the JCS from command line, enter the following 
+       command:
+       </p><div class="screen"><pre>.\ConnectorServer.bat /run</pre></div></li><li class="step"><p>If necessary, stop the JCS by pressing <code class="literal">^C</code>.
+       </p></li></ol></div><p>You can view the log files in the <code class="literal">openicf/logs</code> directory.
+       </p><div class="section"><div class="titlepage"><div><div><h5 class="title"><a name="example-mysql-jcs-reconciliation"></a>9.4.3.2.1.&nbsp;MySQL Database Example to Reconcile JCS Users</h5></div></div></div><p>This sample demonstrates using reconciliation of users stored in a MySQL 
+      database on a remote machine. The JCS runs on the same machine as the MySQL 
+      database and mediates the connection between OpenIDM and MySQL database.
+      </p><div class="procedure"><a name="d0e5013"></a><div class="procedure-title">Procedure&nbsp;9.7.&nbsp;Configuring JCS</div><ol class="procedure" type="1"><li class="step"><p>Download <a class="link" href="http://www.mysql.com/downloads/connector/j/" target="_blank">MySQL JDBC Driver</a>.        
+          </p></li><li class="step"><p>Unpack the <code class="filename">MySQL JDBC Driver</code> and copy the 
+          <code class="filename">mysql-connector-java-5.1.22-bin.jar</code> to the
+          <code class="literal">openicf/lib</code> directory.
+          </p></li><li class="step"><p>Go to the <code class="literal">/tools</code> directory. The groovy scripts in the folder
+         run on the JCS side. Copy them from <code class="literal">path/to/openidm/sample/sample3/tools</code>
+         folder to <code class="literal">openicf/</code>.
+          </p></li></ol></div><div class="procedure"><a name="d0e5046"></a><div class="procedure-title">Procedure&nbsp;9.8.&nbsp;Configuring OpenIDM for the MySQL Database Example</div><ol class="procedure" type="1"><li class="step"><p>Start OpenIDM. You can ignore errors like <code class="literal">cannot
+          connect to database</code> and <code class="literal">cannot find jdbc driver</code>.
+          These errors will be fixed once OpenIDM is configured and restarted.
+          </p></li><li class="step"><p>Go to the <code class="filename">provisioner.openicf.connectorinfoprovider.json</code>
+          to see information about your remote connector servers. Copy this file from 
+          <code class="literal">openidm/samples/provisioners</code> to <code class="literal">openidm/conf</code>.
+          </p><p>For Unix/Linux, enter the following in Terminal.
+          </p><div class="screen"><pre>$ cd path/to/openidm
+$ cp samples/provisioners/provisioner.openicf.connectorinfoprovider.json ./conf</pre></div><p>For Windows, enter the following on the command line.
+          </p><div class="screen"><pre>c:\&gt; cd path/to/openidm
+.\&gt; copy .\samples\provisioners\provisioner.openicf.connectorinfoprovider.json .\conf</pre></div></li><li class="step"><p>Edit the <code class="filename">provisioner.openicf.connectorinfoprovider.json</code>
+          to meet your needs. The following is an example.
+          </p><div class="screen"><pre>{ 
+	    "connectorsLocation" : "connectors", 
+	    "remoteConnectorServers" : [ 
+	        { 
+	            "name" : "mysql", 
+	            "host" : "10.0.0.2", 
+	            "port" : 8759, 
+	            "useSSL" : false, 
+	            "timeout" : 0, 
+	            "key" : "password" 
+	        } 
+	    ], 
+	}</pre></div></li><li class="step"><p>Copy all of the files from <code class="literal"> openidm/samples/sample3/conf</code>
+           to <code class="literal">openidm/conf</code>.
+          </p><p>For Unix/Linux, enter the following in Terminal.
+          </p><div class="screen"><pre>$ cp -r ./samples/sample3/conf ./conf</pre></div><p>For Window, enter the following on the command line.
+          </p><div class="screen"><pre>.\&gt; copy .\samples\sample3\conf\ .\conf\</pre></div></li><li class="step"><p>Edit the <code class="literal">provisioner.openicf-scriptedsql.json</code> to read
+          like the following.
+          </p><div class="screen"><pre>{ 
+	    "name" : "hrdb", 
+	    "connectorRef" : { 
+	        "connectorHostRef" : "mysql", 
+	        "bundleName" : "org.forgerock.openicf.connectors.db.openicf-scriptedsql
+	        -connector", 
+	        "bundleVersion" : "",
+	        "connectorName" : "org.forgerock.openicf.scriptedsql.ScriptedSQLConnector" 
+	    }, 
+	    "producerBufferSize" : 100, 
+	    "connectorPoolingSupported" : true, 
+	    "poolConfigOption" : { 
+	        "maxObjects" : 10, 
+	        "maxIdle" : 10, 
+	        "maxWait" : 150000, 
+	        "minEvictableIdleTimeMillis" : 120000, 
+	        "minIdle" : 1 
+	    }, 
+	    "operationTimeout" : { 
+         "CREATE" : -1, 
+	        "TEST" : -1, 
+	        "AUTHENTICATE" : -1, 
+	        "SEARCH" : -1, 
+	        "VALIDATE" : -1, 
+	        "GET" : -1, 
+	        "UPDATE" : -1, 
+	        "DELETE" : -1, 
+	        "SCRIPT_ON_CONNECTOR" : -1, 
+	        "SCRIPT_ON_RESOURCE" : -1, 
+	        "SYNC" : -1, 
+	        "SCHEMA" : -1 
+	    }, 
+	    "configurationProperties" : { 
+	        "host" : "10.0.0.2", 
+	        "port" : "3306", 
+	        "user" : "root", 
+	        "password" : { 
+	            "$crypto" : { 
+	                "value" : { 
+	                    "iv" : "dsrEhCU45UakY6Uh9Jxfww==", 
+	                    "data" : "X1+77+0I7Yog/6ZirsFSyg==", 
+	                    "cipher" : "AES/CBC/PKCS5Padding", 
+	                    "key" : "openidm-sym-default" 
+	                }, 
+	                "type" : "x-simple-encryption" 
+	            } 
+	        }, 
+	        "database" : "HRDB", 
+	        "autoCommit" : true, 
+	        "reloadScriptOnExecution" : false, 
+	        "keyColumn" : "uid", 
+	        "jdbcDriver" : "com.mysql.jdbc.Driver", 
+	        "jdbcConnectionUrl" : "jdbc:mysql://10.0.0.2:3306/HRDB", 
+	        "jdbcUrlTemplate" : "jdbc:mysql://%h:%p/%d", 
+	        "createScriptFileName" : "/home/tester/openicf/tools/CreateScript.groovy", 
+	        "testScriptFileName" : "/home/tester/openicf/tools/TestScript.groovy", 
+	        "searchScriptFileName" : "/home/tester/openicf/tools/SearchScript.groovy", 
+	        "deleteScriptFileName" : "/home/tester/openicf/tools/DeleteScript.groovy", 
+	        "updateScriptFileName" : "/home/tester/openicf/tools/UpdateScript.groovy", 
+	        "syncScriptFileName" : "/home/tester/openicf/tools/SyncScript.groovy" 
+	    }, 
+	    "objectTypes" : { 
+	        "group" : { 
+	            "$schema" : "http://json-schema.org/draft-03/schema", 
+	            "id" : "__GROUP__", 
+	            "type" : "object", 
+	            "nativeType" : "__GROUP__", 
+	            "properties" : { 
+	                "name" : { 
+	                    "type" : "string", 
+	                    "required" : true, 
+	                    "nativeName" : "__NAME__", 
+	                    "nativeType" : "string" 
+	                }, 
+	                "gid" : { 
+	                    "type" : "string", 
+	                    "required" : true, 
+	                    "nativeName" : "gid", 
+	                    "nativeType" : "string" 
+	                }, 
+	                "description" : { 
+	                    "type" : "string", 
+	                    "required" : false, 
+	                    "nativeName" : "description", 
+	                    "nativeType" : "string" 
+	                } 
+	            } 
+	        }, 
+	        "organization" : { 
+	            "$schema" : "http://json-schema.org/draft-03/schema", 
+	            "id" : "organization", 
+	            "type" : "object", 
+	            "nativeType" : "organization", 
+	            "properties" : { 
+	                "name" : { 
+	                    "type" : "string", 
+	                    "required" : true, 
+	                    "nativeName" : "__NAME__", 
+	                    "nativeType" : "string" 
+	                }, 
+	                "description" : { 
+	                    "type" : "string", 
+	                    "required" : false, 
+	                    "nativeName" : "description", 
+	                    "nativeType" : "string" 
+	                } 
+	            } 
+	        }, 
+	        "account" : { 
+	            "$schema" : "http://json-schema.org/draft-03/schema", 
+	            "id" : "__ACCOUNT__", 
+	            "type" : "object", 
+	            "nativeType" : "__ACCOUNT__", 
+	            "properties" : { 
+	                "firstName" : { 
+	                    "type" : "string", 
+	                    "nativeName" : "firstname", 
+	                    "nativeType" : "string", 
+	                    "required" : true 
+	                }, 
+	                "email" : { 
+	                    "type" : "array", 
+	                    "items" : { 
+	                        "type" : "string", 
+	                        "nativeType" : "string" 
+	                    }, 
+	                    "nativeName" : "email", 
+	                    "nativeType" : "string" 
+	                }, 
+	                "__PASSWORD__" : { 
+	                    "type" : "string", 
+	                    "nativeName" : "password", 
+	                    "nativeType" : "JAVA_TYPE_GUARDEDSTRING", 
+	                    "flags" : [ 
+	                        "NOT_READABLE", 
+	                        "NOT_RETURNED_BY_DEFAULT" 
+	                    ] 
+	                }, 
+	                "uid" : { 
+	                    "type" : "string", 
+	                    "nativeName" : "__NAME__", 
+	                    "required" : true, 
+	                    "nativeType" : "string" 
+	                }, 
+	                "fullName" : { 
+	                    "type" : "string", 
+	                    "nativeName" : "fullname", 
+	                    "nativeType" : "string" 
+	                }, 
+	                "lastName" : { 
+	                    "type" : "string", 
+	                    "required" : true, 
+	                    "nativeName" : "lastname", 
+	                    "nativeType" : "string" 
+	                }, 
+	                "organization" : { 
+	                    "type" : "string", 
+	                    "required" : true, 
+	                    "nativeName" : "organization", 
+	                    "nativeType" : "string" 
+	                } 
+	            } 
+	        } 
+	    }, 
+	    "operationOptions" : { } 
+	}</pre></div></li><li class="step"><p>Verify that the following settings are correct.
+          </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>The value of <code class="literal">connectorHostRef : mysql</code> points
+             to the property <code class="literal">name</code> of 
+             <code class="filename">provisioner.openicf.connectorinfoprovider.json</code>. This 
+             indicates which connectorinfoprovider to use.
+             </p></li><li class="listitem"><p>The <code class="filename">bundleVersion : </code> must be
+             exactly the same as <code class="filename">openicf-scriptedsql-connector-.jar</code>.
+             on JCS <code class="literal">/bundles</code>. Unpack the <code class="literal">.jar</code>
+             file, open <code class="filename">META-INF/MANIFEST.MF</code>, and search for the
+             <code class="literal">Bundle-Version</code> property.
+             </p></li><li class="listitem"><p>The path to groovy scripts should be <code class="literal">createScriptFileName : 
+             /home/tester/openicf/tools/CreateScript.groovy</code>.
+             </p><p>For Windows, the path will follow Unix notation. For example the path 
+             could be <code class="literal">Program Files (x86)/openicf/tools/CreateScript.groovy</code>,
+             which in Windows notation would be 
+             <code class="literal">C:\Program Files (x86)\openicf\tools\CreateScript.groovy</code>.
+             </p></li><li class="listitem"><p>All instances of the connection setting must be properly set,
+             for example, <code class="literal">jdbcConnectionUrl : jdbc:mysql://10.0.0.2:3306/HRDB</code>.
+             </p></li></ul></div></li><li class="step"><p>Restart OpenIDM to verify that all of the configuration changes have
+          occurred. There should be no error message when OpenIDM is restarted. To check
+          run the following.
+          </p><div class="screen"><pre>src list</pre></div><p>This returns a list of installed modules, including the following:
+          </p><div class="screen"><pre>[  17] [active       ] org.forgerock.openidm.provisioner.openicf</pre></div><div class="note"><h3 class="title">Note</h3><p>The number may differ. Make sure to note the number returned.</p></div><p>When you have installed more connectors, there will be more OpenICF
+          modules. If the state of the module is active, the module is installed properly.
+          If the state is unsatisfied, then you have not configured it correctly and you
+          must check your configuration. You can also check the content of installed module 
+          (which could be handy if you have unsatisfied state and you want to see if the 
+          content is the same as in <code class="filename">*.json</code> &#8211; to verify that the 
+          configuration you just set was picked up). To list the content of the module 
+          use the following with the number returned from the previous step:
+          </p><div class="screen"><pre>scr info 17 &lt;your number&gt;</pre></div><div class="note"><h3 class="title">Note</h3><p>You can also check the <code class="filename">provisioner.openicf.connectorinfoprovider</code>
+           </p></div></li><li class="step"><p>Run reconciliation with the following command:
+          </p><div class="screen"><pre>$ curl --header "X-OpenIDM-Username: openidm-admin"  
+--header "X-OpenIDM-Password: openidm-admin"  --request POST 
+"http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemHrdb_managedUser"</pre></div><p>This will return a reconciliation id similar to the following:
+          </p><div class="screen"><pre>{"_id":"a5346543-db9a-4f8b-ba25-af2a1b576a54"}</pre></div></li><li class="step"><p>Check the internal repository (OrientDB or MySQL) to make sure that
+             the users were reconciled. For information about connecting to OrientDB,
+             see <a href="../../install-guide/index/chap-sample.html#before-you-begin-sample" class="link">
+             <em class="citetitle">Before You Begin</em></a> in the
+             <em class="citetitle">Installation Guide</em>. For information about using
+             MySQL as a repository, see <a href="../../install-guide/index/chap-repository.html" class="link">
+             <em class="citetitle">Installing a Repository For Production</em></a> in the
+             <em class="citetitle">Installation Guide</em>.
+             </p></li></ol></div></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="example-xml-jcs-reconciliation"></a>9.4.3.3.&nbsp;XML Example to Reconcile JCS Users</h4></div></div></div><p>This sample demonstrates using reconciliation of users created in an XML 
+      folder on a remote machine. The JCS provides a way for OpenIDM to pick up and 
+      synchronize the OpenIDM repository with the remote XML user repository.
+      </p><div class="procedure"><a name="d0e5237"></a><div class="procedure-title">Procedure&nbsp;9.9.&nbsp;Configuring JCS</div><ul class="procedure"><li class="step"><p>Copy the <code class="literal">openidm/samples/sample1/data</code> directory to
+          a location on the JCS machine.
+          </p></li></ul></div><div class="procedure"><a name="d0e5246"></a><div class="procedure-title">Procedure&nbsp;9.10.&nbsp;Configuring OpenIDM for the XML Example</div><ol class="procedure" type="1"><li class="step"><p>Start OpenIDM. You can ignore errors like <code class="literal">cannot
+          connect to database</code> and <code class="literal">cannot find jdbc driver</code>.
+          These errors will be fixed once OpenIDM has been configured and restarted.
+          </p></li><li class="step"><p>Copy the <code class="literal">openidm/samples/sample1/conf</code> directory
+          to <code class="literal">openidm/conf</code>. Overwrite any existing files.
+          </p><p>For Unix/Linux, enter the following in a terminal window.
+          </p><div class="screen"><pre>$ cd path/to/openidm
+$ cp -r ./samples/sample1/conf ./conf</pre></div><p>For Windows, enter the following on the command line.
+          </p><div class="screen"><pre>c:\&gt; cd path\to\openidm
+.\&gt; copy .\samples\sample1\conf .\conf</pre></div></li><li class="step"><p>Copy the <code class="filename">openidm/samples/provisioners/provisioner.openicf.connectorinfoprovider.jso</code>
+          to <code class="literal">openidm/conf</code>.
+          </p><div class="screen"><pre>$ cp . samples/provisioners/provisioner.openicf.connectorinfoprovider.json ./conf</pre></div></li><li class="step"><p>Edit the <code class="literal">provisioner.openicf.connectorinfoprovider.json</code>
+          to match your network setup. The following is an example of how it could look.
+          </p><div class="screen"><pre>{ 
+	    "connectorsLocation" : "connectors", 
+	    "remoteConnectorServers" : [ 
+	        { 
+	            "name" : "xml", 
+	            "host" : "10.0.0.2", 
+	            "port" : 8759, 
+	            "useSSL" : false, 
+	            "timeout" : 0, 
+	            "key" : "password" 
+	        } 
+	    ], 
+	}</pre></div></li><li class="step"><p>Edit the <code class="literal">provisioner.openicf-xml.json</code> in the 
+          <code class="literal">/conf</code> directory to read like the following.
+          </p><div class="screen"><pre>{
+    "name" : "xmlfile", 
+    "connectorRef" : { 
+        "connectorHostRef" : "xml", 
+        "bundleName" : "org.forgerock.openicf.connectors.file.openicf-xml-connector", 
+        "bundleVersion" : "",
+        "connectorName" : "com.forgerock.openicf.xml.XMLConnector" 
+    }, 
+    "producerBufferSize" : 100, 
+    "connectorPoolingSupported" : true, 
+    "poolConfigOption" : { 
+        "maxObjects" : 10, 
+        "maxIdle" : 10, 
+        "maxWait" : 150000, 
+        "minEvictableIdleTimeMillis" : 120000, 
+        "minIdle" : 1 
+    }, 
+    "operationTimeout" : { 
+        "CREATE" : -1, 
+        "TEST" : -1, 
+        "AUTHENTICATE" : -1, 
+        "SEARCH" : -1, 
+        "VALIDATE" : -1, 
+        "GET" : -1, 
+        "UPDATE" : -1, 
+        "DELETE" : -1, 
+        "SCRIPT_ON_CONNECTOR" : -1, 
+        "SCRIPT_ON_RESOURCE" : -1, 
+        "SYNC" : -1, 
+        "SCHEMA" : -1 
+    }, 
+    "configurationProperties" : { 
+        "xsdIcfFilePath" : "/Program files (x86)/openicf/data/
+        resource-schema-1.xsd", 
+        "xsdFilePath" : "/Program Files (x86)/openicf/data/
+        resource-schema-extension.xsd", 
+        "xmlFilePath" : "/Program Files (x86)/openicf/data/xmlConnectorData.xml" 
+    }, 
+    "objectTypes" : { 
+        "account" : { 
+            "$schema" : "http://json-schema.org/draft-03/schema", 
+            "id" : "__ACCOUNT__", 
+            "type" : "object", 
+            "nativeType" : "__ACCOUNT__", 
+            "properties" : { 
+                "description" : { 
+                    "type" : "string", 
+                    "nativeName" : "__DESCRIPTION__", 
+                    "nativeType" : "string" 
+                }, 
+                "firstname" : { 
+                    "type" : "string", 
+                    "nativeName" : "firstname", 
+                    "nativeType" : "string" 
+                }, 
+                "email" : { 
+                    "type" : "array", 
+                    "items" : { 
+                        "type" : "string", 
+                        "nativeType" : "string" 
+                    }, 
+                    "nativeName" : "email", 
+                    "nativeType" : "string" 
+                }, 
+                "__UID__" : { 
+                    "type" : "string", 
+                    "nativeName" : "__UID__" 
+                }, 
+                "password" : { 
+                    "type" : "string", 
+                    "required" : false, 
+                    "nativeName" : "__PASSWORD__", 
+                    "nativeType" : "JAVA_TYPE_GUARDEDSTRING", 
+                    "flags" : [ 
+                        "NOT_READABLE", 
+                        "NOT_RETURNED_BY_DEFAULT" 
+                    ] 
+                }, 
+                "name" : { 
+                    "type" : "string", 
+                    "required" : true, 
+                    "nativeName" : "__NAME__", 
+                    "nativeType" : "string" 
+                }, 
+                "lastname" : { 
+                    "type" : "string", 
+                    "required" : true, 
+                    "nativeName" : "lastname", 
+                    "nativeType" : "string" 
+                } 
+            } 
+        } 
+    }, 
+    "operationOptions" : { } 
+}</pre></div></li><li class="step"><p>Verify that the following settings are correct.
+          </p><div class="itemizedlist"><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>The value of <code class="literal">connectorHostRef : xml</code> points
+             to the property <code class="literal">name</code> of 
+             <code class="filename">provisioner.openicf.connectorinfoprovider.json</code>. This 
+             indicates which connectorinfoprovider to use.
+             </p></li><li class="listitem"><p>The <code class="filename">bundleVersion : </code> must be
+             exactly the same as <code class="filename">openicf-scriptedsql-connector-.jar</code>.
+             on JCS <code class="literal">/bundles</code>.
+             </p></li><li class="listitem"><p>The path to <code class="literal">xsdIcfFilePath : /Program files (x86)/openicf/data/resource-schema-1.xs</code>
+             </p></li></ul></div></li><li class="step"><p>Restart OpenIDM to verify that all of the configuration changes have
+          occurred. There should be no error message when OpenIDM is restarted.
+          To check, run the following command:</p><div class="screen"><pre>src list</pre></div><p>This returns a list of installed modules, including the following:
+          </p><div class="screen"><pre>[  17] [active       ] org.forgerock.openidm.provisioner.openicf </pre></div><div class="note"><h3 class="title">Note</h3><p>The number may differ. Make sure to note the number returned.</p></div><p>When you have installed more connectors, there will be more OpenIFC
+          modules. If the state of the module is active, the module is installed properly.
+          If the state is unsatisfied, then you have not configured it correctly and you
+          must check your configuration. You can also check the content of installed
+          modules. This can be useful if you have an unsatisfied state and you want to
+          check that the content is the same as in the <code class="filename">*.json</code>
+          file, to verify that the configuration change you made was picked up. To
+          list the content of the module run the following command, with the number
+          returned from the previous step:
+          </p><div class="screen"><pre>scr info 17 &lt;your number&gt;</pre></div><div class="note"><h3 class="title">Note</h3><p>You can also check the <code class="filename">provisioner.openicf.connectorinfoprovider</code>
+           </p></div></li><li class="step"><p>Run reconciliation with the following command.
+          </p><div class="screen"><pre>$ curl --header "X-OpenIDM-Username: openidm-admin" 
+--header "X-OpenIDM-Password: openidm-admin" --request POST 
+"http://localhost:8080/openidm/recon?_action=recon&amp;mapping=systemXmlfileAccounts_managedUser"</pre></div><p>This will return a reconciliation id similar to the following:
+          </p><div class="screen"><pre>{"_id":"a5346543-db9a-4f8b-ba25-af2a1b576a54"}</pre></div></li><li class="step"><p>Check the internal repository (OrientDB or MySQL) to make sure that
+             the users were reconciled. For information about connecting to OrientDB,
+             see <a href="../../install-guide/index/chap-sample.html#before-you-begin-sample" class="link">
+             <em class="citetitle">Before You Begin</em></a> in the
+             <em class="citetitle">Installation Guide</em>. For information about using
+             MySQL as a repository, see <a href="../../install-guide/index/chap-repository.html" class="link">
+             <em class="citetitle">Installing a Repository For Production</em></a> in the
+             <em class="citetitle">Installation Guide</em>.
+             </p></li></ol></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="configuring-ad-connector"></a>9.4.3.4.&nbsp;Configuring the Active Directory Connector</h4></div></div></div><p>A sample Active Directory Connector configuration file is provided 
+    in <code class="filename">opendim/samples/provisioners/provisioner.openicf-ad.json</code>. 
+    The following excerpt shows the configuration for the connector.
+    </p><pre class="brush: plain;">
+{
+    "connectorHostRef": "dotnet",
+    "connectorName":
+        "Org.IdentityConnectors.ActiveDirectory.ActiveDirectoryConnector",
+    "bundleName": "ActiveDirectory.Connector",
+    "bundleVersion": "1.0.0.6109"
+}</pre><p>The <code class="literal">connectorHostRef</code> must point by name to an
+   existing connector info provider configuration, that you store in
+   <code class="filename">openidm/conf/provisioner.openicf.connectorinfoprovider.json</code>.
+   The <code class="literal">connectorHostRef</code> property is required as the Active
+   Directory connector must be installed on a .NET connector server, which is
+   always "remote" relative to OpenIDM.</p><p>The following excerpt shows the configuration for the connector
+   info provider.</p><pre class="brush: plain;">
+{
+    "connectorsLocation": "connectors",
+    "remoteConnectorServers": [
+        {
+            "name": "dotnet",
+            "host": "10.0.0.10",
+            "port": 8759,
+            "useSSL": false,
+            "timeout": 0,
+            "key": "Passw0rd"
+        }
+    ]
+}</pre><p>The following excerpt shows typical configuration properties.</p><pre class="brush: plain;">
+{
+    "DirectoryAdminName": "EXAMPLE\\Administrator",
+    "DirectoryAdminPassword": "passw0rd",
+    "ObjectClass": "User",
+    "Container": "dc=example,dc=com",
+    "CreateHomeDirectory": true,
+    "LDAPHostName": "127.0.0.1",
+    "SearchChildDomains": false,
+    "DomainName": "example",
+    "SyncGlobalCatalogServer": null,
+    "SyncDomainController": null,
+    "SearchContext": "dc=example,dc=com"
+}</pre><div class="variablelist"><dl class="variablelist"><dt><span class="term">DirectoryAdminName</span></dt><dd><p>Account used to authenticate. This can be a
+      <code class="literal"><em class="replaceable"><code>domainname</code></em>\<em class="replaceable"><code>user</code></em></code>
+      combination, or simply the user name.</p></dd><dt><span class="term">DirectoryAdminPassword</span></dt><dd><p>Password used to authenticate</p></dd><dt><span class="term">ObjectClass</span></dt><dd><p>Object class for user objects</p></dd><dt><span class="term">Container</span></dt><dd><p>Base context for all searches</p></dd><dt><span class="term">CreateHomeDirectory</span></dt><dd><p>When <code class="literal">true</code>, create a home directory for new
+      users.</p></dd><dt><span class="term">LDAPHostName</span></dt><dd><p>Use to enforce connection to a particular Active Directory
+      server.</p></dd><dt><span class="term">SearchChildDomains</span></dt><dd><p>When set to <code class="literal">true</code> or <code class="literal">false</code>,
+      apply <code class="literal">SyncGlobalCatalogServer</code> and
+      <code class="literal">SyncDomainController</code> settings</p></dd><dt><span class="term">DomainName</span></dt><dd><p>Windows domain name</p></dd><dt><span class="term">SyncGlobalCatalogServer</span></dt><dd><p>Global catalog server to use when searching child domains</p></dd><dt><span class="term">SyncDomainController</span></dt><dd><p>Domain controller to use during synchronization when not searching
+      child domains</p></dd><dt><span class="term">SearchContext</span></dt><dd><p>Reserved for future use</p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h4 class="title"><a name="ad-powershell"></a>9.4.3.5.&nbsp;Using PowerShell Scripts With the Active Directory Connector</h4></div></div></div><p>The Active Directory connector supports PowerShell scripting. The 
+    following example shows a simple PowerShell script that is referenced in 
+    the connector configuration and can be called over the REST interface.
+    </p><p>This PowerShell script creates a new MS SQL user with a username 
+    that is specified when the script is called. The script sets the user's 
+    password to <code class="literal">Passw0rd</code> and, optionally, gives the user a 
+    role. Save this script as <code class="filename">openidm/script/createUser.ps1</code>.
+    </p><pre class="brush: plain;">
+    if ($loginName -ne $NULL) {
+	[System.Reflection.Assembly]::LoadWithPartialName('Microsoft.SqlServer.SMO') | Out-Null
+	$sqlSrv = New-Object ('Microsoft.SqlServer.Management.Smo.Server') ('WIN-C2MSQ8G1TCA')
+ 
+	$login = New-Object -TypeName ('Microsoft.SqlServer.Management.Smo.Login') ($sqlSrv, $loginName)
+	$login.LoginType = 'SqlLogin'
+	$login.PasswordExpirationEnabled = $false
+	$login.Create('Passw0rd')
+	#  The next two lines are optional, and to give the new login a server role, optional
+	$login.AddToRole('sysadmin')
+	$login.Alter()
+} else {
+	$Error_Message = [string]"Required variables 'loginName' is missing!"
+    Write-Error $Error_Message
+    throw $Error_Message
+}
+    </pre><p>Now edit the Active Directory connector configuration to reference 
+    the script. Add the following section to the connector configuration file 
+    (<code class="filename">opendim/conf/provisioner.openicf-ad.json</code>).</p><pre class="brush: plain;">
+"systemActions" : [   
+    {
+        "_scriptId" : "ConnectorScriptName",
+        "actions" : [
+            {
+                "systemType" : ".*ActiveDirectoryConnector",
+                "actionType" : "Shell",
+                "actionSource" : "@echo off \r\n echo %loginName%\r\n"
+            },
+            {
+                "systemType" : ".*ActiveDirectoryConnector",
+                "actionType" : "PowerShell",
+                "actionFile" : "script/createUser.ps1"
+            }
+        ]
+    }
+]   
+    </pre><p>To call the PowerShell script over the REST interface, use the 
+    following request, specifying the userName as input:</p><div class="screen"><pre>$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST
+ "http://localhost:8080/openidm/system/ActiveDirectory/account?_action=script&amp;_scriptId=ConnectorScriptName&amp;loginName=myUser"</pre></div></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="csv-file-connector"></a>9.4.4.&nbsp;CSV File Connector</h3></div></div></div><p>The CSV file connector often serves when importing users, either
+    for initial provisioning or for ongoing updates. When used continuously in
+    production, a CSV file serves as a change log, often containing only user
+    records that changed.</p><p>The following example shows an excerpt of the provisioner configuration.
+   The default connector-jar location is <code class="filename">openidm/connectors</code>.
+   Therefore the <code class="literal">connectorHostRef</code> must point to
+   <code class="literal">"#LOCAL"</code>.</p><pre class="brush: plain;">
+{
+  "connectorRef": {
+    "connectorHostRef": "#LOCAL",
+    "connectorName": "org.forgerock.openicf.csvfile.CSVFileConnector",
+    "bundleName":
+      "org.forgerock.openicf.connectors.csvfile-connector",
+    "bundleVersion": ""
+  }
+}</pre><p>The following excerpt shows required configuration properties.</p><pre class="brush: plain;">
+{
+    "configurationProperties": {
+        "filePath": "data/hr.csv",
+        "uniqueAttribute": "uid"
+    }
+}</pre><div class="variablelist"><p>The CSV file connector also supports a number of optional
+    configuration properties, in addition to the required properties.</p><dl class="variablelist"><dt><span class="term">encoding (optional)</span></dt><dd><p>Default: <code class="literal">"utf-8"</code></p></dd><dt><span class="term">fieldDelimiter (optional)</span></dt><dd><p>Default: <code class="literal">","</code></p></dd><dt><span class="term">filePath (required)</span></dt><dd><p>References the CSV file containing account entries</p></dd><dt><span class="term">multivalueDelimiter (optional)</span></dt><dd><p>Used with multi-valued attributes. Default:
+      <code class="literal">";"</code></p></dd><dt><span class="term">passwordAttribute (optional)</span></dt><dd><p>Attribute containing the password. Use when password-based
+      authentication is required.</p></dd><dt><span class="term">uniqueAttribute (required)</span></dt><dd><p>Primary key used for the CSV file</p></dd><dt><span class="term">usingMultivalue (optional)</span></dt><dd><p>Whether attributes can have multiple values. Default:
+      <code class="literal">false</code></p></dd></dl></div></div><div class="section"><div class="titlepage"><div><div><h3 class="title"><a name="scripted-sql-connector"></a>9.4.5.&nbsp;Scripted SQL Connector</h3></div></div></div><p>The Scripted SQL Connector uses customizable Groovy scripts to
+   interact with the database.</p><div class="itemizedlist"><p>The connector uses one script for each of the following actions
+    on the external database.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>Create</p></li><li class="listitem"><p>Delete</p></li><li class="listitem"><p>Search</p></li><li class="listitem"><p>Sync</p></li><li class="listitem"><p>Test</p></li><li class="listitem"><p>Update</p></li></ul></div><p>See the <code class="filename">openidm/samples/sample3/tools/</code> directory
+   for example scripts.</p><p>The scripted SQL connector runs with autocommit mode enabled by default. 
+   As soon as a statement is executed that modifies a table, the update is stored 
+   on disk and the change cannot be rolled back. This setting applies to all 
+   database actions (search, create, delete, test, synch, and update). 
+   You can disable autocommit in the connector configuration file 
+   (<code class="literal">conf/provisioner.openicf-scriptedsql.json</code>) by adding the 
+   <code class="literal">autocommit</code> property and setting it to 
+   <code class="literal">false</code>, for example:</p><pre class="brush: plain;">
+  "configurationProperties" : {
+        "host" : "localhost",
+        "port" : "3306",
+        ...
+        "database" : "HRDB",
+        "autoCommit" : false,
+        "reloadScriptOnExecution" : true,
+        "createScriptFileName" : "/path/to/openidm/tools/CreateScript.groovy",
+   </pre><p>If you require a traditional transaction with a manual commit for 
+   a specific script, you can disable autocommit mode in the script or scripts 
+   for each action that requires a manual commit.</p></div></div><div class="section"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="connector-wiz"></a>9.5.&nbsp;Creating Default Connector Configurations</h2></div></div></div><a class="indexterm" name="d0e5680"></a><p>Rather than creating provisioner files by hand, use the service that
+  OpenIDM exposes through the REST interface to create basic connector
+  configuration files named <code class="filename">provisioner-openicf-<em class="replaceable"><code>Connector
+  Name</code></em>.json</code> file.</p><div class="orderedlist"><p>You create a new connector configuration file in three stages.</p><ol class="orderedlist" type="1"><li class="listitem"><p>List available connectors.</p></li><li class="listitem"><p>Generate the core configuration.</p></li><li class="listitem"><p>Connect to the target system and generate the final
+   configuration.</p></li></ol></div><p>List available connectors using the following command.</p><div class="screen"><pre>$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request POST "http://localhost:8080/openidm/system?_action=CREATECONFIGURATION"</pre></div><div class="itemizedlist"><p>Available connectors are installed in
+   <code class="filename">openidm/connectors</code>. OpenIDM bundles the following
+   connectors.</p><ul class="itemizedlist" style="list-style-type: disc; "><li class="listitem"><p>csvfile</p></li><li class="listitem"><p>ldap</p></li><li class="listitem"><p>scriptedsql</p></li><li class="listitem"><p>xml</p></li></ul></div><p>The command above therefore should return the following output
+  (formatted here with lines folded to make it easier to read.)</p><pre class="brush: plain;">
+{
+  "connectorRef": [
+    {
+      "connectorName": "org.identityconnectors.ldap.LdapConnector",
+      "bundleName":
+        "org.forgerock.openicf.connectors.ldap-connector",
+      "bundleVersion": ""
+    },
+    {
+      "connectorName": "com.forgerock.openicf.xml.XMLConnector",
+      "bundleName":
+        "org.forgerock.openicf.connectors.file.openicf-xml-connector",
+      "bundleVersion": ""
+    },
+    {
+      "connectorHostRef":
+       "osgi:service/org.forgerock.openicf.framework.api.osgi.ConnectorManager",
+      "connectorName": "org.forgerock.openicf.connectors.scriptedsql.ScriptedSQLConnector",
+      "bundleName":
+       "org.forgerock.openicf.connectors.scriptedsql-connector",
+      "bundleVersion": ""
+    },
+    {
+      "connectorHostRef":
+       "osgi:service/org.forgerock.openicf.framework.api.osgi.ConnectorManager",
+      "connectorName": "org.forgerock.openicf.csvfile.CSVFileConnector",
+      "bundleName":
+       "org.forgerock.openicf.connectors.csvfile-connector",
+      "bundleVersion": ""
+    }
+  ]
+}</pre><p>To generate the core configuration, choose one of the available
+  connectors by copying JSON objects from the list into the body of the REST
+  command, as shown below for the XML connector.</p><div class="screen"><pre>$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ -d '{"connectorRef":
+ {"connectorName":"com.forgerock.openicf.xml.XMLConnector",
+ "bundleName":"org.forgerock.openicf.connectors.file.openicf-xml-connector",
+ "bundleVersion":""}}' 
+ --request POST "http://localhost:8080/openidm/system?_action=CREATECONFIGURATION"</pre></div><p>The command returns a core connector configuration. The core connector
+  configuration returned is not yet functional. It does not contain
+  system specific "configurationProperties" such as the host name and port for
+  web based connectors, or the "xmlFilePath" for the XML file based connectors
+  as can be seen below. In addition, the configuration returned does not
+  include complete "objectTypes" and "operationOptions" parts.</p><pre class="brush: plain;">
+{
+    "connectorRef": {
+        "connectorName": "com.forgerock.openicf.xml.XMLConnector",
+        "bundleName":
+            "org.forgerock.openicf.connectors.file.openicf-xml-connector",
+        "bundleVersion": ""
+    },
+    "poolConfigOption": {
+        "maxObjects": 10,
+        "maxIdle": 10,
+        "maxWait": 150000,
+        "minEvictableIdleTimeMillis": 120000,
+        "minIdle": 1
+    },
+    "resultsHandlerConfig": {
+        "enableNormalizingResultsHandler": true,
+        "enableFilteredResultsHandler": true,
+        "enableCaseInsensitiveFilter": false,
+        "enableAttributesToGetSearchResultsHandler": true
+    },
+    "operationTimeout": {
+        "CREATE": -1,
+        "UPDATE": -1,
+        "DELETE": -1,
+        "TEST": -1,
+        "SCRIPT_ON_CONNECTOR": -1,
+        "SCRIPT_ON_RESOURCE": -1,
+        "GET": -1,
+        "RESOLVEUSERNAME": -1,
+        "AUTHENTICATE": -1,
+        "SEARCH": -1,
+        "VALIDATE": -1,
+        "SYNC": -1,
+        "SCHEMA": -1
+    },
+    "configurationProperties": {
+        "xmlFilePath": null,
+        "xsdFilePath": null,
+        "xsdIcfFilePath": null
+    }
+}</pre><p>To generate the final configuration, add the missing
+  "configurationProperties" to the core configuration, and use the updated
+  core configuration as the body for the next command.</p><div class="screen"><pre>$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --data '{
+   "connectorRef" :
+      {
+         "connectorName" : "com.forgerock.openicf.xml.XMLConnector",
+         "bundleName" :
+             "org.forgerock.openicf.connectors.file.openicf-xml-connector",
+         "bundleVersion" : ""
+      },
+   "poolConfigOption" :
+      {
+         "maxObjects" : 10,
+         "maxIdle" : 10,
+         "maxWait" : 150000,
+         "minEvictableIdleTimeMillis" : 120000,
+         "minIdle" : 1
+      },
+   "resultsHandlerConfig" :
+      {
+         "enableNormalizingResultsHandler" : true,
+         "enableFilteredResultsHandler" : true,
+         "enableCaseInsensitiveFilter" : false,
+         "enableAttributesToGetSearchResultsHandler" : true
+      },
+   "operationTimeout" :
+      {
+         "CREATE" : -1,
+         "UPDATE" : -1,
+         "DELETE" : -1,
+         "TEST" : -1,
+         "SCRIPT_ON_CONNECTOR" : -1,
+         "SCRIPT_ON_RESOURCE" : -1,
+         "GET" : -1,
+         "RESOLVEUSERNAME" : -1,
+         "AUTHENTICATE" : -1,
+         "SEARCH" : -1,
+         "VALIDATE" : -1,
+         "SYNC" : -1,
+         "SCHEMA" : -1
+      },
+   "configurationProperties" :
+      {
+         "xsdIcfFilePath" : "samples/sample1/data/resource-schema-1.xsd",
+         "xsdFilePath" : "samples/sample1/data/resource-schema-extension.xsd",
+         "xmlFilePath" : "samples/sample1/data/xmlConnectorData.xml"
+      }
+ }'
+ --request POST "http://localhost:8080/openidm/system?_action=CREATECONFIGURATION"</pre></div><div class="note"><h3 class="title">Note</h3><p>Notice the single quotes around the argument to the
+   <code class="option">--data</code> option in the command above. For most UNIX shells,
+   single quotes around a string prevent the shell from executing the command
+   when encountering a newline in the content. You can therefore pass the
+   <code class="option">--data '...'</code> option on a single line or including line feeds.</p></div><p>OpenIDM attempts to read the schema, if available, from the external
+  resource in order to generate output. OpenIDM then iterates through schema
+  objects and attributes, creating JSON representations for "objectTypes" and
+  "operationOptions" for supported objects and operations.</p><pre class="brush: plain;">
+{
+    "connectorRef": {
+        "connectorHostRef": "#LOCAL",
+        "connectorName": "com.forgerock.openicf.xml.XMLConnector",
+        "bundleName":
+            "org.forgerock.openicf.connectors.file.openicf-xml-connector",
+        "bundleVersion": "-EA"
+    },
+    "poolConfigOption": {
+        "maxObjects": 10,
+        "maxIdle": 10,
+        "maxWait": 150000,
+        "minEvictableIdleTimeMillis": 120000,
+        "minIdle": 1
+    },
+    "resultsHandlerConfig": {
+        "enableNormalizingResultsHandler": true,
+        "enableFilteredResultsHandler": true,
+        "enableCaseInsensitiveFilter": false,
+        "enableAttributesToGetSearchResultsHandler": true
+    },
+    "operationTimeout": {
+        "CREATE": -1,
+        "UPDATE": -1,
+        "DELETE": -1,
+        "TEST": -1,
+        "SCRIPT_ON_CONNECTOR": -1,
+        "SCRIPT_ON_RESOURCE": -1,
+        "GET": -1,
+        "RESOLVEUSERNAME": -1,
+        "AUTHENTICATE": -1,
+        "SEARCH": -1,
+        "VALIDATE": -1,
+        "SYNC": -1,
+        "SCHEMA": -1
+    },
+    "configurationProperties": {
+        "xmlFilePath": "samples/sample1/data/xmlConnectorData.xml",
+        "xsdFilePath": "samples/sample1/data/resource-schema-extension.xsd",
+        "xsdIcfFilePath": "samples/sample1/data/resource-schema-1.xsd"
+    },
+    "objectTypes": {
+        "OrganizationUnit": {
+            "...": "..."
+        },
+        "__GROUP__": {
+            "$schema": "http://json-schema.org/draft-03/schema",
+            "id": "__GROUP__",
+            "type": "object",
+            "nativeType": "__GROUP__",
+            "properties": {
+                "__DESCRIPTION__": {
+                    "type": "string",
+                    "required": true,
+                    "nativeName": "__DESCRIPTION__",
+                    "nativeType": "string"
+                },
+                "__NAME__": {
+                    "type": "string",
+                    "required": true,
+                    "nativeName": "__NAME__",
+                    "nativeType": "string"
+                }
+            }
+        },
+        "__ACCOUNT__": {
+            "$schema": "http://json-schema.org/draft-03/schema",
+            "id": "__ACCOUNT__",
+            "type": "object",
+            "nativeType": "__ACCOUNT__",
+            "properties": {
+                "firstname": {
+                    "type": "string",
+                    "nativeName": "firstname",
+                    "nativeType": "string"
+                },
+                "__DESCRIPTION__": {
+                    "type": "string",
+                    "nativeName": "__DESCRIPTION__",
+                    "nativeType": "string"
+                },
+                "__UID__": {
+                    "type": "string",
+                    "nativeName": "__UID__",
+                    "nativeType": "string"
+                },
+                "__NAME__": {
+                    "type": "string",
+                    "required": true,
+                    "nativeName": "__NAME__",
+                    "nativeType": "string"
+                }
+            }
+        }
+    },
+    "operationOptions": {
+        "CREATE": {
+            "objectFeatures": {
+                "OrganizationUnit": {
+                    "...": "..."
+                },
+                "__GROUP__": {
+                    "...": "..."
+                },
+                "__ACCOUNT__": {
+                    "denied": false,
+                    "onDeny": "DO_NOTHING",
+                    "operationOptionInfo": {
+                        "$schema": "http://json-schema.org/draft-03/schema",
+                        "id": "FIX_ME",
+                        "type": "object",
+                        "properties": {
+                            "...": "..."
+                        }
+                    }
+                }
+            }
+        },
+        "UPDATE": {
+            "objectFeatures": {
+                "__ACCOUNT__": {
+                    "denied": false,
+                    "onDeny": "DO_NOTHING",
+                    "operationOptionInfo": {
+                        "$schema": "http://json-schema.org/draft-03/schema",
+                        "id": "FIX_ME",
+                        "type": "object",
+                        "properties": {
+                            "...": "..."
+                        }
+                    }
+                }
+            }
+        }
+    }
+}</pre><p>As OpenIDM produces a full property set for all attributes and all
+  object types in the schema from the external resource, the resulting
+  configuration can be large. For an LDAP server, OpenIDM can generate a
+  configuration containing several tens of thousands of lines, for example.
+  You might therefore want to reduce the schema to a minimum on the external
+  resource before you run the final command.</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="chap-logs.html">Prev</a>&nbsp;</td><td width="20%" align="center">&nbsp;</td><td width="40%" align="right">&nbsp;<a accesskey="n" href="chap-synchronization.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter&nbsp;8.&nbsp;Configuring Server Logs&nbsp;</td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top">&nbsp;Chapter&nbsp;10.&nbsp;Configuring Synchronization</td></tr></table></div>
+</html>

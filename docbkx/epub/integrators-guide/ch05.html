@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 5. Configuring OpenIDM</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-configuration"/>Chapter 5. Configuring OpenIDM</h1></div></div></div><p>OpenIDM configuration is split between <code class="filename">.properties</code> and container
+ configuration files, and also dynamic configuration objects. The majority
+ of OpenIDM configuration files are stored under
+ <code class="filename">openidm/conf/</code>, as described in the appendix listing the
+ <span class="olink"><em class="citetitle">File
+ Layout</em></span>.</p><p>OpenIDM stores configuration objects in its internal repository.
+ You can manage the configuration by using either the REST access to the
+ configuration objects, or by using the JSON file based views.</p><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="configuration-objects"/>5.1. OpenIDM Configuration Objects</h1></div></div></div><a id="d0e2146" class="indexterm"/><a id="d0e2151" class="indexterm"/><p>OpenIDM exposes internal configuration objects in JSON format.
+      Configuration elements can be either single instance or multiple
+      instance for an OpenIDM installation.</p><div class="itemizedlist"><a id="single-instance-configuration-objects"/><p class="title"><strong>Single Instance Configuration Objects</strong></p><p>Single instance configuration objects correspond to services that have
+   at most one instance per installation.</p><p>JSON file views of these configuration objects are named
+   <code class="filename"><em class="replaceable"><code>object-name</code></em>.json</code>.</p><ul class="itemizedlist"><li class="listitem"><p>The <code class="literal">audit</code> configuration specifies how audit
+    events are logged.</p></li><li class="listitem"><p>The <code class="literal">authentication</code> configuration controls
+    REST access.</p></li><li class="listitem"><p>The <code class="literal">endpoint</code> configuration controls any custom
+    REST endpoints.</p></li><li class="listitem"><p>The <code class="literal">managed</code> configuration defines managed
+          objects and their schemas.</p></li><li class="listitem"><p>The <code class="literal">policy</code> configuration defines the policy
+      validation service.</p></li><li class="listitem"><p>The <code class="literal">process access</code> configuration defines access
+      to any configured workflows.</p></li><li class="listitem"><p>The <code class="literal">repo.<em class="replaceable"><code>repo-type</code></em></code>
+    configuration such as <code class="literal">repo.orientdb</code> or
+    <code class="literal">repo.jdbc</code> configures the internal repository.</p></li><li class="listitem"><p>The <code class="literal">router</code> configuration specifies filters to
+    apply for specific operations.</p></li><li class="listitem"><p>The <code class="literal">sync</code> configuration defines the mappings that
+    OpenIDM uses when synchronizing and reconciling managed objects.</p></li><li class="listitem"><p>The <code class="literal">ui</code> configuration defines the configurable
+       aspects of the default user interface.</p></li><li class="listitem"><p>The <code class="literal">workflow</code> configuration defines the
+       configuration of the workflow engine.</p></li></ul></div><div class="itemizedlist"><a id="multiple-instance-configuration-objects"/><p class="title"><strong>Multiple Instance Configuration Objects</strong></p><p>Multiple instance configuration objects correspond to services that
+   can have many instances per installation. Configuration objects are named
+   <code class="literal"><em class="replaceable"><code>objectname</code></em>/<em class="replaceable"><code>instancename</code></em></code>,
+   for example, <code class="filename">provisioner.openicf/xml</code>.</p><p><span class="emphasis"><em>JSON file</em></span> views of these configuration objects 
+   are named <code class="filename"><em class="replaceable"><code>objectname</code></em>-<em class="replaceable"><code>instancename</code></em>.json</code>, for example,
+   <code class="filename">provisioner.openicf-xml.json.</code></p><ul class="itemizedlist"><li class="listitem"><p>Multiple <code class="literal">schedule</code> configurations can run
+    reconciliations and other tasks on different schedules.</p></li><li class="listitem"><p>Multiple <code class="literal">provisioner.openicf</code> configurations
+    correspond to the resources connected to OpenIDM.</p></li></ul></div></div></div></body></html>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>5.6. Adding Custom Endpoints</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="adding-custom-endpoints"/>5.6. Adding Custom Endpoints</h1></div></div></div><p>You can customize OpenIDM to meet the specific requirements of your 
+    deployment by adding your own RESTful endpoints. Endpoints are configured 
+    in files named <code class="filename">conf/endpoint-<em class="replaceable"><code>name</code></em>.json</code>,
+    where <em class="replaceable"><code>name</code></em> generally describes the purpose of the 
+    endpoint.</p><p>A sample custom endpoint configuration is provided at 
+    <code class="filename">openidm/samples/customendpoint</code>. The sample includes 
+    two files:</p><table border="0" summary="Simple list" class="simplelist"><tr><td><code class="filename">conf/endpoint-echo.json</code>, which provides the 
+      configuration for the endpoint.</td></tr><tr><td><code class="filename">script/echo.js</code>, which is launched when the 
+      endpoint is accessed.</td></tr></table><p>The structure of an endpoint configuration file is as follows:</p><pre class="programlisting">
+{ 
+  "context" : "endpoint/echo", 
+  "type" : "text/javascript", 
+  "file" : "script/echo.js" 
+}    
+    </pre><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">"context"</code></span></dt><dd><p>The URL context under which the endpoint is registered. 
+          Currently this <span class="emphasis"><em>must</em></span> be under 
+          <code class="literal">endpoint/</code>. An endpoint registered under the 
+          context <code class="literal">endpoint/echo</code> is addressable over REST at 
+          <code class="literal">http://localhost:8080/openidm/endpoint/echo</code> and 
+          with the internal resource API, for example 
+          <code class="literal">openidm.read("endpoint/echo")</code>.</p></dd><dt><span class="term"><code class="literal">"type"</code></span></dt><dd><p>The type of implementation. Currently only 
+          <code class="literal">"text/javascript"</code> is supported.</p></dd><dt><span class="term"><code class="literal">"source"</code> or <code class="literal">"file</code></span></dt><dd><p>The actual script, inline, or a pointer to the file that 
+          contains the script. The sample script, 
+          (<code class="filename">samples/customendpoint/script/echo.js</code>) simply 
+          returns the HTTP request when a request is made on that endpoint.
+          </p></dd></dl></div><p>The endpoint script has a <code class="literal">request</code> variable 
+    available in its scope. The request structure carries all the information 
+    about the request, and includes the following properties:</p><div class="variablelist"><dl class="variablelist"><dt><span class="term"><code class="literal">id</code></span></dt><dd><p>The local ID, without the <code class="literal">endpoint/</code> prefix, 
+        for example, <code class="literal">echo</code>.</p></dd><dt><span class="term"><code class="literal">method</code></span></dt><dd><p>The requested operation, that is, <code class="literal">create</code>, 
+          <code class="literal">read</code>, <code class="literal">update</code>, 
+          <code class="literal">delete</code>, <code class="literal">patch</code>, 
+          <code class="literal">query</code> or <code class="literal">action</code>.</p></dd><dt><span class="term"><code class="literal">params</code></span></dt><dd><p>The parameters that are passed in. For example, for an HTTP GET 
+         with <code class="literal">?param=x</code>, the request contains 
+         <code class="literal">"params":{"param":"x"}</code>.</p></dd><dt><span class="term"><code class="literal">parent</code></span></dt><dd><p>Provides the context for the invocation, including headers and 
+          security.</p><p>Note that the interface for this context is still evolving and 
+          may change in a future release.</p></dd></dl></div><p>A script implementation should check and reject requests for methods 
+    that it does not support. For example, the following implementation 
+    supports only the <code class="literal">read</code> method:</p><pre class="programlisting">
+if (request.method == "read") {
+    ...
+} else {
+    throw "Unsupported operation: " + request.method;
+}
+    </pre><p>The final statement in the script is the return value. Unlike for 
+    functions, at this global scope there is no <code class="literal">return</code> 
+    keyword. In the following example, the value of the last statement 
+    (<code class="literal">x</code>) is returned.</p><pre class="programlisting">
+var x = "Sample return"
+functioncall();
+x
+    </pre><p>The following example uses the sample provided in 
+    <code class="literal">openidm/samples/customendpoint</code> and shows the complete 
+    request structure, which is returned by the query.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ "http://localhost:8080/openidm/endpoint/echo?param=x"
+{
+  "type": "resource",
+  "uuid": "21c5ddc6-a66e-464e-9fa4-9b777505799e",
+  "params": {
+    "param": "x"
+  },
+  "method": "query",
+  "parent": {
+    "path": "/openidm/endpoint/echo",
+    "headers": {
+      "Accept": "*/*",
+      "User-Agent": "curl/7.21.4 ... OpenSSL/0.9.8r zlib/1.2.5",
+      "Authorization": "Basic b3BlbmlkbS1hZG1pbjpvcGVuaWRtLWFkbWlu",
+      "Host": "localhost:8080"
+    },
+    "query": {
+      "param": "x"
+    },
+    "method": "GET",
+    "parent": {
+      "uuid": "bec97cbf-8618-42f8-a841-9f5f112538e9",
+      "parent": null,
+      "type": "root"
+    },
+    "type": "http",
+    "uuid": "7fb3e0d9-5f56-4b15-b710-28f2147cf4b4",
+    "security": {
+      "openidm-roles": [
+        "openidm-admin",
+        "openidm-authorized"
+      ],
+      "username": "openidm-admin",
+      "userid": {
+        "component": "internal/user",
+        "id": "openidm-admin"
+      }
+    }
+  },
+  "id": "echo"
+} 
+    </pre><p>You must protect access to any custom endpoints by configuring the 
+    appropriate authorization for those contexts. For more information, see 
+    the <span class="olink">
+    <em class="citetitle">Authorization</em></span> section.</p></div></body></html>

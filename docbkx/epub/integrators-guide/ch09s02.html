@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>9.2. Accessing Remote Connectors</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="connector-info-provider-conf"/>9.2. Accessing Remote Connectors</h1></div></div></div><a id="d0e3600" class="indexterm"/><p>When you configure remote connectors, you must use the connector info 
+  provider service to connect through remote connector servers. The configuration is
+  stored in the configuration file,
+  <code class="filename">openidm/conf/provisioner.openicf.connectorinfoprovider.json</code>.
+  A sample can be found under <code class="filename">openidm/samples/provisioners/</code>. 
+  To use the file, edit it as required, and then copy it to the 
+  <code class="filename">openidm/conf</code> directory.</p><p>The connector info provider service takes the following configuration:</p><pre class="programlisting">
+{
+  "connectorsLocation"     : <em class="replaceable"><code>string</code></em>,
+  "remoteConnectorServers" : [<em class="replaceable"><code>remoteConnectorServer objects</code></em>]
+}</pre><div class="variablelist"><p class="title"><strong>Connector Info Provider Properties</strong></p><dl class="variablelist"><dt><span class="term">connectorsLocation</span></dt><dd><p>string, optional</p><p>Specifies the directory where the OpenICF connectors are located. The
+     default location is <code class="filename">openidm/connectors</code>.
+     </p></dd><dt><span class="term"><a class="link" href="ch09s02.html#remote-connector-server-object-properties" title="Remote Connector Server Properties">remoteConnectorServers</a></span></dt><dd><p>array of RemoteConnectorServer objects, optional</p><p>A list of remote connector servers managed by this service.</p></dd></dl></div><div class="variablelist"><a id="remote-connector-server-object-properties"/><p class="title"><strong>Remote Connector Server Properties</strong></p><p>The following example shows a <code class="literal">remoteConnectorServer</code>
+  object configuration.</p><pre class="programlisting">
+{
+  "name"               : "testServer",
+  "host"               : "127.0.0.1",
+  "port"               : 8759,
+  "heartbeatInterval"  : 60,
+  "useSSL"             : false,
+  "timeout"            : 0,
+  "key"                : "changeit",
+  "trustManagers"      :
+    [
+       "X509TrustManager",
+       "BlindTrustManager"
+    ]
+}</pre><p>OpenIDM supports the following remote connector server object
+  properties.</p><dl class="variablelist"><dt><span class="term">name</span></dt><dd><p>string, required</p><p>The name of the remote connector server object. Used to identify the
+    remote connector server in connector reference objects.</p></dd><dt><span class="term">host</span></dt><dd><p>string, required</p><p>Remote host to connect to.</p></dd><dt><span class="term">port</span></dt><dd><p>string, optional</p><p>
+     Remote port to connect to. Default value: 8759</p></dd><dt><span class="term">heartbeatInterval</span></dt><dd><p>integer, optional</p><p>Specifies the interval, in seconds, at which heartbeat packets are 
+    transmitted. If the connector server is unreachable, based on this heartbeat 
+    interval, all services that use the connector server are made unavailable 
+    until the connector server can be reached again. Default value: 60</p></dd><dt><span class="term">useSSL</span></dt><dd><p>boolean, optional</p><p>Specifies whether or not to use SSL to connect. Default value:
+    <code class="literal">false</code></p></dd><dt><span class="term">timeout</span></dt><dd><p>integer, optional</p><p>Specifies the timeout (in milliseconds) to use for the connection.
+    Default value: 0</p></dd><dt><span class="term">key</span></dt><dd><p>string, required</p><p>The secret key to use to authenticate to the remote connector
+    server.</p></dd><dt><span class="term">trustManagers</span></dt><dd><p>not specified</p><p>Not implemented yet. The service uses the default JVM
+    <code class="literal">TrustManager</code>.</p></dd></dl></div></div></body></html>

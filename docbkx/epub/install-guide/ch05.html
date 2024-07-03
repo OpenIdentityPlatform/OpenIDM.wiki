@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Chapter 5. Removing and Moving OpenIDM Software</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div xml:lang="en" class="chapter"><div class="titlepage"><div><div><h1 class="title"><a id="chap-uninstall"/>Chapter 5. Removing and Moving OpenIDM Software</h1></div></div></div><a id="d0e2588" class="indexterm"/><p>This chapter shows you how to uninstall OpenIDM software and to move 
+ an existing install to a different location.</p><div class="procedure"><a id="d0e2593"/><p class="title"><strong>Procedure 5.1. To Remove OpenIDM Software</strong></p><ol class="procedure"><li class="step"><p>Stop OpenIDM services if they are running, by entering
+   <code class="literal">shutdown</code> at the <code class="literal">-&gt;</code> prompt either
+   on the command line, or on the System Information tab of the Felix
+   console.</p><pre class="screen">-&gt; shutdown</pre></li><li class="step"><p>Remove the file system directory where you installed OpenIDM
+   software.</p><pre class="screen">$ rm -rf /path/to/openidm</pre></li><li class="step"><p>If you use a JDBC database for the internal repository, you can
+   drop the <code class="literal">openidm</code> database.</p></li></ol></div><div class="procedure"><a id="d0e2620"/><p class="title"><strong>Procedure 5.2. To Move OpenIDM Software</strong></p><p>If you want to move OpenIDM to a different directory, you do not have 
+ to uninstall and reinstall. To move an existing OpenIDM instance, follow these 
+ steps:</p><ol class="procedure"><li class="step"><p>Shutdown OpenIDM, as described in <span class="olink">
+     <em class="citetitle">To Stop the OpenIDM Services</em></span>.</p></li><li class="step"><p>Remove the <code class="filename">felix-cache</code> directory.</p><pre class="screen">$ cd path/to/openidm
+$ rm -rf felix-cache
+     </pre></li><li class="step"><p>Move the files.</p><pre class="screen">
+$ mv path/to/openidm path/to/new-openidm</pre></li><li class="step"><p>Start OpenIDM in the new location.</p><pre class="screen">$ cd path/to/new-openidm
+$ ./startup.sh
+     </pre></li></ol></div></div></body></html>

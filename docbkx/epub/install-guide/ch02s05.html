@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"><head><title>2.5. Adding Users in a Resource</title><meta name="generator" content="DocBook XSL Stylesheets V1.79.1"/></head><body><div class="section"><div class="titlepage"><div><div><h1 class="title"><a id="sample-adding-users-resource"/>2.5. Adding Users in a Resource</h1></div></div></div><p>Add a user to the source connector XML data file to see reconciliation
+  in action. During the next reconciliation, OpenIDM finds the new user in the
+  source connector, and creates the user in the local repository. To add the
+  user, copy the following XML into
+  <code class="filename">openidm/samples/sample1/data/xmlConnectorData.xml</code>.</p><pre class="programlisting">&lt;ri:__ACCOUNT__&gt;
+    &lt;icf:__UID__&gt;tmorris&lt;/icf:__UID__&gt;
+    &lt;icf:__NAME__&gt;tmorris@example.com&lt;/icf:__NAME__&gt;
+    &lt;ri:password&gt;TestPassw0rd#&lt;/ri:password&gt;
+    &lt;ri:firstname&gt;Toni&lt;/ri:firstname&gt;
+    &lt;ri:lastname&gt;Morris&lt;/ri:lastname&gt;
+    &lt;ri:email&gt;tmorris@example.com&lt;/ri:email&gt;
+    &lt;ri:mobileTelephoneNumber&gt;1234567&lt;/ri:mobileTelephoneNumber&gt;
+    &lt;ri:securityQuestion&gt;1&lt;/ri:securityQuestion&gt;
+    &lt;ri:securityAnswer&gt;Some security answer&lt;/ri:securityAnswer&gt;
+    &lt;ri:roles&gt;openidm-authorized&lt;/ri:roles&gt;
+    &lt;icf:__DESCRIPTION__&gt;Created By XML1&lt;/icf:__DESCRIPTION__&gt;
+ &lt;/ri:__ACCOUNT__&gt;</pre><p>Run reconciliation again, as described in the section on <a class="link" href="ch02s03.html" title="2.3. Running Reconciliation"><em class="citetitle">Running
+  Reconciliation</em></a>. After reconciliation has run, query the
+  local repository to see the new user appear in the list of all users under
+  <code class="literal">http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids</code>.</p><pre class="screen">$ curl
+ --header "X-OpenIDM-Username: openidm-admin"
+ --header "X-OpenIDM-Password: openidm-admin"
+ --request GET
+ http://localhost:8080/openidm/managed/user/?_queryId=query-all-ids
+ 
+{
+ "query-time-ms":1,
+ "result":[{
+    "_id":"joe",
+    "_rev":"0"
+    },{
+    "_id":"bjensen",
+    "_rev":"0"
+    },{
+    "_id":"scarter",
+    "_rev":"0"
+    },{
+    "_id":"tmorris",
+    "_rev":"0"
+    }],
+ "conversion-time-ms":0
+ }
+ </pre><p>Also look at the reconciliation audit log,
+  <code class="filename">openidm/audit/recon.csv</code> to see what took place during
+  reconciliation. This formatted excerpt from the log covers the two
+  reconciliation runs done in this sample.</p><pre class="programlisting">
+"_id",  "action",...,"reconId","situation","sourceObjectId",                "targetObjectId","timestamp";
+"7e...","CREATE",...,"486...", "ABSENT",   "system/xmlfile/account/bjensen","managed/user/bjensen",...;
+"1a...","CREATE",...,"486...", "ABSENT",   "system/xmlfile/account/scarter","managed/user/scarter",...;
+"47...","IGNORE",...,"486...", "UNQUALIFIED",""            ,...,            "managed/user/joe",...;
+"33...","UPDATE",...,"aa9...", "CONFIRMED","system/xmlfile/account/bjensen","managed/user/bjensen",...;
+"1d...","UPDATE",...,"aa9...", "CONFIRMED","system/xmlfile/account/scarter","managed/user/scarter",...;
+"0e...","CREATE",...,"aa9...", "ABSENT",   "system/xmlfile/account/tmorris","managed/user/tmorris",...;
+"23...","IGNORE",...,"aa9...", "UNQUALIFIED","",...,                        "managed/user/joe",...;
+</pre><p>The important fields in the audit log are the action, the situation,
+  the source <code class="literal">sourceObjectId</code>, and the target
+  <code class="literal">targetObjectId</code>. For each object in the source,
+  reconciliation results in a situation that leads to an action on the
+  target.</p><p>In the first reconciliation run (the abbreviated
+  <code class="literal">reconID</code> is shown as <code class="literal">486...</code>), the source
+  object does not exist in the target, resulting in an ABSENT situation and an
+  action to CREATE the object in the target. The object created earlier in the
+  target does not exist in the source, and so is IGNORED.</p><p>In the second reconciliation run (the abbreviated
+  <code class="literal">reconID</code> is shown as <code class="literal">aa9...</code>), after you
+  added a user to the source XML, OpenIDM performs an UPDATE on the user objects
+  <code class="literal">bjensen</code> and <code class="literal">scarter</code> that already exist 
+  in the target, in this case changing the internal ID. OpenIDM performs a CREATE 
+  on the target for the new user (<code class="literal">tmorris</code>).</p><p>You configure the action that OpenIDM takes based on an object's
+  situation in the configuration file, <code class="filename">conf/sync.json</code>.
+  For the list of all possible situations and actions, see the <span class="olink"><em class="citetitle">Configuring Synchronization</em></span> chapter in the
+  <em class="citetitle">Integrator's Guide</em>.</p><p>For details on auditing, see the <span class="olink"><em class="citetitle">Using Audit Logs</em></span> chapter in the
+  <em class="citetitle">Integrator's Guide</em>.</p></div></body></html>
