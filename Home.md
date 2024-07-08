@@ -1,7 +1,7 @@
 ### [README](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md)
 * [OpenIDM License](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/LICENSE.md)
 * [OpenIDM Downloads](https://github.com/OpenIdentityPlatform/OpenIDM/releases) 
-* [OpenIDM Support](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md#support-and-mailing-list-information)
+* [OpenIDM Support](https://github.com/OpenIdentityPlatform/OpenIDM/blob/master/README.md#support)
 * [OpenIDM Bug tracking](https://github.com/OpenIdentityPlatform/OpenIDM/issues)
 * [OpenIDM Contributing](https://github.com/OpenIdentityPlatform/OpenIDM/pulls)
 
