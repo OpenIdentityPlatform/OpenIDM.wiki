@@ -1,3 +1,4 @@
+OpenIDM Installation Guide https://doc.openidentityplatform.org/openidm/install-guide
 > [pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/pdf/OpenIDM-Install-Guide.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/epub/OpenIDM-Install-Guide.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/html/install-guide.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/xhtml/install-guide.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/webhelp/install-guide.zip)
 
 OpenIDM-4.5 Installation Guide https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Install-Guide.pdf
