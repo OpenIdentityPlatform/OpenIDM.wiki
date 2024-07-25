@@ -257,7 +257,7 @@ As you can see, OpenIDM supports a robust password policy. You can modify the ru
 * Password expiration dates
 * Password histories, to prevent password reuse
 
-For more information, see **Managing Passwords** in the [[Integrator's Guide].
+For more information, see **Managing Passwords** in the [[Integrator's Guide]].
 
 ## Connecting to Remote Data Stores
 
