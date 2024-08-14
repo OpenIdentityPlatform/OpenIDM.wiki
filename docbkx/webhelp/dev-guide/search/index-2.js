@@ -1,4 +1,5 @@
 //Auto generated index for searching by xsl-webhelpindexer for DocBook Webhelp.# Kasun Gajasinghe, University of Moratuwa
+w["example."]="28*1";
 w["examples:"]="28*1";
 w["example "]="28*4";
 w["except"]="41*1";
