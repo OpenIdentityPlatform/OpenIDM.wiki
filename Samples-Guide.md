@@ -3,9 +3,11 @@ OpenIDM 4.5 Samples Guide
 
 OpenIDM [samples](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples)
 
-# [audit-jms-sample](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/audit-jms-sample)                 
+# [audit-jms-sample](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/audit-jms-sample) JMS Audit Sample - Show Audit Events Published on a JMS Topic                 
 
-JMS Audit Sample - Show Audit Events Published on a JMS Topic.                                                                                                                                                                                                                                                                                                                                                 
+This sample is copied from [sample1](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/sample1) and adds the usage of the JMS Audit Event Handler.
+
+This sample will provide instructions to utilize an instance of [Apache ActiveMQ](http://activemq.apache.org/). Follow the instructions [here](http://activemq.apache.org/getting-started.html#GettingStarted-StartingActiveMQStartingActiveMQ) to start ActiveMQ.                                                                                                                                                                                                                                                                                                                                                 
 
 # [audit-sample](https://github.com/OpenIdentityPlatform/OpenIDM/tree/master/openidm-zip/src/main/resources/samples/audit-sample)                         
 
