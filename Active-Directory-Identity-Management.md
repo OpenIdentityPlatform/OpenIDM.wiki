@@ -13,7 +13,7 @@ Change the configuration values to match your environment:
 
 In the administrator console select Configure -> Connectors. In the list select AD LDAP Connector and set the settings according to the following table 
 
-![OpenID LDAP Active Directory Connector.png](images/openidm-ad/0-openidm-ad-connector.png)
+![OpenID LDAP Active Directory Connector.png](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/0-openidm-ad-connector.png)
 
 | Setting | Description | Example value |
 | --- | --- | --- |
@@ -61,19 +61,19 @@ Also, to synchronize passwords from OpenIDM, add the `password` field after the 
 
 In the UI, in the AD Connector settings at the top right, click the three-dot button and select Data (account). A list of Active Directory accounts will appear
 
-![OpenIDM Active Directory Connector Data Account](images/openidm-ad/1-openidm-ad-data-account.png)
+![OpenIDM Active Directory Connector Data Account](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/1-openidm-ad-data-account.png)
 
-![OpenIDM Active Directory Connector Data Account List](images/openidm-ad/2-openidm-ad-data-account-list.png)
+![OpenIDM Active Directory Connector Data Account List](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/2-openidm-ad-data-account-list.png)
 
 ## OpenIDM and Active Directory Accounts Synchronization Configuration
 
 In the administrator console, select Configure → Mappings. Click the New Mapping button.
 
-![OpenIDM Mappings](images/openidm-ad/3-openidm-mappings.png)
+![OpenIDM Mappings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/3-openidm-mappings.png)
 
 Into the source resource add Managed Object → user. Into the target resource add Connectors → ad. 
 
-![OpenIDM User AD Mapping](images/openidm-ad/4-openidm-user-ad-mapping.png)
+![OpenIDM User AD Mapping](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/4-openidm-user-ad-mapping.png)
 
 And click the Create mapping button
 
@@ -98,7 +98,7 @@ On the Behaviors tab, under Policies, select Default Actions and click the Save 
 
 OpenIDM can generate a random password and send it to email. To configure this in the administrator console, go to Configure → System Preferences → Email. Enter the SMTP server settings and click Save
 
-![OpenIDM Email SMPT Settings](images/openidm-ad/5-openidm-email-settings.png)
+![OpenIDM Email SMPT Settings](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/5-openidm-email-settings.png)
 
 # Testing the Solution
 
@@ -106,7 +106,7 @@ OpenIDM can generate a random password and send it to email. To configure this i
 
 Now that we have configured the connection to the Active Directory and synchronization between OpenIDM and AD accounts, let's test how the solution works. In the administrator console, select Manage → User and create a new account by clicking the New User button. Fill in the attributes of the new user and click Save.
 
-![OpenIDM new IDM user](images/openidm-ad/6-openidm-new-idmuser.png)
+![OpenIDM new IDM user](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/6-openidm-new-idmuser.png)
 
 You can also create an account using OpenIDM REST API
 
@@ -182,7 +182,7 @@ dn: CN=idmUser,CN=Users,DC=example,DC=org
 
 If you want to set a random password for Active Directory, go to the Password tab and click the Email Random Password button.
 
-![OpenIDM Email Random Password](images/openidm-ad/7-openidm-email-random-password.png)
+![OpenIDM Email Random Password](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/7-openidm-email-random-password.png)
 
 Or with a POST request to the API
 
@@ -215,7 +215,7 @@ A new password will be generated and sent to the user by Email. The same passwor
 
 In the Administrator Console, go to Manage → User. Select an account and click Delete.
 
-![OpenIDM Delete Account](images/openidm-ad/8-openidm-delete-account.png)
+![OpenIDM Delete Account](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/images/openidm-ad/8-openidm-delete-account.png)
 
 In the pop-up dialog box, click the Ok button.
 
