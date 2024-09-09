@@ -124,7 +124,7 @@ $(document).ready(function () {
      * then show a link.
      */
 //    var project = "openidm";       // E.g. "OpenAM"
-//    var version = "6.2.0";    // E.g. "11.0.0"
+//    var version = "6.1.3-SNAPSHOT";    // E.g. "11.0.0"
 //    var jsonUrl = "http://docs.forgerock.org/latest.json";        // E.g. "http://docs.forgerock.org/latest.json"
 //    var language = "en";
 //    var latestUrl, latest;
