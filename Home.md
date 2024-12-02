@@ -19,3 +19,4 @@
 * [Run OpenIDM Docker Image](https://hub.docker.com/r/openidentityplatform/openidm/)
 * [[Active Directory Identity Management]]
 * [[Can your IDM play chess?]]
+* [[TIP: How to Persist OpenIDM Configuration Data Between Restarts]]
