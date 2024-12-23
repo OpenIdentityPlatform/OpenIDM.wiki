@@ -1,3 +1,6 @@
+OpenIDM Samples Guide
+> https://doc.openidentityplatform.org/openidm/samples-guide/ ([pdf](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/asciidoc/pdf/Samples_Guide.pdf ))
+
 OpenIDM 4.5 Samples Guide
 > https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Samples-Guide.pdf
 
