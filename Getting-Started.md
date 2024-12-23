@@ -1,3 +1,6 @@
+OpenIDM Getting Started
+> https://doc.openidentityplatform.org/openidm/getting-started/ ([pdf](https://github.com/OpenIdentityPlatform/OpenIDM/wiki/asciidoc/pdf/Getting_Started.pdf ))
+
 OpenIDM-4.5 Getting Started
 > https://github.com/OpenIdentityPlatform/OpenIDM/wiki/old/OpenIDM-4.5-Getting-Started.pdf
 
