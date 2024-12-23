@@ -1,2 +1,2 @@
-OpenIDM Developer's Guide https://doc.openidentityplatform.org/openidm/dev-guide
+OpenIDM Developer's Guide
 > [pdf](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/pdf/OpenIDM-Dev-Guide.pdf), [epub](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/epub/OpenIDM-Dev-Guide.epub), [html](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/html/dev-guide.zip), [xhtml](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/xhtml/dev-guide.zip),  [webhelp](https://raw.githubusercontent.com/wiki/OpenIdentityPlatform/OpenIDM/docbkx/webhelp/dev-guide.zip)
