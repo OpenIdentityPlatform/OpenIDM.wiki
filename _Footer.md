@@ -10,6 +10,8 @@
 [![Top language](https://img.shields.io/github/languages/top/OpenIdentityPlatform/OpenIDM.svg)](https://github.com/OpenIdentityPlatform/OpenIDM)
 [![Code size in bytes](https://img.shields.io/github/languages/code-size/OpenIdentityPlatform/OpenIDM.svg)](https://github.com/OpenIdentityPlatform/OpenIDM)
 
+OpenIDM is an open-source identity management solution that automates user provisioning, synchronization, and lifecycle management. It supports integration with diverse systems, enabling secure, centralized control over user identities and access.
+
 OpenIDM enables you to consolidate multiple identity sources for policy and workflow-based management. OpenIDM can 
 consume, transform and feed data to external sources so that you maintain control over the identities of users, 
 devices and other objects.
