@@ -17,3 +17,5 @@ devices and other objects.
 OpenIDM provides a modern UI experience that allows you to manage your data without writing a single line of code. The 
 standard RESTful interfaces also offer ultimate flexibility so that you can customize and develop the product to fit the
 requirements of your deployment.
+
+[![Sponsors](https://opencollective.com/OpenIDM/sponsors.svg?width=891)](https://opencollective.com/OpenIDM)
