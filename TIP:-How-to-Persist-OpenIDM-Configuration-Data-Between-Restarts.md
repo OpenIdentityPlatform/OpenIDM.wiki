@@ -17,6 +17,7 @@ docker cp tmp-openidm:/opt/openidm/conf ./openidm-data/conf
 docker cp tmp-openidm:/opt/openidm/db ./openidm-data/db    
 docker cp tmp-openidm:/opt/openidm/security ./openidm-data/security
 docker rm tmp-openidm
+sudo chown -R 1001:1001 ./openidm-data
 ```
 
 Then you can mount the data.
