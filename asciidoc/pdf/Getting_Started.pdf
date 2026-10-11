@@ -5,8 +5,8 @@
 /Author (Mike Jang)
 /Creator (Mike Jang)
 /Producer (Asciidoctor PDF 2.3.18, based on Prawn 2.4.0)
-/ModDate (D:20261010062337+00'00')
-/CreationDate (D:20261010062516+00'00')
+/ModDate (D:20261011210903+00'00')
+/CreationDate (D:20261011211028+00'00')
 >>
 endobj
 2 0 obj
@@ -4554,7 +4554,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/appendix-file-layout.pdf#appendix-file-layout)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/appendix-file-layout.html#appendix-file-layout)
 >>
 /Subtype /Link
 /Rect [457.19797 75.14 521.82813 89.42]
@@ -5675,7 +5675,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-security.pdf#security-management-service)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-security.html#security-management-service)
 >>
 /Subtype /Link
 /Rect [483.21303 76.37531 535.04 90.65531]
@@ -5686,7 +5686,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-security.pdf#security-management-service)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-security.html#security-management-service)
 >>
 /Subtype /Link
 /Rect [114.25929 60.59531 285.88179 74.87531]
@@ -7149,7 +7149,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-resource-conf.pdf#chap-resource-conf)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-resource-conf.html#chap-resource-conf)
 >>
 /Subtype /Link
 /Rect [407.02325 72.15518 535.04 86.43518]
@@ -7160,7 +7160,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-resource-conf.pdf#chap-resource-conf)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-resource-conf.html#chap-resource-conf)
 >>
 /Subtype /Link
 /Rect [114.25929 56.37518 168.95379 70.65518]
@@ -8574,7 +8574,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-workflow-samples.pdf#chap-workflow-samples)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-workflow-samples.html#chap-workflow-samples)
 >>
 /Subtype /Link
 /Rect [363.40661 417.14 467.55799 431.42]
@@ -9666,7 +9666,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-passwords.pdf#chap-passwords)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-passwords.html#chap-passwords)
 >>
 /Subtype /Link
 /Rect [181.70509 485.56082 295.75609 499.84082]
@@ -9680,7 +9680,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-users-groups-roles.pdf#working-with-managed-roles)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-users-groups-roles.html#working-with-managed-roles)
 >>
 /Subtype /Link
 /Rect [182.36066 168.34082 340.18373 182.62082]
@@ -9691,7 +9691,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-roles-sample.pdf#chap-roles-sample)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-roles-sample.html#chap-roles-sample)
 >>
 /Subtype /Link
 /Rect [362.29987 152.56082 547.04 166.84082]
@@ -9702,7 +9702,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-roles-sample.pdf#chap-roles-sample)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-roles-sample.html#chap-roles-sample)
 >>
 /Subtype /Link
 /Rect [48.24 136.78082 212.87959 151.06082]
@@ -11023,7 +11023,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-google.pdf#chap-google)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-google.html#chap-google)
 >>
 /Subtype /Link
 /Rect [215.81188 747.3 340.47838 761.58]
@@ -11034,7 +11034,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-salesforce.pdf#chap-salesforce)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-salesforce.html#chap-salesforce)
 >>
 /Subtype /Link
 /Rect [142.155 725.52 255.8385 739.8]
@@ -11045,7 +11045,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (opendj:install-guide:index.pdf)
+/URI (https://doc.openidentityplatform.org/opendj/install-guide/index.html)
 >>
 /Subtype /Link
 /Rect [293.2697 703.74 331.2587 718.02]
@@ -11056,7 +11056,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-ldap.pdf#chap-ldap)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-ldap.html#chap-ldap)
 >>
 /Subtype /Link
 /Rect [471.47759 703.74 547.04 718.02]
@@ -11067,7 +11067,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-ldap.pdf#chap-ldap)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-ldap.html#chap-ldap)
 >>
 /Subtype /Link
 /Rect [66.24 687.96 122.0475 702.24]
@@ -11078,7 +11078,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-csv.pdf#chap-csv)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-csv.html#chap-csv)
 >>
 /Subtype /Link
 /Rect [136.14879 666.18 239.09059 680.46]
@@ -11089,7 +11089,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-database.pdf#chap-database)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-database.html#chap-database)
 >>
 /Subtype /Link
 /Rect [171.88276 644.4 310.55851 658.68]
@@ -11100,7 +11100,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-powershell.pdf#chap-powershell)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-powershell.html#chap-powershell)
 >>
 /Subtype /Link
 /Rect [261.23667 525.72 419.98195 540]
@@ -11111,7 +11111,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-powershell-samples.pdf#chap-powershell-samples)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-powershell-samples.html#chap-powershell-samples)
 >>
 /Subtype /Link
 /Rect [501.197 509.94 547.04 524.22]
@@ -11122,7 +11122,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-powershell-samples.pdf#chap-powershell-samples)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-powershell-samples.html#chap-powershell-samples)
 >>
 /Subtype /Link
 /Rect [66.24 494.16 433.77376 508.44]
@@ -11133,7 +11133,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-groovy.pdf#chap-groovy)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-groovy.html#chap-groovy)
 >>
 /Subtype /Link
 /Rect [506.2055 456.6 547.04 470.88]
@@ -11144,7 +11144,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../connectors-guide/chap-groovy.pdf#chap-groovy)
+/URI (https://doc.openidentityplatform.org/openidm/connectors-guide/chap-groovy.html#chap-groovy)
 >>
 /Subtype /Link
 /Rect [66.24 440.82 160.0501 455.1]
@@ -11155,7 +11155,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-groovy-samples.pdf#chap-groovy-samples)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-groovy-samples.html#chap-groovy-samples)
 >>
 /Subtype /Link
 /Rect [288.80533 440.82 547.04 455.1]
@@ -11166,7 +11166,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-groovy-samples.pdf#chap-groovy-samples)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-groovy-samples.html#chap-groovy-samples)
 >>
 /Subtype /Link
 /Rect [66.24 425.04 215.30233 439.32]
@@ -11180,7 +11180,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-synchronization.pdf#chap-synchronization)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-synchronization.html#chap-synchronization)
 >>
 /Subtype /Link
 /Rect [181.70509 210.72 387.46288 225]
@@ -11194,7 +11194,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../integrators-guide/chap-auth.pdf#supported-auth-session-modules)
+/URI (https://doc.openidentityplatform.org/openidm/integrators-guide/chap-auth.html#supported-auth-session-modules)
 >>
 /Subtype /Link
 /Rect [246.59137 127.08 507.43339 141.36]
@@ -11916,7 +11916,7 @@ endobj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
-/URI (../samples-guide/chap-overview.pdf#chap-overview)
+/URI (https://doc.openidentityplatform.org/openidm/samples-guide/chap-overview.html#chap-overview)
 >>
 /Subtype /Link
 /Rect [153.555 712.02 336.927 726.3]
@@ -13547,201 +13547,201 @@ xref
 0000069876 00000 n 
 0000070292 00000 n 
 0000070490 00000 n 
-0000070701 00000 n 
-0000070869 00000 n 
-0000211392 00000 n 
-0000214077 00000 n 
-0000214121 00000 n 
-0000223310 00000 n 
-0000223665 00000 n 
-0000223879 00000 n 
-0000224096 00000 n 
-0000224140 00000 n 
-0000228473 00000 n 
-0000228839 00000 n 
-0000228883 00000 n 
-0000263741 00000 n 
-0000263785 00000 n 
-0000263832 00000 n 
-0000270075 00000 n 
-0000270478 00000 n 
-0000324048 00000 n 
-0000324092 00000 n 
-0000324302 00000 n 
-0000324515 00000 n 
-0000331893 00000 n 
-0000332259 00000 n 
-0000413790 00000 n 
-0000417894 00000 n 
-0000417938 00000 n 
-0000417985 00000 n 
-0000418386 00000 n 
-0000418712 00000 n 
-0000450946 00000 n 
-0000452459 00000 n 
-0000452812 00000 n 
-0000452856 00000 n 
-0000460502 00000 n 
-0000460899 00000 n 
-0000460943 00000 n 
-0000460987 00000 n 
-0000461153 00000 n 
-0000461327 00000 n 
-0000461538 00000 n 
-0000461582 00000 n 
-0000543804 00000 n 
-0000546421 00000 n 
-0000546465 00000 n 
-0000591745 00000 n 
-0000602508 00000 n 
-0000602912 00000 n 
-0000602956 00000 n 
-0000603163 00000 n 
-0000603210 00000 n 
-0000603438 00000 n 
-0000603644 00000 n 
-0000603849 00000 n 
-0000603896 00000 n 
-0000621043 00000 n 
-0000621537 00000 n 
-0000621731 00000 n 
-0000621930 00000 n 
-0000622106 00000 n 
-0000622294 00000 n 
-0000622480 00000 n 
-0000622669 00000 n 
-0000622867 00000 n 
-0000623067 00000 n 
-0000623278 00000 n 
-0000623490 00000 n 
-0000623680 00000 n 
-0000623869 00000 n 
-0000624073 00000 n 
-0000624277 00000 n 
-0000624323 00000 n 
-0000624534 00000 n 
-0000624580 00000 n 
-0000624793 00000 n 
-0000635142 00000 n 
-0000635525 00000 n 
-0000635571 00000 n 
-0000635762 00000 n 
-0000635808 00000 n 
-0000635986 00000 n 
-0000642115 00000 n 
-0000642498 00000 n 
-0000642544 00000 n 
-0000642590 00000 n 
-0000642926 00000 n 
-0000643077 00000 n 
-0000643228 00000 n 
-0000643346 00000 n 
-0000643467 00000 n 
-0000643588 00000 n 
-0000643711 00000 n 
-0000643845 00000 n 
-0000643979 00000 n 
-0000644112 00000 n 
-0000644247 00000 n 
-0000644378 00000 n 
-0000644511 00000 n 
-0000644641 00000 n 
-0000644773 00000 n 
-0000644909 00000 n 
-0000645045 00000 n 
-0000645171 00000 n 
-0000645297 00000 n 
-0000645427 00000 n 
-0000645557 00000 n 
-0000645688 00000 n 
-0000645820 00000 n 
-0000645946 00000 n 
-0000646074 00000 n 
-0000646204 00000 n 
-0000646335 00000 n 
-0000646457 00000 n 
-0000646581 00000 n 
-0000646712 00000 n 
+0000070744 00000 n 
+0000070912 00000 n 
+0000211435 00000 n 
+0000214120 00000 n 
+0000214164 00000 n 
+0000223353 00000 n 
+0000223708 00000 n 
+0000223965 00000 n 
+0000224225 00000 n 
+0000224269 00000 n 
+0000228602 00000 n 
+0000228968 00000 n 
+0000229012 00000 n 
+0000263870 00000 n 
+0000263914 00000 n 
+0000263961 00000 n 
+0000270204 00000 n 
+0000270607 00000 n 
+0000324177 00000 n 
+0000324221 00000 n 
+0000324474 00000 n 
+0000324730 00000 n 
+0000332108 00000 n 
+0000332474 00000 n 
+0000414005 00000 n 
+0000418109 00000 n 
+0000418153 00000 n 
+0000418200 00000 n 
+0000418601 00000 n 
+0000418927 00000 n 
+0000451161 00000 n 
+0000452674 00000 n 
+0000453027 00000 n 
+0000453071 00000 n 
+0000460717 00000 n 
+0000461114 00000 n 
+0000461158 00000 n 
+0000461202 00000 n 
+0000461368 00000 n 
+0000461542 00000 n 
+0000461796 00000 n 
+0000461840 00000 n 
+0000544062 00000 n 
+0000546679 00000 n 
+0000546723 00000 n 
+0000592003 00000 n 
+0000602766 00000 n 
+0000603170 00000 n 
+0000603214 00000 n 
+0000603464 00000 n 
+0000603511 00000 n 
+0000603782 00000 n 
+0000604031 00000 n 
+0000604279 00000 n 
+0000604326 00000 n 
+0000621473 00000 n 
+0000621967 00000 n 
+0000622204 00000 n 
+0000622446 00000 n 
+0000622660 00000 n 
+0000622891 00000 n 
+0000623120 00000 n 
+0000623352 00000 n 
+0000623593 00000 n 
+0000623836 00000 n 
+0000624090 00000 n 
+0000624345 00000 n 
+0000624578 00000 n 
+0000624810 00000 n 
+0000625057 00000 n 
+0000625304 00000 n 
+0000625350 00000 n 
+0000625604 00000 n 
+0000625650 00000 n 
+0000625906 00000 n 
+0000636255 00000 n 
+0000636638 00000 n 
+0000636684 00000 n 
+0000636918 00000 n 
+0000636964 00000 n 
+0000637142 00000 n 
+0000643271 00000 n 
+0000643654 00000 n 
+0000643700 00000 n 
+0000643746 00000 n 
+0000644082 00000 n 
+0000644233 00000 n 
+0000644384 00000 n 
+0000644502 00000 n 
+0000644623 00000 n 
+0000644744 00000 n 
+0000644867 00000 n 
+0000645001 00000 n 
+0000645135 00000 n 
+0000645268 00000 n 
+0000645403 00000 n 
+0000645534 00000 n 
+0000645667 00000 n 
+0000645797 00000 n 
+0000645929 00000 n 
+0000646065 00000 n 
+0000646201 00000 n 
+0000646327 00000 n 
+0000646453 00000 n 
+0000646583 00000 n 
+0000646713 00000 n 
 0000646844 00000 n 
-0000646974 00000 n 
-0000647103 00000 n 
-0000647225 00000 n 
-0000647346 00000 n 
-0000647471 00000 n 
-0000647597 00000 n 
-0000647729 00000 n 
-0000647861 00000 n 
-0000647987 00000 n 
-0000648114 00000 n 
-0000648236 00000 n 
-0000648358 00000 n 
-0000648488 00000 n 
-0000648617 00000 n 
-0000648743 00000 n 
-0000648868 00000 n 
-0000648997 00000 n 
-0000649125 00000 n 
-0000649253 00000 n 
-0000649381 00000 n 
-0000649459 00000 n 
-0000649628 00000 n 
-0000649820 00000 n 
-0000650001 00000 n 
-0000650211 00000 n 
-0000650455 00000 n 
-0000650755 00000 n 
-0000651133 00000 n 
-0000651398 00000 n 
-0000651624 00000 n 
-0000651884 00000 n 
-0000652156 00000 n 
-0000652408 00000 n 
-0000652638 00000 n 
-0000652891 00000 n 
-0000653156 00000 n 
-0000653437 00000 n 
-0000653660 00000 n 
-0000653946 00000 n 
-0000654142 00000 n 
-0000654345 00000 n 
-0000654600 00000 n 
-0000654781 00000 n 
-0000655082 00000 n 
-0000655319 00000 n 
-0000655596 00000 n 
-0000655823 00000 n 
-0000656123 00000 n 
-0000656168 00000 n 
-0000656442 00000 n 
-0000656716 00000 n 
-0000667569 00000 n 
-0000667783 00000 n 
-0000669138 00000 n 
-0000670054 00000 n 
-0000676577 00000 n 
-0000676805 00000 n 
-0000678160 00000 n 
-0000679075 00000 n 
-0000686376 00000 n 
-0000686600 00000 n 
-0000687955 00000 n 
-0000688871 00000 n 
-0000697415 00000 n 
-0000697634 00000 n 
-0000698989 00000 n 
-0000699905 00000 n 
-0000704840 00000 n 
-0000705053 00000 n 
-0000706408 00000 n 
-0000707323 00000 n 
-0000711089 00000 n 
-0000711303 00000 n 
-0000711607 00000 n 
+0000646976 00000 n 
+0000647102 00000 n 
+0000647230 00000 n 
+0000647360 00000 n 
+0000647491 00000 n 
+0000647613 00000 n 
+0000647737 00000 n 
+0000647868 00000 n 
+0000648000 00000 n 
+0000648130 00000 n 
+0000648259 00000 n 
+0000648381 00000 n 
+0000648502 00000 n 
+0000648627 00000 n 
+0000648753 00000 n 
+0000648885 00000 n 
+0000649017 00000 n 
+0000649143 00000 n 
+0000649270 00000 n 
+0000649392 00000 n 
+0000649514 00000 n 
+0000649644 00000 n 
+0000649773 00000 n 
+0000649899 00000 n 
+0000650024 00000 n 
+0000650153 00000 n 
+0000650281 00000 n 
+0000650409 00000 n 
+0000650537 00000 n 
+0000650615 00000 n 
+0000650784 00000 n 
+0000650976 00000 n 
+0000651157 00000 n 
+0000651367 00000 n 
+0000651611 00000 n 
+0000651911 00000 n 
+0000652289 00000 n 
+0000652554 00000 n 
+0000652780 00000 n 
+0000653040 00000 n 
+0000653312 00000 n 
+0000653564 00000 n 
+0000653794 00000 n 
+0000654047 00000 n 
+0000654312 00000 n 
+0000654593 00000 n 
+0000654816 00000 n 
+0000655102 00000 n 
+0000655298 00000 n 
+0000655501 00000 n 
+0000655756 00000 n 
+0000655937 00000 n 
+0000656238 00000 n 
+0000656475 00000 n 
+0000656752 00000 n 
+0000656979 00000 n 
+0000657279 00000 n 
+0000657324 00000 n 
+0000657598 00000 n 
+0000657872 00000 n 
+0000668725 00000 n 
+0000668939 00000 n 
+0000670294 00000 n 
+0000671210 00000 n 
+0000677733 00000 n 
+0000677961 00000 n 
+0000679316 00000 n 
+0000680231 00000 n 
+0000687532 00000 n 
+0000687756 00000 n 
+0000689111 00000 n 
+0000690027 00000 n 
+0000698571 00000 n 
+0000698790 00000 n 
+0000700145 00000 n 
+0000701061 00000 n 
+0000705996 00000 n 
+0000706209 00000 n 
+0000707564 00000 n 
+0000708479 00000 n 
+0000712245 00000 n 
+0000712459 00000 n 
+0000712763 00000 n 
 trailer
 << /Size 235
 /Root 2 0 R
 /Info 1 0 R
 >>
 startxref
-712522
+713678
 %%EOF
